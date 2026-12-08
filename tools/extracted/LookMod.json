@@ -1,0 +1,466 @@
+{
+  "mod": "LookMod",
+  "version": "1.3.4.1",
+  "tmlVersion": "2025.6.3.0",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2816557864\\2025.6\\LookMod.tmod",
+  "configs": [
+    {
+      "type": "IMVConfigClient",
+      "fullName": "LookMod.IMVConfigClient",
+      "scope": "ClientSide",
+      "fileName": "LookMod_IMVConfigClient.json",
+      "displayName": "Client Config",
+      "members": [
+        {
+          "name": "lookingType",
+          "kind": "property",
+          "clrType": "System.String",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Player"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Look At Cursor"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "OptionStringsAttribute",
+              "fullName": "Terraria.ModLoader.Config.OptionStringsAttribute",
+              "ctorArgs": [
+                [
+                  "Off",
+                  "Standard",
+                  "Clamped"
+                ]
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Off: disables directional looking\nStandard: smooth head rotation\nClamped: clamped head rotation"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                "Standard"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Look At Cursor",
+          "tooltip": "Off: Disables head rotation\nStandard: Smooth head rotation\nClamped: Clamped head rotation",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[i:267] Player"
+        },
+        {
+          "name": "faceCursor",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Face Cursor"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Face Cursor",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "leaningType",
+          "kind": "property",
+          "clrType": "System.String",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Leaning Style"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "OptionStringsAttribute",
+              "fullName": "Terraria.ModLoader.Config.OptionStringsAttribute",
+              "ctorArgs": [
+                [
+                  "Off",
+                  "Standard",
+                  "Alternate",
+                  "Classic",
+                  "Classic: Alternate",
+                  "Spin"
+                ]
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Off: disables velocity leaning\nStandard: X-velocity based leaning\nAlternate: X and Y velocity based rotation\nClassic: Clamped rotation used prior to v1.3\nClassic-Alternate: Clamped rotation used prior to v1.3, using the logic of Alternate\nSpin: the funny"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                "Standard"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Leaning Style",
+          "tooltip": "Off: Disables velocity leaning\nStandard: X-velocity based leaning\nAlternate: X and Y velocity based rotation\nClassic: Clamped rotation used prior to v1.3\nClassic-Alternate: Clamped rotation used prior to v1.3, using the logic of Alternate\nSpin: the funny",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "yVelocityImpact",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Y Velocity Impact"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "This setting only affects 'Alternate' and 'Classic: Alternate' leaning styles.\nLower values result in Y velocity impacting rotation less, and higher values result in Y velocity impacting rotation more."
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0.05,
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.05
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.35
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Y Velocity Impact",
+          "tooltip": "This setting only affects 'Alternate' and 'Classic: Alternate' leaning styles.\nLower values result in Y velocity impacting rotation less, and higher values result in Y velocity impacting rotation more.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DisableMountLeaning",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Disable Mounted Leaning"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Disables leaning while riding a mount."
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Disable Mounted Leaning",
+          "tooltip": "Disables leaning while riding a mount.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DisableNeckPlayerLayer",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Disable Extra Neck PlayerLayer"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Removes the extra neck PlayerLayer. \nThe default armorless body has a gap between the head and body when the head is turned, which this layer fixes."
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Disable Extra Neck PlayerLayer",
+          "tooltip": "Removes the extra neck PlayerLayer. \nThe default armorless body has a gap between the head and body when the head is turned, which this layer fixes.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DisableSlimeLeaning",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "NPC"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Disable Slime Jump Leaning"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Disable Slime Jump Leaning",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[i:1307] NPC"
+        },
+        {
+          "name": "DisableZombieLeaning",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Disable Zombie-Type Enemy Leaning"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Disable Zombie-Type Enemy Leaning",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DisableCritterLeaning",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Disable Critter Leaning"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Disable Critter Leaning",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DisableFlickeringFix",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "BugFix"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Disable Melee Weapon Flickering Fix"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "This disables the fix for the player's weapon flickering while walking backwards and using a useTurn melee weapon. \nThis is done by disabling useTurn for all melee weapons; however this mod basically makes all weapons useTurn with the face cursor feature. It also disables useTurnOnAnimationStart, which basically un-patches a TML patch. \nIf this causes any issues, you can disable this fix."
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Disable Melee Weapon Flickering Fix",
+          "tooltip": "This disables the fix for the player's weapon flickering while walking backwards and using a useTurn melee weapon. \nThis is done by disabling useTurn for all melee weapons; however this mod basically makes all weapons useTurn with the face cursor feature. \nIt also disables useTurnOnAnimationStart, which basically un-patches a TML patch.\nIf this causes any issues, you can disable this fix.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[i:1344] Bug Fixes"
+        },
+        {
+          "name": "DisableRopeTurning",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Disable Rope Turning"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "This stops the player from turning while on a rope.\n Disabling this can make combat while on ropes inconsistent, and putting your cursor directly above the player will cause them to switch directions rapidly."
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Disable Rope Turning",
+          "tooltip": "This stops the player from facing the cursor while on a rope.\nDisabling this can make combat while on ropes inconsistent, and putting your cursor directly above the player will cause them to switch directions rapidly.",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

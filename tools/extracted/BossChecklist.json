@@ -1,0 +1,1543 @@
+{
+  "mod": "BossChecklist",
+  "version": "2.2.4",
+  "tmlVersion": "2026.3.3.0",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2669644269\\2026.3\\BossChecklist.tmod",
+  "configs": [
+    {
+      "type": "BossLogConfiguration",
+      "fullName": "BossChecklist.BossLogConfiguration",
+      "scope": "ClientSide",
+      "fileName": "BossChecklist_BossLogConfiguration.json",
+      "displayName": "Boss Log Customization",
+      "members": [
+        {
+          "name": "BossLogColor",
+          "kind": "property",
+          "clrType": "Microsoft.Xna.Framework.Color",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "BossLogUI"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                250,
+                235,
+                215,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                87,
+                181,
+                92,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                "Microsoft.Xna.Framework.Color",
+                "87, 181, 92, 255"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ColorNoAlphaAttribute",
+              "fullName": "Terraria.ModLoader.Config.ColorNoAlphaAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Boss Log Color",
+          "tooltip": "Choose the color of your Boss Log!",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[i:149] [c/ffeb6e:Boss Log UI]"
+        },
+        {
+          "name": "BossLogPos",
+          "kind": "property",
+          "clrType": "Microsoft.Xna.Framework.Vector2",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                250,
+                235,
+                215,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                87,
+                181,
+                92,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                "Microsoft.Xna.Framework.Vector2",
+                "-270, -50"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                -1920,
+                0
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Open Log Button Position",
+          "tooltip": "Alternatively, hold right-click while hovering over the Boss Log button to move it wherever you'd like with ease!\nPosition is measured from bottom right corner of screen.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ShowInteractionTooltips",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                250,
+                235,
+                215,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Enable Interactions Tab",
+          "tooltip": "When enabled, a small tab can be hovered over for an explanation on how to use the alternative interactions of the current page.\nAlternative interactions examples include right-clicking on a Table of Contents entry to manually mark it as defeated.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "Debug",
+          "kind": "property",
+          "clrType": "BossChecklist.BossLogConfiguration+DebugTools",
+          "attributes": [
+            {
+              "type": "ExpandAttribute",
+              "fullName": "Terraria.ModLoader.Config.ExpandAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                100,
+                70,
+                60,
+                255
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:3625] [c/ffeb6e:Debug Tools for Mod Developers] [i:3619]",
+          "tooltip": "",
+          "initializer": {
+            "kind": "complex"
+          },
+          "children": [
+            {
+              "name": "ModCallLogVerbose",
+              "kind": "property",
+              "clrType": "System.Boolean",
+              "attributes": [
+                {
+                  "type": "BackgroundColorAttribute",
+                  "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+                  "ctorArgs": [
+                    250,
+                    235,
+                    215,
+                    255
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DefaultValueAttribute",
+                  "fullName": "System.ComponentModel.DefaultValueAttribute",
+                  "ctorArgs": [
+                    false
+                  ],
+                  "namedArgs": {}
+                }
+              ],
+              "label": "Mod.Call Log Verbose",
+              "tooltip": "If true, logs will display more information on entry data creation within tModLoader logs.\nInvalid or incorrect usage of mod calls are displayed regardless of setting.",
+              "initializer": {
+                "kind": "none"
+              }
+            },
+            {
+              "name": "DisableAutoLocalization",
+              "kind": "property",
+              "clrType": "System.Boolean",
+              "attributes": [
+                {
+                  "type": "BackgroundColorAttribute",
+                  "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+                  "ctorArgs": [
+                    250,
+                    235,
+                    215,
+                    255
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DefaultValueAttribute",
+                  "fullName": "System.ComponentModel.DefaultValueAttribute",
+                  "ctorArgs": [
+                    false
+                  ],
+                  "namedArgs": {}
+                }
+              ],
+              "label": "Disable Auto Localization",
+              "tooltip": "BossChecklist will detect old calls and create localizations for LocalizedText submissions needed for the new calls.\nThe new calls do not require these localizations but will default to them if null is passed.\nSet to true to prevent new localizations from being created by BossChecklist.",
+              "initializer": {
+                "kind": "none"
+              }
+            },
+            {
+              "name": "AccessInternalNames",
+              "kind": "property",
+              "clrType": "System.Boolean",
+              "attributes": [
+                {
+                  "type": "BackgroundColorAttribute",
+                  "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+                  "ctorArgs": [
+                    250,
+                    235,
+                    215,
+                    255
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DefaultValueAttribute",
+                  "fullName": "System.ComponentModel.DefaultValueAttribute",
+                  "ctorArgs": [
+                    false
+                  ],
+                  "namedArgs": {}
+                }
+              ],
+              "label": "Access Entry Keys",
+              "tooltip": "Adds a button on each entry page that displays and copies the Entry Key to the in-game clipboard.\nUseful for mod developers making cross-mod content.",
+              "initializer": {
+                "kind": "none"
+              }
+            },
+            {
+              "name": "ShowProgressionValue",
+              "kind": "property",
+              "clrType": "System.Boolean",
+              "attributes": [
+                {
+                  "type": "BackgroundColorAttribute",
+                  "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+                  "ctorArgs": [
+                    250,
+                    235,
+                    215,
+                    255
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DefaultValueAttribute",
+                  "fullName": "System.ComponentModel.DefaultValueAttribute",
+                  "ctorArgs": [
+                    false
+                  ],
+                  "namedArgs": {}
+                }
+              ],
+              "label": "Access Progression Values",
+              "tooltip": "Shows the progression value when hovering over an entry within the table of contents and when viewing an entry's page.\nThe progression value is what determines how entries are ordered in the checklist.",
+              "initializer": {
+                "kind": "none"
+              }
+            },
+            {
+              "name": "ShowCollectionType",
+              "kind": "property",
+              "clrType": "System.Boolean",
+              "attributes": [
+                {
+                  "type": "BackgroundColorAttribute",
+                  "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+                  "ctorArgs": [
+                    250,
+                    235,
+                    215,
+                    255
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DefaultValueAttribute",
+                  "fullName": "System.ComponentModel.DefaultValueAttribute",
+                  "ctorArgs": [
+                    false
+                  ],
+                  "namedArgs": {}
+                }
+              ],
+              "label": "Show Auto-detected Collectible Type",
+              "tooltip": "Boss collectible itemslots will be labeled with the assigned collectible type.",
+              "initializer": {
+                "kind": "none"
+              }
+            },
+            {
+              "name": "EnabledResetOptions",
+              "kind": "property",
+              "clrType": "System.Boolean",
+              "attributes": [
+                {
+                  "type": "BackgroundColorAttribute",
+                  "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+                  "ctorArgs": [
+                    250,
+                    235,
+                    215,
+                    255
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DefaultValueAttribute",
+                  "fullName": "System.ComponentModel.DefaultValueAttribute",
+                  "ctorArgs": [
+                    false
+                  ],
+                  "namedArgs": {}
+                }
+              ],
+              "label": "Enable Reset Data Options",
+              "tooltip": "When enabled, your are able to clear or reset certain data within the Boss Log.\nIncludes: Clearing hidden entries, clearing marked entries, clearing loot checklist, and resetting records.\n[c/FF0000:The 'Enable Interactions Tab' config is required in order to use this config.]",
+              "initializer": {
+                "kind": "none"
+              }
+            }
+          ],
+          "objectType": "DebugTools"
+        },
+        {
+          "name": "AutomaticChecklist",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "BossLogChecklist"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                255,
+                99,
+                71,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Automatic Checklist",
+          "tooltip": "Entries will be marked automatically when defeated. Disabling requires the user to manually check off entries.\nWhether enabled or disabled, you can manually mark entries using right-click on their name.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[i:903] [c/ffeb6e:Boss Log Checklist]"
+        },
+        {
+          "name": "ProgressiveChecklist",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                255,
+                99,
+                71,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Progressive Checklist",
+          "tooltip": "Hides content until the entry is encountered or beaten.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "PromptDisabled",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                255,
+                99,
+                71,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelKeyAttribute",
+              "ctorArgs": [
+                "$Mods.BossChecklist.Configs.BossLogConfiguration.ProgressionPrompt.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipKeyAttribute",
+              "ctorArgs": [
+                "$Mods.BossChecklist.Configs.BossLogConfiguration.ProgressionPrompt.Tooltip"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Disable Progressive Checklist prompt",
+          "tooltip": "While enabled, this will prevent the prompt from appearing for newly-created characters.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "HideUnavailable",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                250,
+                235,
+                215,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Hide unavailable bosses",
+          "tooltip": "If enabled, unavailable bosses will be removed from the Boss Log's table of contents.\nEx. Frost Legion while it is not Xmas.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "HideUnsupported",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                250,
+                235,
+                215,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Hide unsupported bosses",
+          "tooltip": "If enabled, bosses that have not fully integrated will be removed from the Boss Log's table of contents.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "OnlyShowBossContent",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                250,
+                235,
+                215,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelKeyAttribute",
+              "ctorArgs": [
+                "$Mods.BossChecklist.Configs.BossLogConfiguration.OnlyBosses.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipKeyAttribute",
+              "ctorArgs": [
+                "$Mods.BossChecklist.Configs.BossLogConfiguration.OnlyBosses.Tooltip"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Boss Log only shows boss content",
+          "tooltip": "If enabled, the checklist and page navigation will only give access boss entries.\nNote: Filter configs below will be ignored when enabled.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "FilterBosses",
+          "kind": "property",
+          "clrType": "BossChecklist.BossLogConfiguration+FilterType",
+          "attributes": [
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                87,
+                181,
+                92,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                200,
+                188,
+                172,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "BossChecklist.BossLogConfiguration+FilterType",
+                  "name": "Show",
+                  "value": 0
+                }
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Show",
+              "value": 0
+            },
+            {
+              "name": "HideWhenCompleted",
+              "value": 1
+            },
+            {
+              "name": "Hide",
+              "value": 2
+            }
+          ],
+          "enumAsString": false,
+          "label": "Filter bosses in list",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "FilterMiniBosses",
+          "kind": "property",
+          "clrType": "BossChecklist.BossLogConfiguration+FilterType",
+          "attributes": [
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                87,
+                181,
+                92,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                200,
+                188,
+                172,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "BossChecklist.BossLogConfiguration+FilterType",
+                  "name": "Show",
+                  "value": 0
+                }
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Show",
+              "value": 0
+            },
+            {
+              "name": "HideWhenCompleted",
+              "value": 1
+            },
+            {
+              "name": "Hide",
+              "value": 2
+            }
+          ],
+          "enumAsString": false,
+          "label": "Filter mini bosses in list",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "FilterEvents",
+          "kind": "property",
+          "clrType": "BossChecklist.BossLogConfiguration+FilterType",
+          "attributes": [
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                87,
+                181,
+                92,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                200,
+                188,
+                172,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "BossChecklist.BossLogConfiguration+FilterType",
+                  "name": "Show",
+                  "value": 0
+                }
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Show",
+              "value": 0
+            },
+            {
+              "name": "HideWhenCompleted",
+              "value": 1
+            },
+            {
+              "name": "Hide",
+              "value": 2
+            }
+          ],
+          "enumAsString": false,
+          "label": "Filter events in list",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ColoredBossText",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                250,
+                235,
+                215,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Colored Boss Text",
+          "tooltip": "The boss text in the table of contents will be green when defeated and red when not.\nIf next check is enabled, the next boss will be yellow.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SelectedCheckmarkType",
+          "kind": "property",
+          "clrType": "BossChecklist.BossLogConfiguration+CheckType",
+          "attributes": [
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                87,
+                181,
+                92,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                250,
+                235,
+                215,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "BossChecklist.BossLogConfiguration+CheckType",
+                  "name": "Check_Empty",
+                  "value": 0
+                }
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Check_Empty",
+              "value": 0
+            },
+            {
+              "name": "Check_X",
+              "value": 1
+            },
+            {
+              "name": "X_Empty",
+              "value": 2
+            },
+            {
+              "name": "StrikeThrough",
+              "value": 3
+            }
+          ],
+          "enumAsString": false,
+          "label": "Checklist Marking Type",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DrawNextMark",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                200,
+                188,
+                172,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Next Boss Check",
+          "tooltip": "Puts a circle in the checkbox to indicate it is the next undefeated boss to fight.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ShowProgressBars",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                250,
+                235,
+                215,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Show Progress Bars",
+          "tooltip": "When disabled, the total progress bars at the bottom of the table of contents will not show.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SpawnItemCraftingChecklist",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                250,
+                235,
+                215,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Enable spawn item crafting checklist",
+          "tooltip": "When enabled, crafting recipes for spawn info items will function as a checklist.\nIngredients will be checked off if the correct amount of items are in the inventory.\nCrafting stations will be checked off if the player is nearby the correct tiles.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "LootCheckVisibility",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                250,
+                235,
+                215,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelKeyAttribute",
+              "ctorArgs": [
+                "$Mods.BossChecklist.Configs.BossLogConfiguration.LootChecklist.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipKeyAttribute",
+              "ctorArgs": [
+                "$Mods.BossChecklist.Configs.BossLogConfiguration.LootChecklist.Tooltip"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Enable loot/collectible checklist",
+          "tooltip": "The table of contents will also check if you've obtained all of a boss's loot and collectible items.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "OnlyCheckDroppedLoot",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                200,
+                188,
+                172,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelKeyAttribute",
+              "ctorArgs": [
+                "$Mods.BossChecklist.Configs.BossLogConfiguration.CheckDroppedLoot.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipKeyAttribute",
+              "ctorArgs": [
+                "$Mods.BossChecklist.Configs.BossLogConfiguration.CheckDroppedLoot.Tooltip"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Only check droppable loot",
+          "tooltip": "Items that are not dropped by the entry, such as music boxes, will not be counted towards the loot check.",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "type": "FeatureConfiguration",
+      "fullName": "BossChecklist.FeatureConfiguration",
+      "scope": "ClientSide",
+      "fileName": "BossChecklist_FeatureConfiguration.json",
+      "displayName": "Other features",
+      "members": [
+        {
+          "name": "RecordTrackingEnabled",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "BossRecords"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Enable Boss Record Tracking",
+          "tooltip": "When enabled, fight stats will be tracked for records.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[i:3095] [c/ffeb6e:Boss Records]"
+        },
+        {
+          "name": "AllowNewRecords",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Allow New Records",
+          "tooltip": "When disabled, only your previous attempt is recorded.\nFirst victory and personal best records will not be overwritten.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "NewRecordLogGlow",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Enable New Record Log Glow",
+          "tooltip": "When enabled, setting a new record will put a rainbow glow on the following:\n- Boss Log button\n- Table of Contents entry name",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "TimeValueFormat",
+          "kind": "property",
+          "clrType": "BossChecklist.FeatureConfiguration+TimeFormat",
+          "attributes": [
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "BossChecklist.FeatureConfiguration+TimeFormat",
+                  "name": "Standard",
+                  "value": 0
+                }
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Standard",
+              "value": 0
+            },
+            {
+              "name": "Simple",
+              "value": 1
+            }
+          ],
+          "enumAsString": false,
+          "label": "Time Value Format",
+          "tooltip": "Standard: [0:00:00.000]\nSimple: [0h 0m 0s 0ms]",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DisplayRecordTracking",
+          "kind": "property",
+          "clrType": "Terraria.ModLoader.Config.NPCDefinition",
+          "attributes": [],
+          "label": "Display Record Tracker Values",
+          "tooltip": "When enabled, record tracking values are shown and updated during a boss fight.\nNote: Strictly for singleplayer, currently. Does not work in multiplayer.",
+          "initializer": {
+            "kind": "complex"
+          }
+        },
+        {
+          "name": "DespawnMessageType",
+          "kind": "property",
+          "clrType": "BossChecklist.FeatureConfiguration+MessageType",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "ChatMessages"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "BossChecklist.FeatureConfiguration+MessageType",
+                  "name": "Generic",
+                  "value": 1
+                }
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Disabled",
+              "value": 0
+            },
+            {
+              "name": "Generic",
+              "value": 1
+            },
+            {
+              "name": "Unique",
+              "value": 2
+            }
+          ],
+          "enumAsString": false,
+          "label": "Boss Despawn Annoucements",
+          "tooltip": "Despawn messages will appear in chat when a boss becomes inactive.\nIf enabled, choose between generic or unique messages.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[i:3037] [c/ffeb6e:Chat Messages]"
+        },
+        {
+          "name": "LimbMessages",
+          "kind": "property",
+          "clrType": "BossChecklist.FeatureConfiguration+MessageType",
+          "attributes": [
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "BossChecklist.FeatureConfiguration+MessageType",
+                  "name": "Generic",
+                  "value": 1
+                }
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Disabled",
+              "value": 0
+            },
+            {
+              "name": "Generic",
+              "value": 1
+            },
+            {
+              "name": "Unique",
+              "value": 2
+            }
+          ],
+          "enumAsString": false,
+          "label": "Non-Boss Defeated Annoucements",
+          "tooltip": "Messages will appear in chat when an important component of an entry is defeated.\nExamples include: Skeletron's Hands, Retinazor/Spazmatism, the Celestial Pillars, etc.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MoonMessages",
+          "kind": "property",
+          "clrType": "BossChecklist.FeatureConfiguration+MessageType",
+          "attributes": [
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "BossChecklist.FeatureConfiguration+MessageType",
+                  "name": "Generic",
+                  "value": 1
+                }
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Disabled",
+              "value": 0
+            },
+            {
+              "name": "Generic",
+              "value": 1
+            },
+            {
+              "name": "Unique",
+              "value": 2
+            }
+          ],
+          "enumAsString": false,
+          "label": "Moon Event Ending Annoucements",
+          "tooltip": "Messages will appear in chat when a vanilla moon event has ended.\nMoon events include: Blood Moon, Eclipse, Pumpkin Moon and Frost Moon.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "TimerSounds",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Respawn Timer Sounds",
+          "tooltip": "If enabled, the last 3 seconds of your respawn time will have sound indicators.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "TreasureBagsOnMap",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "ItemMapDetection"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Treasure bags display on the map",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[i:893] [c/ffeb6e:Item Map Detection]"
+        },
+        {
+          "name": "FragmentsOnMap",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Fragments display on the map",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ScalesOnMap",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Shadow Scales and Tissue Samples display on the map",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "EnableBossRadar",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "BossRadar"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Enable Boss Radar",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[i:3084] [c/ffeb6e:Boss Radar]"
+        },
+        {
+          "name": "RadarMiniBosses",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Whitelist mini bosses",
+          "tooltip": "Note: This only works properly with mini bosses that have head icons.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "RadarOpacity",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0.35,
+                0.85
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.75
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Radar Opacity",
+          "tooltip": "Adjust how transparent the radar's icon will be.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "RadarBlacklist",
+          "kind": "property",
+          "clrType": "System.Collections.Generic.List`1[[Terraria.ModLoader.Config.NPCDefinition, tModLoader, Version=1.4.4.9, Culture=neutral, PublicKeyToken=null]]",
+          "attributes": [],
+          "label": "Radar Blacklist",
+          "tooltip": "The selected NPCs will not be tracked by the radar.",
+          "initializer": {
+            "kind": "complex"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

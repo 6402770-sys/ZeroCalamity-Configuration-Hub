@@ -1,0 +1,39 @@
+{
+  "mod": "WorldGenPreviewer",
+  "version": "0.8",
+  "tmlVersion": "2024.4.3.2",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2843258712\\2024.4\\WorldGenPreviewer.tmod",
+  "configs": [
+    {
+      "type": "Config",
+      "fullName": "WorldGenPreviewer.Config",
+      "scope": "ClientSide",
+      "fileName": "WorldGenPreviewer_Config.json",
+      "displayName": "Config",
+      "members": [
+        {
+          "name": "StartWorldgenPaused",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Start Worldgen Paused",
+          "tooltip": "Start Worldgen Paused\nUseful if you need to skip or repeat an early world generation pass.",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

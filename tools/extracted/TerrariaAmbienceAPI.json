@@ -1,0 +1,150 @@
+{
+  "mod": "TerrariaAmbienceAPI",
+  "version": "1.3.6.8",
+  "tmlVersion": "2025.10.3.1",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2826615136\\2025.10\\TerrariaAmbienceAPI.tmod",
+  "configs": [
+    {
+      "type": "DebugConfig",
+      "fullName": "TerrariaAmbienceAPI.Content.DebugConfig",
+      "scope": "ClientSide",
+      "fileName": "TerrariaAmbienceAPI_DebugConfig.json",
+      "displayName": "Debugging Config (Modders)",
+      "members": [
+        {
+          "name": "debug_ViewAllLoadedModAmbiences",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Display all Mod.Call Items"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Display all Mod.Call Items",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "debug_AsmNames",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Display Mod.Call Mod Names"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Display Mod.Call Mod Names",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "type": "PlayerConfig",
+      "fullName": "TerrariaAmbienceAPI.Content.PlayerConfig",
+      "scope": "ClientSide",
+      "fileName": "TerrariaAmbienceAPI_PlayerConfig.json",
+      "displayName": "Player Config",
+      "members": [
+        {
+          "name": "player_FadeAmbienceOnFocusLost",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Ambience"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Fade Ambience on Focus Lost"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Fade Ambience on Focus Lost",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Ambience Header"
+        },
+        {
+          "name": "footstepVolumes",
+          "kind": "field",
+          "clrType": "System.Collections.Generic.Dictionary`2[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Single, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Footsteps"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                null
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "footstep Volumes",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Footsteps Header"
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

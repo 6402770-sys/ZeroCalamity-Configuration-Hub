@@ -1,0 +1,1279 @@
+{
+  "mod": "BuyableStrangeDyes",
+  "version": "1.2.1",
+  "tmlVersion": "2026.6.3.1",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\3135791602\\2026.6\\BuyableStrangeDyes.tmod",
+  "configs": [
+    {
+      "type": "ModConfiguration",
+      "fullName": "BuyableStrangeDyes.ModConfiguration",
+      "scope": "ServerSide",
+      "fileName": "BuyableStrangeDyes_ModConfiguration.json",
+      "displayName": "Buyable Strange Dyes Config",
+      "members": [
+        {
+          "name": "useGlobalPrice",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "GlobalOptionsHeader"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Use global dye price",
+          "tooltip": "Turning this off will enable per-dye prices",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Global Options"
+        },
+        {
+          "name": "globalDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Global Dye Price",
+          "tooltip": "The cost of Strange Dyes in copper coins",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "enablePreHardmode",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Enable Strange Dyes Pre-Hardmode",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "AcidDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "PerDyePrices"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Acid Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Per-Dye Prices"
+        },
+        {
+          "name": "BlueAcidDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Blue Acid Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "RedAcidDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Red Acid Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ChlorophyteDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Chlorophyte Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "GelDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Gel Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MushroomDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Mushroom Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "GrimDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Grim Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "HadesDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Hades Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BurningHadesDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Burning Hades Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ShadowflameHadesDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Shadowflame Hades Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "LivingOceanDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Living Ocean Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "LivingFlameDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Living Flame Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "LivingRainbowDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Living Rainbow Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MartianArmorDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Martian Armor Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MidnightRainbowDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Midnight Rainbow Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MirageDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Mirage Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "NegativeDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Negative Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "PixieDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Pixie Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "PhaseDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Phase Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "PurpleOozeDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Purple Ooze Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ReflectiveDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Reflective Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ReflectiveCopperDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Reflective Copper Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ReflectiveGoldDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Reflective Gold Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ReflectiveObsidianDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Reflective Obsidian Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ReflectiveMetalDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Reflective Metal Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ReflectiveSilverDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Reflective Silver Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ShadowDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Shadow Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ShiftingSandsDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Shifting Sands Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DevDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Dev Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "TwilightDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Twilight Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "WispDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Wisp Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "InfernalWispDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Infernal Wisp Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "UnicornWispDyePrice",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Unicorn Wisp Dye Price",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

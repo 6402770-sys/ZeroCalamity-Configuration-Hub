@@ -1,0 +1,1397 @@
+{
+  "mod": "HPAware",
+  "version": "1.0.6.1",
+  "tmlVersion": "2026.7.3.0",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2564503881\\2026.7\\HPAware.tmod",
+  "configs": [
+    {
+      "type": "Modconfig",
+      "fullName": "HPAware.Modconfig",
+      "scope": "ClientSide",
+      "fileName": "HPAware_Modconfig.json",
+      "displayName": "Configuration",
+      "members": [
+        {
+          "name": "DisableMLShader",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [],
+          "label": "Disable Moon Lord Shader",
+          "tooltip": "Moon Lord's shader may cause the 2 overlays below to be invisible\nCheck the box to disable",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "EnableHurtOverlay",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Hurt"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Enable Hurt Overlay",
+          "tooltip": "When damaged, overlay makes the edges of the screen red before quickly disappearing",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[i:29] Hurt Overlay"
+        },
+        {
+          "name": "HurtOverlayType",
+          "kind": "field",
+          "clrType": "System.String",
+          "attributes": [
+            {
+              "type": "OptionStringsAttribute",
+              "fullName": "Terraria.ModLoader.Config.OptionStringsAttribute",
+              "ctorArgs": [
+                [
+                  "HPOverlay",
+                  "NewHPOverlay",
+                  "HPOverlayFlat"
+                ]
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                255,
+                0,
+                0,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                "NewHPOverlay"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Overlay to use",
+          "tooltip": "Determines overlay type \nHPOverlay - Single color, covers screen edges (Retro/trippy lighting default)\nNew - Gradient, covers screen edges (Color/white lighting mode only)\nFlat - Single color, fills screen",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "HurtColor",
+          "kind": "field",
+          "clrType": "Microsoft.Xna.Framework.Color",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                "Microsoft.Xna.Framework.Color",
+                "255, 0, 0, 0"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:1073] Overlay Color",
+          "tooltip": "Note: Alpha values have no effect unless using retro/trippy lighting",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "HurtUseDarkColors",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [],
+          "label": "[i:1085] Use Darker Colors",
+          "tooltip": "Experimental\nUnsupported on retro/trippy lighting\nSet alpha to 255 for most accurate view (still has no effect on shader)\nWhite = Transparent",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "HurtAlpha",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0.1,
+                2
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                0,
+                0,
+                255,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1.5
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Overlay intensity",
+          "tooltip": "Determines overlay color intensity\nHigher = More intense",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "HurtSpeed",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                0,
+                0,
+                255,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                6
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Overlay fade speed",
+          "tooltip": "Determines how fast the overlay disappears\nHigher = Quicker",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "HaveIntensity",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [],
+          "label": "Use variable intensity",
+          "tooltip": "Experimental\nHurt overlay's intensity fluctuates depending on how often you get hurt\nRecommended with higher intensity values\nColor/white lighting mode only",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "EnableLowHpOverlay",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Low"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Enable Low HP Overlay",
+          "tooltip": "When active, overlay makes the edges of the screen pulsate red",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[i:29] Low HP Overlay"
+        },
+        {
+          "name": "ClassicLowHpOverlay",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [],
+          "label": "Use Classic Low HP Overlay",
+          "tooltip": "Instead of a gradient, it is a single color\nRetro/trippy lighting default",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "LowHpColor",
+          "kind": "field",
+          "clrType": "Microsoft.Xna.Framework.Color",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                "Microsoft.Xna.Framework.Color",
+                "255, 0, 0, 0"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "{$HurtColor.Label}",
+          "tooltip": "{$HurtColor.Tooltip}",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "LowHpUseDarkColors",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [],
+          "label": "{$HurtUseDarkColors.Label}",
+          "tooltip": "{$HurtUseDarkColors.Tooltip}",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "Overlaytrigger",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                0,
+                0,
+                255,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.25
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Low HP Percentage",
+          "tooltip": "Having HP lower or equal to this percentage activates overlay & sound",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "LowHpAlpha",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0.1,
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                0,
+                0,
+                255,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Overlay intensity",
+          "tooltip": "Determines overlay color intensity\nHigher = More intense",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "LowHpFlash",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                15
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                0,
+                0,
+                255,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                4
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Overlay flashing rate",
+          "tooltip": "Determines rate of flashing\nHigher = More flashing\n0 = No flashing",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "EnableLowHpAudio",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [],
+          "label": "[i:5117] Enable Audio",
+          "tooltip": "When active, a sound plays repeatedly\nDisabled by default",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "LowHpSound",
+          "kind": "field",
+          "clrType": "System.String",
+          "attributes": [
+            {
+              "type": "OptionStringsAttribute",
+              "fullName": "Terraria.ModLoader.Config.OptionStringsAttribute",
+              "ctorArgs": [
+                [
+                  "Bell",
+                  "Heartbeat",
+                  "Mana Chirp",
+                  "Click",
+                  "Bell (No Pitch)"
+                ]
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                255,
+                0,
+                0,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                "Bell"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:5117] Sound to use",
+          "tooltip": "Determines sound\nSee workshop page for custom sounds",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "LowHpSdFreq",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                180
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                0,
+                0,
+                255,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                35
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:5117] Sound frequency",
+          "tooltip": "Determines how often the sound plays (in ticks)\nLower = More often\n60 ticks = 1 second",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "EnableGrayVision",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Gray"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Enable Gray Vision",
+          "tooltip": "When active, screen turns gray the lower your health\nAlso applies to above overlays\nRequires Color/White lighting\nDisabled by default",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[i:1099] Gray Vision"
+        },
+        {
+          "name": "GrayTrigger",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                0,
+                0,
+                255,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.25
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Start Percentage",
+          "tooltip": "Having HP lower or equal to this percentage starts vision",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "GrayMaxIntensity",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                0,
+                0,
+                255,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Max Intensity",
+          "tooltip": "Determines maximum vision intensity at 0-1% HP\nHigher = More intense",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "EnableAudioMuffle",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Muffle"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Enable Music Muffle",
+          "tooltip": "When active, music gets quieter\nDisabled by default",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[i:2010] Music Muffle"
+        },
+        {
+          "name": "MuffleTrigger",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                0,
+                0,
+                255,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.25
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Start Percentage",
+          "tooltip": "Having HP lower or equal to this percentage starts muffle",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MuffleIntensity",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                0,
+                0,
+                255,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.3
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Muffle Intensity",
+          "tooltip": "Determines how quiet music becomes while active\nHigher = More quiet\n1 = Muted",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "EnableHPBar",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Bar"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Enable player HP Bar",
+          "tooltip": "When damaged, this appears below you much like every other HP bar",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[i:705] Player HP Bar"
+        },
+        {
+          "name": "HPBarDelay",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                10,
+                610
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                0,
+                0,
+                255,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                90
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Bar Duration",
+          "tooltip": "Determines how long it lingers on screen (in ticks)\n60 ticks = 1 second\nSet to 610 ticks for infinite",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "HPBarTrigger",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                0,
+                0,
+                255,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Bar Appear Percentage",
+          "tooltip": "Having HP lower or equal to this percentage lets the bar appear",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "HPBarOpacity",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                0,
+                0,
+                255,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Bar Opacity",
+          "tooltip": "Determines bar transparency",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "HPBarScale",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0.3,
+                2
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                0,
+                0,
+                255,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Bar Scale",
+          "tooltip": "Determines bar size",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "EnablePSAudio",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Potion"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Enable Potion Sickness Audio",
+          "tooltip": "Plays a higher-pitched potion-drink sound effect when potion sickness disappears",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[i:28] Potion Pop Up"
+        },
+        {
+          "name": "EnablePSVisual",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Enable Potion Sickness Visual",
+          "tooltip": "A potion icon will appear above the player when potion sickness disappears",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "PotionDelay",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                10,
+                180
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                0,
+                0,
+                255,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                60
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Visual Duration",
+          "tooltip": "Determines how long icon lingers on screen (in ticks)\n60 ticks = 1 second",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "PotionOpacity",
+          "kind": "field",
+          "clrType": "System.Byte",
+          "attributes": [
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                0,
+                0,
+                255,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                255
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Icon Opacity",
+          "tooltip": "Determines transparency of the icon\n255 = Fully visible\n0 = Invisible",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "PotionScale",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0.3,
+                2
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                0,
+                0,
+                255,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Icon Scale",
+          "tooltip": "Determines icon size",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "EnableBuffVisual",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Debuff"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Enable Debuff Pop Ups",
+          "tooltip": "When you get a debuff, the debuff's icon(s) will appear above the player for a second",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[i:2701] Debuff Pop Up\n(NOTE: Fargo's Mutant Mod adds a similar feature. If these don't seem to work, check their config)"
+        },
+        {
+          "name": "BuffLayout",
+          "kind": "field",
+          "clrType": "System.String",
+          "attributes": [
+            {
+              "type": "OptionStringsAttribute",
+              "fullName": "Terraria.ModLoader.Config.OptionStringsAttribute",
+              "ctorArgs": [
+                [
+                  "Most recent only",
+                  "Horizontal",
+                  "Vertical"
+                ]
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                255,
+                0,
+                0,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                "Vertical"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Layout to use",
+          "tooltip": "Determines icon layout\nMost recent only - shows the most recently gained debuff\nOther two show every current debuff in an orientation",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "EnableBuffTimer",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [],
+          "label": "Show Debuff Duration",
+          "tooltip": "Debuff icons will have their duration placed on top of them\nDisabled by default",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BuffDelay",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                10,
+                610
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                0,
+                0,
+                255,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                60
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Icon Duration",
+          "tooltip": "Determines how long icon(s) linger on screen (in ticks)\n60 ticks = 1 second\nSet to 610 ticks for infinite",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BuffOpacity",
+          "kind": "field",
+          "clrType": "System.Byte",
+          "attributes": [
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                0,
+                0,
+                255,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                255
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Icon Opacity",
+          "tooltip": "Determines transparency of the icon(s)\n255 = Fully visible\n0 = Invisible",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BuffScale",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0.3,
+                2
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                0,
+                0,
+                255,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Icon Scale",
+          "tooltip": "Determines icon size(s)",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "EnableEasyAddToBL",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [],
+          "label": "[i:2701] Allow adding to Blacklist by right-clicking icons",
+          "tooltip": "Lets you right-click debuff icons in-game to add them to list below\nOnce enabled, debuffs indicated by [i:2701] are not in the list",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DebuffBL",
+          "kind": "field",
+          "clrType": "System.Collections.Generic.List`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+          "attributes": [],
+          "label": "Debuff Blacklist",
+          "tooltip": "Any debuffs in this list will NOT have a pop up\nUse with feature above",
+          "initializer": {
+            "kind": "complex"
+          }
+        }
+      ]
+    },
+    {
+      "type": "NBuffList",
+      "fullName": "HPAware.NBuffList",
+      "scope": "ClientSide",
+      "fileName": "HPAware_NBuffList.json",
+      "displayName": "Debuff List",
+      "members": [
+        {
+          "name": "DebuffList",
+          "kind": "field",
+          "clrType": "HPAware.DebuffList",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "List"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Debuffs",
+          "tooltip": "",
+          "initializer": {
+            "kind": "complex"
+          },
+          "header": "[c/FFFF00:You don't need to touch this unless you know what you are doing.]\nCopy & paste desired debuffs below over to blacklist.\nMust be in-world to view, use restore defaults to refresh list.\nFor more info, find the debuff blacklist guide on this mod's Workshop page.",
+          "children": [
+            {
+              "name": "Debuffs",
+              "kind": "field",
+              "clrType": "System.Collections.Generic.List`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+              "attributes": [],
+              "label": "",
+              "tooltip": "",
+              "initializer": {
+                "kind": "complex"
+              }
+            }
+          ],
+          "objectType": "DebuffList"
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

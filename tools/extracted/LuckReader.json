@@ -1,0 +1,86 @@
+{
+  "mod": "LuckReader",
+  "version": "1.0.2",
+  "tmlVersion": "2023.6.25.36",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2873020090\\2023.6\\LuckReader.tmod",
+  "configs": [
+    {
+      "type": "Client",
+      "fullName": "LuckReader.Client",
+      "scope": "ClientSide",
+      "fileName": "LuckReader_Client.json",
+      "displayName": "Client",
+      "members": [
+        {
+          "name": "doPlayerBuff",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.LuckReader.Configs.Headers.DisableFeatures"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Display Luck Buff",
+          "tooltip": "Default: Enabled",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Disable Features"
+        },
+        {
+          "name": "checkInterval",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.LuckReader.Configs.Headers.TuneFeatures"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                60
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                5
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Interval to update Luck, in game-ticks",
+          "tooltip": "1 = 2 ticks (2/60ths of a second) - Default: 5",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Tune Features"
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

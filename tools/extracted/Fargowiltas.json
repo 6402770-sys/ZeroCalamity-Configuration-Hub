@@ -1,0 +1,1485 @@
+{
+  "mod": "Fargowiltas",
+  "version": "3.3.6.7",
+  "tmlVersion": "2026.2.3.0",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2570931073\\2026.2\\Fargowiltas.tmod",
+  "configs": [
+    {
+      "type": "FargoClientConfig",
+      "fullName": "Fargowiltas.Common.Configs.FargoClientConfig",
+      "scope": "ClientSide",
+      "fileName": "Fargowiltas_FargoClientConfig.json",
+      "displayName": "Client Config",
+      "members": [
+        {
+          "name": "ExpandedTooltips",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:171] More tooltips indicate Mutant Mod changes",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ExactTooltips",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:171] Tooltips display exact item speed and knockback",
+          "tooltip": "Item speed is listed in use time, meaning bigger number = slower.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "AnimatedRecipeGroups",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:9] Animated Recipe Groups",
+          "tooltip": "Whether recipe group sprites should flip through the viable items in the recipe group when displayed.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "HideUnlimitedBuffs",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:292] Hide unlimited buffs in tray",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DoubleTapDashDisabled",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:3097] Disable double-tap for dashes",
+          "tooltip": "Prevent dashes from using the normal double-tap keybind. The Dash key is available regardless of this config.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DoubleTapSetBonusDisabled",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:3776] Disable double-tap for Set Bonuses",
+          "tooltip": "Prevent set bonuses from using the normal double-tap keybind. The Set Bonus key is available regardless of this config.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MultiplayerDeathSpectate",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Multiplayer Death Spectate",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "TransparentFriendlyProjectiles",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:1309] Transparent Friendly Projectiles",
+          "tooltip": "Use with vanilla setting for Quality at Medium or Low for best results",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DebuffOpacity",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.75
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:1612] Debuff Display Max Opacity",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DebuffFaderRatio",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.75
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:1612] Debuff Duration Fader Strength",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "type": "FargoServerConfig",
+      "fullName": "Fargowiltas.Common.Configs.FargoServerConfig",
+      "scope": "ServerSide",
+      "fileName": "Fargowiltas_FargoServerConfig.json",
+      "displayName": "Server Config",
+      "members": [
+        {
+          "name": "Mutant",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.Fargowiltas.Configs.FargoServerConfig.Headers.TownNPCs"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:Fargowiltas/MutantMask] [c/ffffff:Mutant Can Spawn]",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Town NPCs"
+        },
+        {
+          "name": "Abom",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:Fargowiltas/AbominationnMask] [c/ffffff:Abominationn Can Spawn]",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "Devi",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:Fargowiltas/DevianttMask] [c/ffffff:Deviantt Can Spawn]",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "Lumber",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:Fargowiltas/LumberjackMask] [c/ffffff:LumberJack Can Spawn]",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "Squirrel",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:239] [c/ffffff:Squirrel Can Spawn]",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "CatchNPCs",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:267] Catch Town NPCs",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "NPCSales",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:267] Extra Town NPC sales",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SaferBoundNPCs",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:1274] Rescuable Town NPCs take no contact damage",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "Halloween",
+          "kind": "field",
+          "clrType": "Fargowiltas.SeasonSelections",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.Fargowiltas.Configs.FargoServerConfig.Headers.Seasons"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Normal",
+              "value": 0
+            },
+            {
+              "name": "AlwaysOn",
+              "value": 1
+            },
+            {
+              "name": "AlwaysOff",
+              "value": 2
+            }
+          ],
+          "enumAsString": false,
+          "label": "[i:1774] Halloween Season",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Seasons"
+        },
+        {
+          "name": "Christmas",
+          "kind": "field",
+          "clrType": "Fargowiltas.SeasonSelections",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Normal",
+              "value": 0
+            },
+            {
+              "name": "AlwaysOn",
+              "value": 1
+            },
+            {
+              "name": "AlwaysOff",
+              "value": 2
+            }
+          ],
+          "enumAsString": false,
+          "label": "[i:1869] Christmas Season",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DrunkWorld",
+          "kind": "field",
+          "clrType": "Fargowiltas.SeasonSelections",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.Fargowiltas.Configs.FargoServerConfig.Headers.Seeds"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Normal",
+              "value": 0
+            },
+            {
+              "name": "AlwaysOn",
+              "value": 1
+            },
+            {
+              "name": "AlwaysOff",
+              "value": 2
+            }
+          ],
+          "enumAsString": false,
+          "label": "[i:353] Drunk World",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Seeds"
+        },
+        {
+          "name": "BeeWorld",
+          "kind": "field",
+          "clrType": "Fargowiltas.SeasonSelections",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Normal",
+              "value": 0
+            },
+            {
+              "name": "AlwaysOn",
+              "value": 1
+            },
+            {
+              "name": "AlwaysOff",
+              "value": 2
+            }
+          ],
+          "enumAsString": false,
+          "label": "[i:1133] Bee World",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "WorthyWorld",
+          "kind": "field",
+          "clrType": "Fargowiltas.SeasonSelections",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Normal",
+              "value": 0
+            },
+            {
+              "name": "AlwaysOn",
+              "value": 1
+            },
+            {
+              "name": "AlwaysOff",
+              "value": 2
+            }
+          ],
+          "enumAsString": false,
+          "label": "[i:2107] For the Worthy World",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "CelebrationWorld",
+          "kind": "field",
+          "clrType": "Fargowiltas.SeasonSelections",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Normal",
+              "value": 0
+            },
+            {
+              "name": "AlwaysOn",
+              "value": 1
+            },
+            {
+              "name": "AlwaysOff",
+              "value": 2
+            }
+          ],
+          "enumAsString": false,
+          "label": "[i:3732] Celebration World",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ConstantWorld",
+          "kind": "field",
+          "clrType": "Fargowiltas.SeasonSelections",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Normal",
+              "value": 0
+            },
+            {
+              "name": "AlwaysOn",
+              "value": 1
+            },
+            {
+              "name": "AlwaysOff",
+              "value": 2
+            }
+          ],
+          "enumAsString": false,
+          "label": "[i:5109] Constant World",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "NoTrapsWorld",
+          "kind": "field",
+          "clrType": "Fargowiltas.SeasonSelections",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Normal",
+              "value": 0
+            },
+            {
+              "name": "AlwaysOn",
+              "value": 1
+            },
+            {
+              "name": "AlwaysOff",
+              "value": 2
+            }
+          ],
+          "enumAsString": false,
+          "label": "[i:510] No Traps World",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "RemixWorld",
+          "kind": "field",
+          "clrType": "Fargowiltas.SeasonSelections",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Normal",
+              "value": 0
+            },
+            {
+              "name": "AlwaysOn",
+              "value": 1
+            },
+            {
+              "name": "AlwaysOff",
+              "value": 2
+            }
+          ],
+          "enumAsString": false,
+          "label": "[i:4711] Remix World",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ZenithWorld",
+          "kind": "field",
+          "clrType": "Fargowiltas.SeasonSelections",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Normal",
+              "value": 0
+            },
+            {
+              "name": "AlwaysOn",
+              "value": 1
+            },
+            {
+              "name": "AlwaysOff",
+              "value": 2
+            }
+          ],
+          "enumAsString": false,
+          "label": "[i:4956] Zenith World",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "UnlimitedAmmo",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.Fargowiltas.Configs.FargoServerConfig.Headers.Unlimited"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:771] Unlimited Ammo at 3996+ in Hardmode",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Unlimited"
+        },
+        {
+          "name": "UnlimitedConsumableWeapons",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:42] Unlimited Consumable Weapons at 3996+ in Hardmode",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "UnlimitedPotionBuffsOn120",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:292] Unlimited Buffs and Bait when carried in certain stacks",
+          "tooltip": "30+ for potions and bait",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "EnemyHealth",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.Fargowiltas.Configs.FargoServerConfig.Headers.StatMultipliers"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:29] Enemy Health",
+          "tooltip": "Multiplies the health of all enemies.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Stat Multipliers"
+        },
+        {
+          "name": "BossHealth",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:29] Boss Health",
+          "tooltip": "Multiplies the health of all bosses. Highest multiplier between this or Enemy Health is applied.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "EnemyDamage",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:3507] Enemy Damage",
+          "tooltip": "Multiplies post-mitigation damage of all enemies and projectiles.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BossDamage",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:3507] Boss Damage",
+          "tooltip": "Multiplies post-mitigation damage of all bosses. Highest multiplier between this or Enemy Damage is applied.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BossApplyToAllWhenAlive",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Boss Multipliers Apply Universally",
+          "tooltip": "Boss Health and Boss Damage configs apply to all enemies while a boss is alive, rather than just bosses themselves.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ExtraBuffSlots",
+          "kind": "field",
+          "clrType": "System.UInt32",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.Fargowiltas.Configs.FargoServerConfig.Headers.Misc"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                99
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                22
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:3000] Additional Buff Slots",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Miscellaneous"
+        },
+        {
+          "name": "AnglerQuestInstantReset",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:2374] Angler Quest Instant Reset",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ExtraLures",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:2373] Extra Lures on Fishing Rods",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "StalkerMoneyTrough",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:3213] Stalker Money Trough",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "RottenEggs",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:1809] Powerful Rotten Eggs",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BannerRecipes",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:1683] Banner Recipes",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "IncreaseMaxStack",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:2] Increased Max Stacks",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ExtractSpeed",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:997] Increased Extractinator Speed",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "Fountains",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:909] Fountains Cause Biomes",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "PermanentStationsNearby",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:3198] Automatic Station Buffs When Nearby",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BossZen",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:3117] No enemies spawn during boss fights",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "PiggyBankAcc",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:87] Informational and Construction item inventory effects work in Piggy Bank",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ModdedPiggyBankAcc",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:87] Modded item inventory effects work in Piggy Bank",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "FasterLavaFishing",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:4881] Faster Fishing in Lava",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "TorchGodEX",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:5043] Torch God's Favor Automatically Swaps Placed Torches",
+          "tooltip": "Obeys true torch luck, which may differ from Torch God's Favor",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "PylonsIgnoreEvents",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:4876] Pylons Ignore Events",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SafeTerraformers",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:Fargowiltas/InstaBridge] Safe Terraformers",
+          "tooltip": "Terraformers such as Instabridge and City Buster avoid destroying any areas added to the Important Structures list.\nThis option is overly safe and will often avoid destroying even common things, such as cavern houses.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DisableTombstones",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:Fargowiltas/GraveBuster] Disable Tombstones",
+          "tooltip": "Makes Tombstones not spawn when players die.",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

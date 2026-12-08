@@ -1,0 +1,1893 @@
+{
+  "mod": "FancyLighting",
+  "version": "1.2.11",
+  "tmlVersion": "2026.9.3.1",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2822950837\\2026.9\\FancyLighting.tmod",
+  "configs": [
+    {
+      "type": "CompatibilityConfig",
+      "fullName": "FancyLighting.Config.Configs.CompatibilityConfig",
+      "scope": "ClientSide",
+      "fileName": "FancyLighting_CompatibilityConfig.json",
+      "displayName": "Compatibility Settings",
+      "members": [
+        {
+          "name": "DisableRenderingOptimizations",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "General"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Disable Rendering Optimizations",
+          "tooltip": "Disable some of the riskier rendering optimizations used by this mod\n\nMay prevent black screens and flickering when using other mods",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "General"
+        },
+        {
+          "name": "DisableMainMenuCapture",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Disable Filters on the Main Menu",
+          "tooltip": "Disable forced usage of the game's built-in Filter Manager on the main menu\n\nThis disables some graphical effects on the main menu\nMay prevent crashes on the main menu when using other mods",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DisableSmoothLightingDuringBossFights",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "SmoothLighting"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Disable Smooth Lighting During Boss Fights and Events",
+          "tooltip": "Disable {$Snippets.SmoothLighting} during boss fights and events\n\nAffects bosses with a boss health bar and events with a progress bar\nMay prevent visual issues with boss fights from other mods\n\n{$Snippets.PerformanceBenefit}",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Smooth Lighting"
+        },
+        {
+          "name": "UseAccurateGlowRendering",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Accurate Glow Rendering",
+          "tooltip": "Use a more accurate technique to render tile glow effects\n\nWhen disabled, glow effect brightness may differ from vanilla lighting\nThis setting should have minimal effect when using {$Snippets.FullHdr}\n\n{$Snippets.HighPerformanceImpact}",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DisableHdrEnhancedAlphaBlending",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "FullHdrRendering"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Disable Gamma-Correct Alpha Blending",
+          "tooltip": "Perform alpha blending between the foreground and background in a gamma-encoded color space\n\nWhen this setting is disabled, alpha blending is done in a linear color space\nVanilla graphics does alpha blending in a gamma-encoded color space\nAlpha blending in a gamma-encoded color space can make blended colors appear dull\nMay prevent visual issues with semitransparent objects from other mods\n\n{$Snippets.RequireRenderModeFullHdr}",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Full HDR Rendering"
+        },
+        {
+          "name": "DisableHdrLightingSync",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Disable Bright Light Synchronization",
+          "tooltip": "Disable synchronization between bright areas of the light map and the tile layers\n\nMay cause visual issues with bright, moving light sources\n\n{$Snippets.RequireRenderModeFullHdr}\n{$Snippets.PerformanceBenefit}",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DisableFrameTimingOptimizations",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "FancyLightingEngine"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Disable Frame Timing Optimizations",
+          "tooltip": "Disable frame timing optimizations used by the {$Snippets.FancyLightingEngine}",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Fancy Lighting Engine"
+        },
+        {
+          "name": "DisableSunAndMoonShaders",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "FancySky"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Disable Sun and Moon Shaders",
+          "tooltip": "Disable custom sun and moon shaders used by this mod\n\nMay prevent visual issues with other mods that modify sun or moon rendering\n\n{$Snippets.RequireFancyAtmosphereOrFullHdr}",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Fancy Sky"
+        }
+      ]
+    },
+    {
+      "type": "DeveloperConfig",
+      "fullName": "FancyLighting.Config.Configs.DeveloperConfig",
+      "scope": "ClientSide",
+      "fileName": "FancyLighting_DeveloperConfig.json",
+      "displayName": "Developer Settings",
+      "members": [
+        {
+          "name": "MonitorPerformance",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "General"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Performance Monitor",
+          "tooltip": "Collect and display performance statistics\n\nPrints statistics every 10 seconds",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "General"
+        },
+        {
+          "name": "DisableDithering",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Disable Dithering",
+          "tooltip": "Disable dithering\n\nDithering helps reduce or eliminate color banding\nDithering is added when using HDR rendering or custom color management settings",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "RenderOnlyLight",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "SmoothLighting"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Show Light Colors",
+          "tooltip": "Display light colors directly without tile and wall textures",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Smooth Lighting"
+        },
+        {
+          "name": "ShowFancySkyColorGradients",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "FancySky"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Show Fancy Sky Color Gradients",
+          "tooltip": "Show the color gradients used by {$Snippets.FancySky}\n\n[c/FF4000:Warning:] [c/FF9060:this obscures a large part of the screen]",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Fancy Sky"
+        }
+      ]
+    },
+    {
+      "type": "LightingConfig",
+      "fullName": "FancyLighting.Config.Configs.LightingConfig",
+      "scope": "ClientSide",
+      "fileName": "FancyLighting_LightingConfig.json",
+      "displayName": "Quality Settings",
+      "members": [
+        {
+          "name": "QualityPreset",
+          "kind": "property",
+          "clrType": "FancyLighting.Config.Enums.SettingsPreset",
+          "attributes": [
+            {
+              "type": "JsonPropertyAttribute",
+              "fullName": "Newtonsoft.Json.JsonPropertyAttribute",
+              "ctorArgs": [],
+              "namedArgs": {
+                "Order": 1000
+              }
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "FancyLighting.Config.Enums.SettingsPreset",
+                  "name": "MediumPreset",
+                  "value": 50
+                }
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "CustomPreset",
+              "value": 10
+            },
+            {
+              "name": "VanillaPreset",
+              "value": 20
+            },
+            {
+              "name": "LowPreset",
+              "value": 40
+            },
+            {
+              "name": "MediumPreset",
+              "value": 50
+            },
+            {
+              "name": "HighPreset",
+              "value": 55
+            },
+            {
+              "name": "UltraPreset",
+              "value": 60
+            }
+          ],
+          "enumAsString": false,
+          "label": "Quality Preset",
+          "tooltip": "Presets for the settings below",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "UseSmoothLighting",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "SmoothLighting"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Smooth Lighting",
+          "tooltip": "Use smooth lighting\n\nEliminates the blockiness of lighting present in vanilla graphics\n\n[c/FFFF80:The performance impact of this setting depends on single-threaded CPU and GPU performance]",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Smooth Lighting"
+        },
+        {
+          "name": "LightMapRenderMode",
+          "kind": "property",
+          "clrType": "FancyLighting.Config.Enums.RenderMode",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "FancyLighting.Config.Enums.RenderMode",
+                  "name": "Bicubic",
+                  "value": 1
+                }
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Bilinear",
+              "value": 0
+            },
+            {
+              "name": "Bicubic",
+              "value": 1
+            },
+            {
+              "name": "BicubicOverbright",
+              "value": 2
+            },
+            {
+              "name": "EnhancedHdr",
+              "value": 3
+            }
+          ],
+          "enumAsString": false,
+          "label": "Render Mode",
+          "tooltip": "How light is rendered\n\nHigh-dynamic-range rendering (HDRR) can display light with above 100% brightness\nWhen using HDR rendering, the final image is tone mapped to standard dynamic range (SDR)\n\n{$Snippets.HighPerformanceImpact}",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "UseLightMapBlurring",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Light Map Blurring",
+          "tooltip": "Whether to blur the light map\n\nApplies a per-tile blur to the light map before rendering\nSmooths sharp light transitions",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "UseEnhancedBlurring",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Enhanced Light Map Blurring",
+          "tooltip": "Use an improved method to blur the light map\n\nWhen enabled, the light absorption of each tile affects how the light map is blurred\n\n{$Snippets.RequireLightMapBlurring}",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SimulateNormalMaps",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Normal Maps",
+          "tooltip": "Render normal maps on tiles and walls\n\nMakes surfaces appear rough/bumpy\nNormal maps are automatically generated from tile and wall textures",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SimulateNonSolidNormals",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Normal Maps on Non-Solid Tiles",
+          "tooltip": "Whether normal maps are rendered on non-solid tiles\n\nPrimarily affects furniture\n\n{$Snippets.RequireNormalMaps}",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SimulateTileEntityNormals",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Normal Maps on Tile Entities",
+          "tooltip": "Whether normal maps are rendered on tile entities\n\nPrimarily affects tiles that are affected by wind\n\n{$Snippets.RequireNormalMaps}",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "UseTileEntitySmoothLighting",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Smooth Lighting on Tile Entities",
+          "tooltip": "Use smooth lighting on tile entities\n\nPrimarily affects tiles that are affected by wind",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "UseAmbientOcclusion",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "AmbientOcclusion"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Ambient Occlusion",
+          "tooltip": "Use ambient occlusion\n\nAdds shadows on background walls in areas near foreground tiles\n\n[c/FFFF80:The performance impact of this setting depends on GPU performance]",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Ambient Occlusion"
+        },
+        {
+          "name": "DoNonSolidAmbientOcclusion",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Ambient Occlusion from Non-Solid Tiles",
+          "tooltip": "Whether non-solid tiles generate ambient occlusion shadows\n\nPrimarily affects furniture",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DoTileEntityAmbientOcclusion",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Ambient Occlusion from Tile Entities",
+          "tooltip": "Whether tile entities generate ambient occlusion shadows\n\nPrimarily affects tiles that are affected by wind",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "UseFancyLightingEngine",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "FancyLightingEngine"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Fancy Lighting Engine",
+          "tooltip": "Use a more advanced lighting engine\n\nSpreads light more realistically with pronounced shadows\nHas a higher performance impact the more light sources there are on-screen\n\n[c/FFFF80:The performance impact of this setting depends on multithreaded CPU performance]",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Fancy Lighting Engine"
+        },
+        {
+          "name": "FancyLightingEngineMode",
+          "kind": "property",
+          "clrType": "FancyLighting.Config.Enums.LightingEngineMode",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "FancyLighting.Config.Enums.LightingEngineMode",
+                  "name": "Low",
+                  "value": 1
+                }
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Low",
+              "value": 1
+            },
+            {
+              "name": "Medium",
+              "value": 2
+            },
+            {
+              "name": "High",
+              "value": 4
+            }
+          ],
+          "enumAsString": false,
+          "label": "Lighting Quality",
+          "tooltip": "The quality of the light spreading algorithm\n\nPrimarily affects shadow accuracy\n\n{$Snippets.HighPerformanceImpact}",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "FancyLightingEngineUseTemporal",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Temporal Optimization",
+          "tooltip": "Use temporal optimization with the {$Snippets.FancyLightingEngine}\n\nAdjusts the lighting quality level using data from the previous lighting update\nImproves lighting performance in more intensely lit areas\nMay sometimes cause a slightly noticeable reduction in lighting quality\n\n{$Snippets.PerformanceBenefit}",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SimulateGlobalIllumination",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Global Illumination",
+          "tooltip": "Use a basic form of global illumination\n\nWhen enabled, indirect lighting makes shadows less dark\nTypically makes torches more effective in caves",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "UseFancySkyRendering",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "FancySky"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Fancy Atmosphere",
+          "tooltip": "Use improved atmosphere and sun rendering\n\nMay cause issues when taking large snapshots using camera mode",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Fancy Sky"
+        },
+        {
+          "name": "UseFancySkyColors",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Fancy Sky Light Colors",
+          "tooltip": "Use new colors for sunlight and moonlight\n\nPrimarily affects the color of sunlight around sunrise and sunset",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "UseFancySkyLighting",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Fancy Sky Light Shading",
+          "tooltip": "Use sunlight and moonlight shading\n\nAdds shading to clouds and normal maps from {$Snippets.SmoothLighting}",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "type": "PreferencesConfig",
+      "fullName": "FancyLighting.Config.Configs.PreferencesConfig",
+      "scope": "ClientSide",
+      "fileName": "FancyLighting_PreferencesConfig.json",
+      "displayName": "Preferences",
+      "members": [
+        {
+          "name": "ThreadCount",
+          "kind": "property",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "General"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                32
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                -1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Thread Count",
+          "tooltip": "How many threads {$Snippets.SmoothLighting} and the {$Snippets.FancyLightingEngine} use\n\nHigher values typically improve performance with diminishing returns\nValues greater than the number of CPU hardware threads may reduce performance\nThe default value should be close to optimal\n\n{$Snippets.SignificantPerformanceEffect}",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "General"
+        },
+        {
+          "name": "OutputImageGamma",
+          "kind": "property",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "ColorManagement"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                100,
+                340
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                220
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Gamma",
+          "tooltip": "The gamma of the final image, multiplied by 100\n\nHigher values result in a brighter image with decreased contrast\nRecommended to set to the gamma of the display\nIf the display gamma is unknown, adjust according to preference",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Color Management"
+        },
+        {
+          "name": "UseSrgb",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "sRGB Output",
+          "tooltip": "Use the sRGB tone curve in the final image\n\nMakes dark colors darker and more saturated\nThis setting overrides the gamma setting\nRecommended to enable if using HDR in Windows 11 or if the image is washed out",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "NormalMapsIntensity",
+          "kind": "property",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "SmoothLighting"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Normal Map Strength",
+          "tooltip": "The strength of rendered normal maps\n\nHigher values make surfaces appear rougher/bumpier",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Smooth Lighting"
+        },
+        {
+          "name": "FineNormalMaps",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Fine Normal Maps",
+          "tooltip": "Toggles between coarse and fine normal maps\n\nCoarse normal maps are generated at half resolution, matching vanilla textures\nFine normal maps are generated at full resolution\nRecommended to enable when using HD textures",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "UseGrayscaleLighting",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Grayscale Lighting",
+          "tooltip": "Display light in grayscale\n\nEnable to remove all color from lighting",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ToneMappingOperator",
+          "kind": "property",
+          "clrType": "FancyLighting.Config.Enums.ToneMappingPreset",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "FullHdrRendering"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "FancyLighting.Config.Enums.ToneMappingPreset",
+                  "name": "Natural",
+                  "value": 1
+                }
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DropdownAttribute",
+              "fullName": "Terraria.ModLoader.Config.DropdownAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Natural",
+              "value": 1
+            },
+            {
+              "name": "Filmic",
+              "value": 2
+            },
+            {
+              "name": "Linear",
+              "value": 100
+            }
+          ],
+          "enumAsString": false,
+          "label": "Tone Mapping Operator",
+          "tooltip": "Which tone mapping operator (TMO) is used\n\nAffects the overall appearance of colors and contrast in the final image\nThe Linear TMO can be used with other programs to output HDR to the display\n\n{$Snippets.RequireRenderModeFullHdr}",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Full HDR Rendering"
+        },
+        {
+          "name": "Exposure",
+          "kind": "property",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                -20,
+                20
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Exposure",
+          "tooltip": "The exposure of the image before tone mapping, in 1/10ths of a stop\n\nHigher values result in a brighter image\n\n{$Snippets.RequireRenderModeFullHdr}",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "VibranceBoost",
+          "kind": "property",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                15
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Vibrance Boost",
+          "tooltip": "How much to boost the vibrance of colors\n\nA value of 0 leaves colors unchanged\n\n{$Snippets.RequireRenderModeFullHdr}",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "HighlightBoost",
+          "kind": "property",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                6
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Highlight Boost",
+          "tooltip": "How much to boost the brightness of highlights\n\nHigher values result in brighter and more desaturated highlights\nA value of 0 preserves the color of highlights\nPrimarily affects torch flames\n\n{$Snippets.RequireRenderModeFullHdr}\n{$Snippets.NoEffectLinearToneMapping}",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "HdrBloom",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Bloom",
+          "tooltip": "Render bloom\n\nAdds a soft glow around bright objects\n\n{$Snippets.RequireRenderModeFullHdr}",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BloomRadius",
+          "kind": "property",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Bloom Radius",
+          "tooltip": "The radius of the bloom effect\n\nHigher values result in a larger glow around bright objects\n\n{$Snippets.RequireRenderModeFullHdr}",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BloomStrength",
+          "kind": "property",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                15
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                3
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Bloom Strength",
+          "tooltip": "The strength of the bloom effect\n\nHigher values result in a brighter glow around bright objects\n\n{$Snippets.RequireRenderModeFullHdr}",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "UseStarburstEffect",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Starburst",
+          "tooltip": "Render diffraction spikes\n\nAdds a starburst effect radiating from bright objects in addition to bloom\n\n{$Snippets.RequireRequireRenderModeFullHdrAndHdrBloom}",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "StarburstStrength",
+          "kind": "property",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                15
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                4
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Starburst Strength",
+          "tooltip": "The strength of the starburst effect\n\nHigher values result in more pronounced diffraction spikes\n\n{$Snippets.RequireRequireRenderModeFullHdrAndHdrBloom}",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "StarburstLength",
+          "kind": "property",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                15
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                7
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Starburst Size",
+          "tooltip": "The size of the starburst effect\n\nHigher values result in longer diffraction spikes\n\n{$Snippets.RequireRequireRenderModeFullHdrAndHdrBloom}",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "AmbientOcclusionRadius",
+          "kind": "property",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "AmbientOcclusion"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                4
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                4
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Ambient Occlusion Radius",
+          "tooltip": "The radius of blur used to generate ambient occlusion shadows\n\nHigher values result in larger ambient occlusion shadows",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Ambient Occlusion"
+        },
+        {
+          "name": "AmbientOcclusionIntensity",
+          "kind": "property",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                20,
+                500
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                25
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                200
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Ambient Occlusion Exponent (%)",
+          "tooltip": "How strongly light is affected by ambient occlusion\n\nHigher values result in larger, darker ambient occlusion shadows",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "AmbientLightProportion",
+          "kind": "property",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                5,
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                75
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Ambient Light Proportion (%)",
+          "tooltip": "The proportion of light affected by ambient occlusion\n\nHigher values result in darker ambient occlusion shadows",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "FancyLightingEngineLightLoss",
+          "kind": "property",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "FancyLightingEngine"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                50
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Shadow Strength (%)",
+          "tooltip": "How much light is lost exiting solid blocks\n\nHigher values result in darker shadows\nA value of 100% blocks all light from exiting solid blocks",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Fancy Lighting Engine"
+        },
+        {
+          "name": "FancyLightingEngineLightAbsorption",
+          "kind": "property",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                50,
+                200
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Solid Block Light Absorption (%)",
+          "tooltip": "How much light is absorbed by solid blocks\n\nLower values allow light to spread farther into solid blocks\nA value of 100% is equivalent to vanilla",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "FancyLightingEngineIndirectBrightness",
+          "kind": "property",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                5,
+                95
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                50
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Indirect Lighting Brightness (%)",
+          "tooltip": "How bright indirect lighting is compared to direct lighting\n\n{$Snippets.RequireGlobalIllumination}",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "FancyLightingEngineNonSolidOpaque",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Shadows from Non-Solid Tiles",
+          "tooltip": "Whether light is lost exiting non-solid tiles\n\nPrimarily affects vines",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "FancySkyColorGradientsPreset",
+          "kind": "property",
+          "clrType": "FancyLighting.Config.Enums.SkyColorGradientsPreset",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "FancySky"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "FancyLighting.Config.Enums.SkyColorGradientsPreset",
+                  "name": "Natural",
+                  "value": 1
+                }
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DropdownAttribute",
+              "fullName": "Terraria.ModLoader.Config.DropdownAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Natural",
+              "value": 1
+            },
+            {
+              "name": "Vivid",
+              "value": 2
+            }
+          ],
+          "enumAsString": false,
+          "label": "Sky Light Color Gradients Preset",
+          "tooltip": "Which set of sky light color gradients is used\n\nHas the largest effect around sunrise and sunset\n\n{$Snippets.RequireFancyAtmosphereOrFancySkyLightColors}",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Fancy Sky"
+        },
+        {
+          "name": "CloudShadingStrength",
+          "kind": "property",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Cloud Shading Strength",
+          "tooltip": "The strength of shading on clouds\n\nHigher values make clouds appear bumpier\n\n{$Snippets.RequireFancySkyLightShading}",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DepthOfField",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Miscellaneous"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Depth of Field",
+          "tooltip": "Render depth of field blur\n\nApplies a blur to the background to make it appear out of focus",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Miscellaneous"
+        },
+        {
+          "name": "DepthOfFieldRadius",
+          "kind": "property",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                2
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Depth of Field Blur Radius",
+          "tooltip": "The radius of the blur used in the depth of field effect",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

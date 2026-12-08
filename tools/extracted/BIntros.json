@@ -1,0 +1,47 @@
+{
+  "mod": "BIntros",
+  "version": "2.4",
+  "tmlVersion": "2023.6.25.36",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\3003323203\\2023.6\\BIntros.tmod",
+  "configs": [
+    {
+      "type": "BIntrosConfig",
+      "fullName": "BIntros.BIntrosConfig",
+      "scope": "ClientSide",
+      "fileName": "BIntros_BIntrosConfig.json",
+      "displayName": "Boss Introductions Configuration",
+      "members": [
+        {
+          "name": "DisabledBosses",
+          "kind": "property",
+          "clrType": "System.Collections.Generic.List`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Disabled Boss Intros"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "List the names of the bosses for which you want to disable the intro"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Disabled Boss Intros",
+          "tooltip": "List the names of the bosses for which you want to disable the intro",
+          "initializer": {
+            "kind": "complex"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

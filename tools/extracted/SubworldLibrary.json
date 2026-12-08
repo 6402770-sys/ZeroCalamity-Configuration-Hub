@@ -1,0 +1,39 @@
+{
+  "mod": "SubworldLibrary",
+  "version": "2.3.0.1",
+  "tmlVersion": "2026.6.3.6",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2785100219\\2026.6\\SubworldLibrary.tmod",
+  "configs": [
+    {
+      "type": "Config",
+      "fullName": "SubworldLibrary.Config",
+      "scope": "ServerSide",
+      "fileName": "SubworldLibrary_Config.json",
+      "displayName": "Config",
+      "members": [
+        {
+          "name": "PreloadSubservers",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Preload Subservers",
+          "tooltip": "Massively reduces subworld load times in Multiplayer\nUses ~0.5GB of RAM on light modpacks",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

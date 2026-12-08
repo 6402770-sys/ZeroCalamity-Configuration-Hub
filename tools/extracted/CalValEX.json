@@ -1,0 +1,575 @@
+{
+  "mod": "CalValEX",
+  "version": "11.4.2",
+  "tmlVersion": "2026.6.3.4",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2824688804\\2026.6\\CalValEX.tmod",
+  "configs": [
+    {
+      "type": "CalValEXConfig",
+      "fullName": "CalValEX.CalValEXConfig",
+      "scope": "ServerSide",
+      "fileName": "CalValEX_CalValEXConfig.json",
+      "displayName": "Config",
+      "members": [
+        {
+          "name": "DisableVanityDrops",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.CalValEX.Configs.Drops"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Disable All Drops",
+          "tooltip": "Disables all of the mod's direct drops",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Drops"
+        },
+        {
+          "name": "ConfigBossBlocks",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Disable Boss Block Drops",
+          "tooltip": "Makes it so that bosses and their bags no longer drop blocks",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "FatDog",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.CalValEX.Configs.Pets"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "True Size",
+          "tooltip": "Makes a certain pet a lot larger when true",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Pets"
+        },
+        {
+          "name": "SupCombo",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Superstitious Spirit Parade",
+          "tooltip": "Allows the Superstitious Jewel to summon the 11 ingredient pets used to craft it",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DragonballName",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Disable Dragonball Easter Egg",
+          "tooltip": "Disables the easter egg caused by the Dragonball pet",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "Polterskin",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Disable Toy Scythe Skins",
+          "tooltip": "Makes it so that the Toy Scythe's pet always uses its default skin",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "Pitbul",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Disable Pitbull Barking",
+          "tooltip": "Makes it so that the Pitbull pet doesn't bark at rare enemies",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "TownNPC",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.CalValEX.Configs.Gameplay"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Disable Town NPCs",
+          "tooltip": "Prevents the Oracle and Jelly Priestess from spawning",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Gameplay"
+        },
+        {
+          "name": "IsopodBait",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Disable Isopod Bait Scaling",
+          "tooltip": "Makes it so that Abyssal Isopods have max bait power at all times",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "CritterSpawns",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Disable Critter Spawns",
+          "tooltip": "Makes it so that all Calamity's Vanities critters no longer spawn naturally",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "GroundMountLol",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Disable Mount Nerf",
+          "tooltip": "Disables the stat cripple which ground mounts give",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "UseFables",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Use Calamity Fables Content",
+          "tooltip": "While the Calamity Fables mod is enabled, equivalents from it will be prioritized.\nFor example, Calamity's Vanities' Desert Scourge drops will drop from Calamity Fables' Desert Scourge instead of Calamity's.\nDisable this to have Calamity's equivalents prioritized.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "AprilFoolsContent",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.CalValEX.Configs.OtherHeader"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "April Fools Content",
+          "tooltip": "Disables April Fools content when disabled",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Other"
+        },
+        {
+          "name": "DiscordRichPresence",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Discord Rich Presence ([c/ffa11:Requires DRP Mod!])",
+          "tooltip": "Whether or not to initialize the Discord Rich Presence addons for the Discord Rich Presence mod by Purplefin Neptuna.\nRequires that mod to be active in order to do anything.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "OwnerOnly",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Enable Server Owner Exclusive Config Access",
+          "tooltip": "Recommended for Host & Play or hosting server on same machine you play on.\nIf not enabled, all users can make changes to the config",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "HerosPerm",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Enable Hero's Mod Config Changes via Permission System",
+          "tooltip": "For those that use Heros Mod in multiplayer.\nIf not enabled, all users can make changes to the config",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

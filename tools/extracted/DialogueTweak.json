@@ -1,0 +1,262 @@
+{
+  "mod": "DialogueTweak",
+  "version": "1.6.3",
+  "tmlVersion": "2026.1.3.3",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2563815443\\2026.1\\DialogueTweak.tmod",
+  "configs": [
+    {
+      "type": "Configuration",
+      "fullName": "DialogueTweak.Configuration",
+      "scope": "ClientSide",
+      "fileName": "DialogueTweak_Configuration.json",
+      "displayName": "Configuration",
+      "members": [
+        {
+          "name": "TextScrollingMode",
+          "kind": "field",
+          "clrType": "DialogueTweak.Configuration+TextScrollingSpeed",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "DialogueTweak.Configuration+TextScrollingSpeed",
+                  "name": "Regular",
+                  "value": 1
+                }
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Slow",
+              "value": 0
+            },
+            {
+              "name": "Regular",
+              "value": 1
+            },
+            {
+              "name": "Fast",
+              "value": 2
+            },
+            {
+              "name": "Disabled",
+              "value": 3
+            }
+          ],
+          "enumAsString": false,
+          "label": "Text Scrolling",
+          "tooltip": "Determines how fast NPC dialogue text will appear letter by letter. This can be disabled",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DisplayPreference",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Display NPC Living Preferences",
+          "tooltip": "Shows NPC's preferences for biomes and other NPCs. This is a qol feature added by this mod",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DisplayHappiness",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Display NPC Happiness Percentage",
+          "tooltip": "Shows NPC's happiness percentage (price modifier). This is a qol feature from Terraria v1.4.5",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "VanillaUI",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Use Vanilla Chat GUI",
+          "tooltip": "Allows you to open the vanilla dialogue panel in the game\nIf the UI of this mod is not compatible with other mods or there are bugs, try enable this option",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ShowSwapButton",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Toggle GUI Style Button",
+          "tooltip": "A shortcut displayed in the upper right corner of the dialogue panel\nto switch between vanilla and modded dialogue panels",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "PortraitDrawStyle",
+          "kind": "field",
+          "clrType": "DialogueTweak.Configuration+PortraitStyle",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "DialogueTweak.Configuration+PortraitStyle",
+                  "name": "LiveReaction",
+                  "value": 0
+                }
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "LiveReaction",
+              "value": 0
+            },
+            {
+              "name": "Portrait",
+              "value": 1
+            },
+            {
+              "name": "Retro",
+              "value": 2
+            },
+            {
+              "name": "Profile",
+              "value": 3
+            }
+          ],
+          "enumAsString": false,
+          "label": "Portrait Style",
+          "tooltip": "Change the way the NPC chat portraits are drawn\nIf there is a problem with the default portrait display, try change the style",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "PortraitFbStyle",
+          "kind": "field",
+          "clrType": "DialogueTweak.Configuration+PortraitFallbackStyle",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "DialogueTweak.Configuration+PortraitFallbackStyle",
+                  "name": "LiveReaction",
+                  "value": 0
+                }
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "LiveReaction",
+              "value": 0
+            },
+            {
+              "name": "Retro",
+              "value": 1
+            },
+            {
+              "name": "Profile",
+              "value": 2
+            }
+          ],
+          "enumAsString": false,
+          "label": "Portrait Fallback Style",
+          "tooltip": "Change the way the NPC chat portraits are drawn, if the NPC don't have v1.4.5 portrait\nOnly works when 'Portrait Style' is set to 'Portrait'",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "PortraitAnimation",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Portrait Animation",
+          "tooltip": "Determines whether NPC portraits will have the bouncing animation when they are talking",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

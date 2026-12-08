@@ -1,0 +1,200 @@
+{
+  "mod": "WingSlotExtra",
+  "version": "1.4.9",
+  "tmlVersion": "2026.8.3.0",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2597324266\\2026.8\\WingSlotExtra.tmod",
+  "configs": [
+    {
+      "type": "WingSlotGameplayConfig",
+      "fullName": "WingSlotExtra.WingSlotGameplayConfig",
+      "scope": "ServerSide",
+      "fileName": "WingSlotExtra_WingSlotGameplayConfig.json",
+      "displayName": "(WingSlotExtra) Mod Settings",
+      "members": [
+        {
+          "name": "AllowMultipleWings",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Experimental: Sequential Wing Flight",
+          "tooltip": "Equip different wings in functional accessory slots to gain separate flight reserves.\nWings with the longest duration fly first, then switch when depleted.\nLanding and normal flight resets refill all equipped wings.\nDuplicate wing types do not stack. Vanity wings do not contribute.\nSoaring Insignia keeps infinite flight. Other mods' flight effects may need compatibility support.\nApplies to every player. Disabled by default; requires reloading mods.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "LoadoutSupportEnabled",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Separate Wing Slot for Each Loadout",
+          "tooltip": "ON (default): Each equipment loadout has its own Wing Slot.\nOFF: Share one functional wing, vanity wing, dye, and visibility setting across all three loadouts.\nWhen turning OFF, the currently equipped items remain in the shared slot.\nItems from the other Wing Slot loadouts are dropped at your character on the next world entry; collect them.\nWhen turning ON again, the shared items stay in the selected loadout; other Wing Slot loadouts start empty.\nOnly the dedicated Wing Slot is shared. Other accessory slots are unchanged.\nApplies to every player. Requires reloading mods.",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "WingSlotConfig",
+      "fullName": "WingSlotExtra.WingSlotConfig",
+      "scope": "ClientSide",
+      "fileName": "WingSlotExtra_WingSlotConfig.json",
+      "displayName": "(WingSlotExtra) Player Settings",
+      "members": [
+        {
+          "name": "SlotsNextToAccessories",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.WingSlotExtra.Configuration.WingSlotHeader"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelKeyAttribute",
+              "ctorArgs": [
+                "$Mods.WingSlotExtra.Configuration.SlotsAtAccesories"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipKeyAttribute",
+              "ctorArgs": [
+                "$Mods.WingSlotExtra.Configuration.SlotsAtAccesoriesTooltip"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:156] Wing Slot Next to Accessories",
+          "tooltip": "Place the Wing Slot next to accessories (ON)\nNext to equipment (pets, minecart, etc.) (OFF)",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          },
+          "header": "Wing Slot Settings"
+        },
+        {
+          "name": "SlotsAlongAccessories",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelKeyAttribute",
+              "ctorArgs": [
+                "$Mods.WingSlotExtra.Configuration.SlotsAlongAccessories"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipKeyAttribute",
+              "ctorArgs": [
+                "$Mods.WingSlotExtra.Configuration.SlotsAlongAccessoriesTooltip"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:212] Merge Wing Slot to Accessories",
+          "tooltip": "Place the Wing Slot along the accessory column (ON)\nTo the left of the accessory column (OFF)",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        },
+        {
+          "name": "AllowAccessorySlots",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelKeyAttribute",
+              "ctorArgs": [
+                "$Mods.WingSlotExtra.Configuration.AllowAccessorySlots"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipKeyAttribute",
+              "ctorArgs": [
+                "$Mods.WingSlotExtra.Configuration.AllowAccessorySlotsTooltip"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:4978] Allow Wings in Accessory Slots",
+          "tooltip": "Wings can be placed in accessory slots other than the Wing Slot.",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

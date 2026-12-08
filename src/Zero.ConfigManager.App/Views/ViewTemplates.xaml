@@ -1,0 +1,148 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:vm="clr-namespace:Zero.ConfigManager.App.ViewModels"
+                    xmlns:views="clr-namespace:Zero.ConfigManager.App.Views"
+                    xmlns:c="clr-namespace:Zero.ConfigManager.App.Controls">
+
+    <!-- Page view models -> pages -->
+    <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+        <views:DashboardPage />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:PerformanceViewModel}">
+        <views:PerformancePage />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:CategoryPageViewModel}">
+        <views:SettingsListPage />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:SearchViewModel}">
+        <views:SettingsListPage />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:ProfilesViewModel}">
+        <views:ProfilesPage />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:BackupsViewModel}">
+        <views:BackupsPage />
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type vm:SettingsPageViewModel}">
+        <views:SettingsPage />
+    </DataTemplate>
+
+    <!-- Dialog contents. Note: no app-wide DataTemplate for System.String, it would restyle the text of every Button. -->
+
+    <DataTemplate DataType="{x:Type vm:ReviewChangesViewModel}">
+        <Grid>
+            <TextBlock Text="There are no pending changes." Style="{StaticResource CaptionText}"
+                       Visibility="{Binding IsEmpty, Converter={StaticResource BoolToVisibility}}" />
+            <ScrollViewer MaxHeight="360" VerticalScrollBarVisibility="Auto">
+                <ItemsControl ItemsSource="{Binding Items}" Margin="0,0,12,0">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type vm:ReviewItemViewModel}">
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Title}" Style="{StaticResource BodyStrongText}" TextTrimming="CharacterEllipsis" />
+                                    <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                        <TextBlock Text="{Binding CurrentText}" Style="{StaticResource CaptionText}" />
+                                        <TextBlock Text="  →  " Style="{StaticResource CaptionText}" />
+                                        <TextBlock Text="{Binding NewText}" Style="{StaticResource CaptionText}" Foreground="{StaticResource AccentHoverBrush}" FontWeight="SemiBold" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <Button Grid.Column="1" Style="{StaticResource IconButton}" Content="{StaticResource GlyphClose}"
+                                        Command="{Binding RemoveCommand}" ToolTip="Remove this change" VerticalAlignment="Center" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Grid>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:PresetConfirmViewModel}">
+        <StackPanel>
+            <TextBlock Text="{Binding Summary}" Style="{StaticResource BodyText}" Foreground="{StaticResource Text2Brush}" TextWrapping="Wrap" />
+            <Border Margin="0,12,0,0" Padding="12,8" CornerRadius="{StaticResource RadiusControl}" Background="{StaticResource WarningSoftBrush}"
+                    Visibility="{Binding HasWarning, Converter={StaticResource BoolToVisibility}}">
+                <TextBlock Text="{Binding Warning}" Style="{StaticResource CaptionText}" Foreground="{StaticResource WarningBrush}" TextWrapping="Wrap" />
+            </Border>
+            <ScrollViewer MaxHeight="300" VerticalScrollBarVisibility="Auto" Margin="0,12,0,0">
+                <ItemsControl ItemsSource="{Binding Items}" Margin="0,0,12,0">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type vm:PreviewItemViewModel}">
+                            <Grid Margin="0,0,0,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Title}" Style="{StaticResource CaptionText}" Foreground="{StaticResource TextBrush}" TextTrimming="CharacterEllipsis" Margin="0,0,12,0" />
+                                <TextBlock Grid.Column="1" Text="{Binding Change}" Style="{StaticResource CaptionText}" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:ProfileDetailsDialogViewModel}">
+        <StackPanel>
+            <TextBlock Text="Name" Style="{StaticResource CaptionText}" Margin="0,0,0,4" />
+            <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" MaxLength="80" />
+            <StackPanel Visibility="{Binding ShowDescription, Converter={StaticResource BoolToVisibility}}">
+                <TextBlock Text="Description (optional)" Style="{StaticResource CaptionText}" Margin="0,12,0,4" />
+                <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}" MaxLength="300" TextWrapping="Wrap" AcceptsReturn="False"
+                         Height="72" VerticalContentAlignment="Top" Padding="10,8" />
+            </StackPanel>
+        </StackPanel>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type vm:ImportPreviewViewModel}">
+        <ScrollViewer MaxHeight="400" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="0,0,12,0">
+                <TextBlock Text="{Binding Summary}" Style="{StaticResource BodyText}" Foreground="{StaticResource Text2Brush}" TextWrapping="Wrap" />
+
+                <Border Margin="0,12,0,0" Padding="12,8" CornerRadius="{StaticResource RadiusControl}" Background="{StaticResource ErrorSoftBrush}"
+                        Visibility="{Binding HasErrors, Converter={StaticResource BoolToVisibility}}">
+                    <ItemsControl ItemsSource="{Binding Errors}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}" Style="{StaticResource CaptionText}" Foreground="{StaticResource ErrorBrush}" TextWrapping="Wrap" Margin="0,2" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Border>
+
+                <Border Margin="0,12,0,0" Padding="12,8" CornerRadius="{StaticResource RadiusControl}" Background="{StaticResource WarningSoftBrush}"
+                        Visibility="{Binding HasWarnings, Converter={StaticResource BoolToVisibility}}">
+                    <ItemsControl ItemsSource="{Binding Warnings}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}" Style="{StaticResource CaptionText}" Foreground="{StaticResource WarningBrush}" TextWrapping="Wrap" Margin="0,2" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Border>
+
+                <StackPanel Visibility="{Binding HasItems, Converter={StaticResource BoolToVisibility}}">
+                    <c:SpacedTextBlock SpacedText="What will change" Style="{StaticResource OverlineText}" Margin="0,16,0,8" />
+                    <ItemsControl ItemsSource="{Binding Items}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:PreviewItemViewModel}">
+                                <Grid Margin="0,0,0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Title}" Style="{StaticResource CaptionText}" Foreground="{StaticResource TextBrush}" TextTrimming="CharacterEllipsis" Margin="0,0,12,0" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Change}" Style="{StaticResource CaptionText}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </DataTemplate>
+</ResourceDictionary>

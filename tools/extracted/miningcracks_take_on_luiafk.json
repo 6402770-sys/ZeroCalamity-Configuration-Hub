@@ -1,0 +1,745 @@
+{
+  "mod": "miningcracks_take_on_luiafk",
+  "version": "1.2.5",
+  "tmlVersion": "2024.3.3.2",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2831752947\\2024.3\\miningcracks_take_on_luiafk.tmod",
+  "configs": [
+    {
+      "type": "SettingsConfigClient",
+      "fullName": "miningcracks_take_on_luiafk.Config.SettingsConfigClient",
+      "scope": "ClientSide",
+      "fileName": "miningcracks_take_on_luiafk_SettingsConfigClient.json",
+      "displayName": "LuiAFK Config Client",
+      "members": [
+        {
+          "name": "certainPotionsEnable",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Different_Enabling/Disabling_Options"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Certain Unlimited Potion",
+          "tooltip": "If Certain Unlimited Potion is enabled or not.\nWill not trigger buffs if the Item is in inventory.\nCurrently has no effect at all!!!!",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Different Enabling / Disabling Options"
+        }
+      ]
+    },
+    {
+      "type": "LuiAFKConfig",
+      "fullName": "miningcracks_take_on_luiafk.Config.LuiAFKConfig",
+      "scope": "ServerSide",
+      "fileName": "miningcracks_take_on_luiafk_LuiAFKConfig.json",
+      "displayName": "LuiAFK Config Server",
+      "members": [
+        {
+          "name": "harvesterAvailability",
+          "kind": "field",
+          "clrType": "System.String",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Harvester"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                255,
+                51,
+                0,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "OptionStringsAttribute",
+              "fullName": "Terraria.ModLoader.Config.OptionStringsAttribute",
+              "ctorArgs": [
+                [
+                  "Disabled",
+                  "Normal+",
+                  "Expert+",
+                  "Master+"
+                ]
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                "Expert+"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Harvesters",
+          "tooltip": "At what difficulty Harvesters are available.\nOptions are : Disabled, Normal+, Expert+ and Master+\nDefault is Expert+",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Harvester Config"
+        },
+        {
+          "name": "potionsEnable",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Potions"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Unlimited Potions",
+          "tooltip": "If Unlimited Potions are enabled or not.\nWill not trigger buffs if the Item is in inventory.\nWill not trigger vanilla buffs if they are a stack of 30+.\nDefault is true",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Potions & Buffs Configs"
+        },
+        {
+          "name": "vanillaPotionsEnable",
+          "kind": "field",
+          "clrType": "System.String",
+          "attributes": [
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                51,
+                204,
+                51,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "OptionStringsAttribute",
+              "fullName": "Terraria.ModLoader.Config.OptionStringsAttribute",
+              "ctorArgs": [
+                [
+                  "Disabled",
+                  "Always",
+                  "1 Unlimited Potion Present"
+                ]
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                "1 Unlimited Potion Present"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Vanilla Potion Auto-Apply",
+          "tooltip": "If Vanilla Potions are Auto-Applied if they are a Stack of 30+.\nOptions are : Disabled, Always and 1 Unlimited Potion Present.\nDefault value is 1 Unlimited Potion Present",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "PaperAmountForScrollCrafting",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Paper amount for crafting",
+          "tooltip": "The number of paper required for the scroll crafting.\n0 disable the paper needed for craft.\nDefault value is 5.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ultimateBattlerTimer",
+          "kind": "field",
+          "clrType": "System.String",
+          "attributes": [
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                51,
+                153,
+                255,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "OptionStringsAttribute",
+              "fullName": "Terraria.ModLoader.Config.OptionStringsAttribute",
+              "ctorArgs": [
+                [
+                  "Disabled",
+                  "Before Enable",
+                  "Before Disable"
+                ]
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                "Before Enable"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Ultimate Battler Timer",
+          "tooltip": "If Ultimate Battler Buff has a Timer of 5 seconds before the Buff is activated, before the Buff is deactivated or if the timer is disabled.\nOptions are : Disabled, Before Enable and After Enable\nDefault is Before Enable",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "manaEnable",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Accessories"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelArgsAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelArgsAttribute",
+              "ctorArgs": [
+                [
+                  "miningcracks_take_on_luiafk/UnlimitedManaAccessory",
+                  "miningcracks_take_on_luiafk/UnlimitedManaAccessory1",
+                  "miningcracks_take_on_luiafk/UnlimitedManaAccessory2",
+                  "miningcracks_take_on_luiafk/UnlimitedManaAccessory3",
+                  "miningcracks_take_on_luiafk/UnlimitedManaAccessory4",
+                  "miningcracks_take_on_luiafk/UnlimitedManaAccessory5"
+                ]
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Unlimited Mana [i:{0}] [i:{1}] [i:{2}] [i:{3}] [i:{4}] [i:{5}]",
+          "tooltip": "If Unlimited Mana are enabled or not.\nWill not trigger buffs if the Item is in inventory.\nDefault is true",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Accessories Option"
+        },
+        {
+          "name": "superTools",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelArgsAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelArgsAttribute",
+              "ctorArgs": [
+                [
+                  "miningcracks_take_on_luiafk/FasterMining",
+                  "miningcracks_take_on_luiafk/ToolTime",
+                  "miningcracks_take_on_luiafk/SuperToolTime"
+                ]
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Super Tools [i:{0}] [i:{1}] [i:{2}]",
+          "tooltip": "If the Dig Faster, Tool time and Home Improvement are enabled or not.\nWill not trigger buffs if the Item is in inventory.\nDefault is true",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "boneEnable",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "NPC"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Spawn Bone Merchant Town NPC",
+          "tooltip": "If the Bone Merchant is able to spawn or not.\nWill not remove already spawned Bone Merchant Town NPC.\nDefault is true",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "NPCs Options"
+        },
+        {
+          "name": "merchantEnable",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Spawn Travelling Merchant Town NPC",
+          "tooltip": "If the Travelling Merchant Town NPC is able to spawn or not.\nWill not remove already spawned Travelling Merchant Town NPC.\nDefault is true",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "builderEnable",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Tools"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelArgsAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelArgsAttribute",
+              "ctorArgs": [
+                [
+                  "miningcracks_take_on_luiafk/ComboRod"
+                ]
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Auto-Builders [i:{0}]",
+          "tooltip": "If any Builder-Item/Tool is able to be obtained and used.\nDefault is true",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Tools & Mics options"
+        },
+        {
+          "name": "worldRemoverEnable",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelArgsAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelArgsAttribute",
+              "ctorArgs": [
+                [
+                  "miningcracks_take_on_luiafk/DrillMount"
+                ]
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Improved Drill Mount [i:{0}]",
+          "tooltip": "If Improved Drill Mount is able to be obtained and used.\nDefault is true",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "moneyEnable",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelArgsAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelArgsAttribute",
+              "ctorArgs": [
+                [
+                  "miningcracks_take_on_luiafk/MoneyCollector"
+                ]
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Money Collector [i:{0}]",
+          "tooltip": "If Money Collector is able to be obtained and used.\nDefault is true",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "killerEnable",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelArgsAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelArgsAttribute",
+              "ctorArgs": [
+                [
+                  "miningcracks_take_on_luiafk/UnlimitedMerchantKiller"
+                ]
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Unlimited Merchant Killer [i:{0}]",
+          "tooltip": "If Unlimited Merchant Killer is able to be obtained and used.\nDefault is true",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "magnetEnable",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelArgsAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelArgsAttribute",
+              "ctorArgs": [
+                [
+                  "miningcracks_take_on_luiafk/LootMagnet"
+                ]
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Loot Magnet [i:{0}]",
+          "tooltip": "If Loot Magnet is able to be obtained and used.\nDefault is true",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "neededQuests",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Fishing"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Extra Fishing Bobbers",
+          "tooltip": "How many Angler quests are needed per extra bobber.\n0 disable this option.\nValue can go in between 0 to 100.\nDefault is 5 quests",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Fishing rods Bobbers"
+        },
+        {
+          "name": "rangerAmmo",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Ammo"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                10000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                3996
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Unlimited Ammo Ranged Weapons",
+          "tooltip": "How much Ranged Ammo you need for not consuming the item.\n0 disable this option.\nValues can go in between 0 to 10000.\nDefault is 3996",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Ammo Options"
+        },
+        {
+          "name": "thrownAmmo",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                10000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                999
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Unlimited Ammo Thrown Weapons",
+          "tooltip": "How much Thrown Ammo you need for not consuming the item.\n0 disable this option.\nValues can go in between 0 to 10000.\nDefault is 999",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

@@ -1,0 +1,14 @@
+<UserControl x:Class="Zero.ConfigManager.App.Controls.StatCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:Zero.ConfigManager.App.Controls"
+             x:Name="Root" Focusable="False">
+    <Border Style="{StaticResource CardBorder}" Padding="16,14">
+        <StackPanel>
+            <c:SpacedTextBlock SpacedText="{Binding Label, ElementName=Root}" Style="{StaticResource OverlineText}" TextTrimming="CharacterEllipsis" />
+            <TextBlock Text="{Binding Value, ElementName=Root}" Style="{StaticResource TitleText}" Margin="0,6,0,0" TextTrimming="CharacterEllipsis" />
+            <TextBlock Text="{Binding Caption, ElementName=Root}" Style="{StaticResource CaptionText}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"
+                       Visibility="{Binding Caption, ElementName=Root, Converter={StaticResource NullToVisibility}}" />
+        </StackPanel>
+    </Border>
+</UserControl>

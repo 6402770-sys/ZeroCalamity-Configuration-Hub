@@ -1,0 +1,155 @@
+{
+  "mod": "AutoTrash",
+  "version": "0.8.1.1",
+  "tmlVersion": "2026.7.3.0",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2565540604\\2026.7\\AutoTrash.tmod",
+  "configs": [
+    {
+      "type": "AutoTrashClientConfig",
+      "fullName": "AutoTrash.AutoTrashClientConfig",
+      "scope": "ClientSide",
+      "fileName": "AutoTrash_AutoTrashClientConfig.json",
+      "displayName": "Auto Trash Client Config",
+      "members": [
+        {
+          "name": "SlotPositionX",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                8
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                10
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "AutoTrash Slot Icon Position X",
+          "tooltip": "Customize the position of the AutoTrash slot measured left to right from the 1st hotbar",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SlotPositionY",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                10
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "AutoTrash Slot Icon Position Y",
+          "tooltip": "Customize the position of the AutoTrash slot measured top to bottom from the top hotbar",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SellInstead",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Sell items instead",
+          "tooltip": "Will sell items on pickup instead of trashing them",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "PreventSpawn",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Immediately despawn Auto-Trashed items",
+          "tooltip": "Will prevent items in the Auto-Trash list from spawning.\nUseful when AFK Farming. AutoSell will not work when this is enabled.\n\nDoes not work on server.",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "type": "AutoTrashServerConfig",
+      "fullName": "AutoTrash.AutoTrashServerConfig",
+      "scope": "ServerSide",
+      "fileName": "AutoTrash_AutoTrashServerConfig.json",
+      "displayName": "Auto Trash Server Config",
+      "members": [
+        {
+          "name": "SellValue",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                15
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "AutoSell % sell value",
+          "tooltip": "Customize the sell value of a item, default merchant sell value is 20%, mod's default sell value is ~15%",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

@@ -1,0 +1,2058 @@
+{
+  "mod": "DefinitiveMultiplayer",
+  "version": "0.1.9",
+  "tmlVersion": "2026.6.3.4",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\3775560806\\2026.6\\DefinitiveMultiplayer.tmod",
+  "configs": [
+    {
+      "type": "ServerConfig",
+      "fullName": "DefinitiveMultiplayer.Common.Configs.ServerConfig",
+      "scope": "ServerSide",
+      "fileName": "DefinitiveMultiplayer_ServerConfig.json",
+      "displayName": "Server Config",
+      "members": [
+        {
+          "name": "TeamToJoin",
+          "kind": "field",
+          "clrType": "DefinitiveMultiplayer.Common.Configs.TeamToJoinOption",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Teams"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                110,
+                62,
+                168,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DropdownAttribute",
+              "fullName": "Terraria.ModLoader.Config.DropdownAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "DefinitiveMultiplayer.Common.Configs.TeamToJoinOption",
+                  "name": "Red",
+                  "value": 1
+                }
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "None",
+              "value": 0
+            },
+            {
+              "name": "Red",
+              "value": 1
+            },
+            {
+              "name": "Green",
+              "value": 2
+            },
+            {
+              "name": "Blue",
+              "value": 3
+            },
+            {
+              "name": "Yellow",
+              "value": 4
+            },
+            {
+              "name": "Pink",
+              "value": 5
+            }
+          ],
+          "enumAsString": false,
+          "label": "[i:TeamBlockWhite] Auto-Join Team",
+          "tooltip": "Automatically put joining players on this team.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Teams"
+        },
+        {
+          "name": "UnlimitedTeamTeleport",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                110,
+                62,
+                168,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ExpandableChildrenAttribute",
+              "fullName": "DefinitiveMultiplayer.Common.Configs.ExpandableChildrenAttribute",
+              "ctorArgs": [
+                [
+                  "BlockUnlimitedTeleportDuringBoss"
+                ]
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "DefinitiveMultiplayer.Common.Configs.ExpandableToggleElement"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:WormholePotion] Free Teammate Teleport",
+          "tooltip": "Map-click to teleport to teammates for free.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BlockUnlimitedTeleportDuringBoss",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                110,
+                62,
+                168,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "DefinitiveMultiplayer.Common.Configs.NestedChildPlaceholderElement"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Block Free Teleport During Bosses",
+          "tooltip": "Disable free teammate teleport during boss fights.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BossFightStatsEnabled",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                110,
+                62,
+                168,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:DPSMeter] Allow Boss Stats Feed",
+          "tooltip": "Allow the live boss stats overlay (players can still hide it).",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SharedHealthEnabled",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Modes"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                110,
+                62,
+                168,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ExpandableChildrenAttribute",
+              "fullName": "DefinitiveMultiplayer.Common.Configs.ExpandableChildrenAttribute",
+              "ctorArgs": [
+                [
+                  "SharedHealthBossesOnly",
+                  "SharedHealthMultiplier"
+                ]
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "DefinitiveMultiplayer.Common.Configs.ExpandableToggleElement"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:CrossNecklace] Shared Team Health",
+          "tooltip": "One shared HP bar for the whole team.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Modes"
+        },
+        {
+          "name": "SharedHealthBossesOnly",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                110,
+                62,
+                168,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "DefinitiveMultiplayer.Common.Configs.NestedChildPlaceholderElement"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Only During Boss Fights",
+          "tooltip": "Shared HP only while a boss is alive.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SharedHealthMultiplier",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                110,
+                62,
+                168,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "DefinitiveMultiplayer.Common.Configs.NestedChildPlaceholderElement"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0.5,
+                2
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.05
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.75
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Team HP Multiplier",
+          "tooltip": "How large the shared HP bar is relative to the team.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "PlayerSwapEnabled",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                110,
+                62,
+                168,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ExclusiveToggleGroupAttribute",
+              "fullName": "DefinitiveMultiplayer.Common.Configs.ExclusiveToggleGroupAttribute",
+              "ctorArgs": [
+                "Modes"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ExpandableChildrenAttribute",
+              "fullName": "DefinitiveMultiplayer.Common.Configs.ExpandableChildrenAttribute",
+              "ctorArgs": [
+                [
+                  "PlayerSwapIntervalMinutes"
+                ]
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "DefinitiveMultiplayer.Common.Configs.ExpandableToggleElement"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:TeleportationPotion] Player Swap",
+          "tooltip": "Living teammates randomly switch places on a timer.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "PlayerSwapIntervalMinutes",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                110,
+                62,
+                168,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "DefinitiveMultiplayer.Common.Configs.NestedChildPlaceholderElement"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                30
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                5
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Swap Every (Minutes)",
+          "tooltip": "How many minutes between teammate position swaps.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MarkedEnabled",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                110,
+                62,
+                168,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ExclusiveToggleGroupAttribute",
+              "fullName": "DefinitiveMultiplayer.Common.Configs.ExclusiveToggleGroupAttribute",
+              "ctorArgs": [
+                "Modes"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ExpandableChildrenAttribute",
+              "fullName": "DefinitiveMultiplayer.Common.Configs.ExpandableChildrenAttribute",
+              "ctorArgs": [
+                [
+                  "MarkedIntervalSeconds",
+                  "MarkedDamageTakenMult",
+                  "MarkedDamageDealtMult"
+                ]
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "DefinitiveMultiplayer.Common.Configs.ExpandableToggleElement"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:BattlePotion] Marked",
+          "tooltip": "During bosses, one living player is marked on a timer.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MarkedIntervalSeconds",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                110,
+                62,
+                168,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "DefinitiveMultiplayer.Common.Configs.NestedChildPlaceholderElement"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                15,
+                120
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                60
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Mark Every (Seconds)",
+          "tooltip": "How often the mark moves to another living player (15-120).",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MarkedDamageTakenMult",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                110,
+                62,
+                168,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "DefinitiveMultiplayer.Common.Configs.NestedChildPlaceholderElement"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                3
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.05
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1.5
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Marked Damage Taken",
+          "tooltip": "Extra damage the marked player takes on top of Boss Balance.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MarkedDamageDealtMult",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                110,
+                62,
+                168,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "DefinitiveMultiplayer.Common.Configs.NestedChildPlaceholderElement"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                3
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.05
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1.15
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Marked Damage Dealt",
+          "tooltip": "Extra damage the marked player deals on top of Boss Balance.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "HotPotatoEnabled",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                110,
+                62,
+                168,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ExclusiveToggleGroupAttribute",
+              "fullName": "DefinitiveMultiplayer.Common.Configs.ExclusiveToggleGroupAttribute",
+              "ctorArgs": [
+                "Modes"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ExpandableChildrenAttribute",
+              "fullName": "DefinitiveMultiplayer.Common.Configs.ExpandableChildrenAttribute",
+              "ctorArgs": [
+                [
+                  "HotPotatoBossesOnly",
+                  "HotPotatoIntervalSeconds",
+                  "HotPotatoSpeedBonusPercent",
+                  "HotPotatoTeamOnly"
+                ]
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "DefinitiveMultiplayer.Common.Configs.ExpandableToggleElement"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:ExplosiveBunny] Hot Potato",
+          "tooltip": "Pass by touch, or explode when the fuse hits zero.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "HotPotatoBossesOnly",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                110,
+                62,
+                168,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "DefinitiveMultiplayer.Common.Configs.NestedChildPlaceholderElement"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Only During Boss Fights",
+          "tooltip": "Hot Potato only while a boss is alive.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "HotPotatoIntervalSeconds",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                110,
+                62,
+                168,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "DefinitiveMultiplayer.Common.Configs.NestedChildPlaceholderElement"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                30,
+                300
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                15
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                90
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Potato Fuse (Seconds)",
+          "tooltip": "How long until the potato explodes (30-300).",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "HotPotatoSpeedBonusPercent",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                110,
+                62,
+                168,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "DefinitiveMultiplayer.Common.Configs.NestedChildPlaceholderElement"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                25
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Potato Speed Bonus %",
+          "tooltip": "Extra movement speed for the player holding the potato.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "HotPotatoTeamOnly",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                110,
+                62,
+                168,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "DefinitiveMultiplayer.Common.Configs.NestedChildPlaceholderElement"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Same Team Only",
+          "tooltip": "Only teammates can hold or receive the potato.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BossFightLives",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "BossLives"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                110,
+                62,
+                168,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "DefinitiveMultiplayer.Common.Configs.BossFightPlayerLivesElement"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                6
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                3
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:HealingPotion] Player Life Limit",
+          "tooltip": "Lives per player in a boss fight. Vanilla means no limit.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Boss Lives"
+        },
+        {
+          "name": "BossFightTeamLives",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                110,
+                62,
+                168,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "DefinitiveMultiplayer.Common.Configs.BossFightTeamLivesElement"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                21
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                21
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:SuperHealingPotion] Team Life Limit",
+          "tooltip": "Shared team lives in a boss fight. Vanilla means no limit.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BossFightDamageMultiplier",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "BossBalance"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                110,
+                62,
+                168,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0.5,
+                3
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:AvengerEmblem] Damage You Take",
+          "tooltip": "How hard bosses hit you. 1 is normal.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Boss Balance"
+        },
+        {
+          "name": "BossFightDamageDealtMultiplier",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                110,
+                62,
+                168,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0.5,
+                3
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:WarriorEmblem] Damage You Deal",
+          "tooltip": "How hard you hit bosses. 1 is normal.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BossFightBossHealthMultiplier",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                110,
+                62,
+                168,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0.5,
+                3
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.25
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:MechanicalEye] Boss Max Health",
+          "tooltip": "Boss health when they spawn. 1 is normal.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "RespawnBaseSeconds",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Respawn"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                110,
+                62,
+                168,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                120
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                5
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:Stopwatch] Respawn Wait (Seconds)",
+          "tooltip": "How long you wait to respawn by default.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Respawn"
+        },
+        {
+          "name": "RespawnTimer",
+          "kind": "field",
+          "clrType": "DefinitiveMultiplayer.Common.Configs.RespawnTimerAdjustments",
+          "attributes": [
+            {
+              "type": "ExpandAttribute",
+              "fullName": "Terraria.ModLoader.Config.ExpandAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "DefinitiveMultiplayer.Common.Configs.ExpandableObjectElement"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                110,
+                62,
+                168,
+                192
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:FastClock] Timer Add-ons",
+          "tooltip": "Extra options that change respawn wait in bosses and events.",
+          "initializer": {
+            "kind": "complex"
+          },
+          "children": [
+            {
+              "name": "ExtraSecondsPerPlayer",
+              "kind": "field",
+              "clrType": "System.Int32",
+              "attributes": [
+                {
+                  "type": "BackgroundColorAttribute",
+                  "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+                  "ctorArgs": [
+                    110,
+                    62,
+                    168,
+                    192
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "SliderColorAttribute",
+                  "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+                  "ctorArgs": [
+                    224,
+                    165,
+                    56,
+                    128
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "RangeAttribute",
+                  "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                  "ctorArgs": [
+                    0,
+                    30
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "IncrementAttribute",
+                  "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                  "ctorArgs": [
+                    1
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DrawTicksAttribute",
+                  "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+                  "ctorArgs": [],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DefaultValueAttribute",
+                  "fullName": "System.ComponentModel.DefaultValueAttribute",
+                  "ctorArgs": [
+                    3
+                  ],
+                  "namedArgs": {}
+                }
+              ],
+              "label": "+Sec Per Extra Player",
+              "tooltip": "During bosses, add this many seconds for each extra player in the world.",
+              "initializer": {
+                "kind": "constant",
+                "value": 3
+              }
+            },
+            {
+              "name": "BossMultiplier",
+              "kind": "field",
+              "clrType": "System.Single",
+              "attributes": [
+                {
+                  "type": "BackgroundColorAttribute",
+                  "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+                  "ctorArgs": [
+                    110,
+                    62,
+                    168,
+                    192
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "SliderColorAttribute",
+                  "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+                  "ctorArgs": [
+                    224,
+                    165,
+                    56,
+                    128
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "RangeAttribute",
+                  "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                  "ctorArgs": [
+                    0.5,
+                    3
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "IncrementAttribute",
+                  "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                  "ctorArgs": [
+                    0.1
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DrawTicksAttribute",
+                  "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+                  "ctorArgs": [],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DefaultValueAttribute",
+                  "fullName": "System.ComponentModel.DefaultValueAttribute",
+                  "ctorArgs": [
+                    1.5
+                  ],
+                  "namedArgs": {}
+                }
+              ],
+              "label": "Boss Multiplier",
+              "tooltip": "Make boss-fight respawns longer or shorter. 1 is unchanged.",
+              "initializer": {
+                "kind": "constant",
+                "value": 1.5
+              }
+            },
+            {
+              "name": "EventMultiplier",
+              "kind": "field",
+              "clrType": "System.Single",
+              "attributes": [
+                {
+                  "type": "BackgroundColorAttribute",
+                  "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+                  "ctorArgs": [
+                    110,
+                    62,
+                    168,
+                    192
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "SliderColorAttribute",
+                  "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+                  "ctorArgs": [
+                    224,
+                    165,
+                    56,
+                    128
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "RangeAttribute",
+                  "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                  "ctorArgs": [
+                    0.5,
+                    3
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "IncrementAttribute",
+                  "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                  "ctorArgs": [
+                    0.1
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DrawTicksAttribute",
+                  "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+                  "ctorArgs": [],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DefaultValueAttribute",
+                  "fullName": "System.ComponentModel.DefaultValueAttribute",
+                  "ctorArgs": [
+                    1
+                  ],
+                  "namedArgs": {}
+                }
+              ],
+              "label": "Event Multiplier",
+              "tooltip": "Make respawns longer or shorter during events. 1 is unchanged.",
+              "initializer": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "name": "ExtraSecondsPerBossDeath",
+              "kind": "field",
+              "clrType": "System.Int32",
+              "attributes": [
+                {
+                  "type": "BackgroundColorAttribute",
+                  "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+                  "ctorArgs": [
+                    110,
+                    62,
+                    168,
+                    192
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "SliderColorAttribute",
+                  "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+                  "ctorArgs": [
+                    224,
+                    165,
+                    56,
+                    128
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "RangeAttribute",
+                  "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                  "ctorArgs": [
+                    0,
+                    60
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "IncrementAttribute",
+                  "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                  "ctorArgs": [
+                    1
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DrawTicksAttribute",
+                  "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+                  "ctorArgs": [],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DefaultValueAttribute",
+                  "fullName": "System.ComponentModel.DefaultValueAttribute",
+                  "ctorArgs": [
+                    3
+                  ],
+                  "namedArgs": {}
+                }
+              ],
+              "label": "+Sec Per Boss Death",
+              "tooltip": "During the same boss, each death makes your next wait this much longer.",
+              "initializer": {
+                "kind": "constant",
+                "value": 3
+              }
+            }
+          ],
+          "objectType": "RespawnTimerAdjustments"
+        },
+        {
+          "name": "RespawnHealthPercent",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                110,
+                62,
+                168,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                100
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:LifeCrystal] Health on Respawn %",
+          "tooltip": "How full your health is when you respawn.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "RespawnManaPercent",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                110,
+                62,
+                168,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                100
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:ManaCrystal] Mana on Respawn %",
+          "tooltip": "How full your mana is when you respawn.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "RespawnAtTeammateDuringBoss",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                110,
+                62,
+                168,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:MagicMirror] Respawn Beside Teammate",
+          "tooltip": "During bosses, respawn next to the teammate you were watching.",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "type": "ClientConfig",
+      "fullName": "DefinitiveMultiplayer.Common.Configs.ClientConfig",
+      "scope": "ClientSide",
+      "fileName": "DefinitiveMultiplayer_ClientConfig.json",
+      "displayName": "Client Config",
+      "members": [
+        {
+          "name": "SpectateOnDeath",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Display"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                110,
+                62,
+                168,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:Binoculars] Spectate When Dead",
+          "tooltip": "Auto-spectate teammates after you die.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Display"
+        },
+        {
+          "name": "ShowBossFightStats",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                110,
+                62,
+                168,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:Radar] Show Boss Stats Feed",
+          "tooltip": "Show the boss stats overlay (if the server allows it).",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

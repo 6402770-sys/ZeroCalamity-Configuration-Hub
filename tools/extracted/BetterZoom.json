@@ -1,0 +1,299 @@
+{
+  "mod": "BetterZoom",
+  "version": "5.3.0",
+  "tmlVersion": "2026.6.3.4",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2562953970\\2026.6\\BetterZoom.tmod",
+  "configs": [
+    {
+      "type": "Config",
+      "fullName": "BetterZoom.Config",
+      "scope": "ClientSide",
+      "fileName": "BetterZoom_Config.json",
+      "displayName": "Config",
+      "members": [
+        {
+          "name": "scaleBackground",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [],
+          "label": "Scale Background",
+          "tooltip": "This toggles if the background should zoom too",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "cursorScale",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0.1,
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Cursor Scale",
+          "tooltip": "This changes the size of your cursor",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "zoomRange",
+          "kind": "field",
+          "clrType": "BetterZoom.FloatRange",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0.1,
+                50
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "BetterZoom.DualRangeElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Zoom Range",
+          "tooltip": "This changes the maximal and minimal amount of zoom you can set",
+          "initializer": {
+            "kind": "complex"
+          },
+          "children": [
+            {
+              "name": "min",
+              "kind": "field",
+              "clrType": "System.Single",
+              "attributes": [],
+              "label": "min",
+              "tooltip": "",
+              "initializer": {
+                "kind": "complex"
+              }
+            },
+            {
+              "name": "max",
+              "kind": "field",
+              "clrType": "System.Single",
+              "attributes": [],
+              "label": "max",
+              "tooltip": "",
+              "initializer": {
+                "kind": "complex"
+              }
+            }
+          ],
+          "objectType": "FloatRange"
+        },
+        {
+          "name": "UIScaleRange",
+          "kind": "field",
+          "clrType": "BetterZoom.FloatRange",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0.5,
+                5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "BetterZoom.DualRangeElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "UIScale Range",
+          "tooltip": "This changes the minimum and maximum amount of UI scale you can set",
+          "initializer": {
+            "kind": "complex"
+          },
+          "children": [
+            {
+              "name": "min",
+              "kind": "field",
+              "clrType": "System.Single",
+              "attributes": [],
+              "label": "min",
+              "tooltip": "",
+              "initializer": {
+                "kind": "complex"
+              }
+            },
+            {
+              "name": "max",
+              "kind": "field",
+              "clrType": "System.Single",
+              "attributes": [],
+              "label": "max",
+              "tooltip": "",
+              "initializer": {
+                "kind": "complex"
+              }
+            }
+          ],
+          "objectType": "FloatRange"
+        },
+        {
+          "name": "disableUIZoomHotkey",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Disable UI Zoom Hotkey",
+          "tooltip": "Disables the Shift+Plus/Shift+Minus Hotkey to change the UI zoom",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "renderMoreTiles",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Render more tiles",
+          "tooltip": "Turning this on renders more tiles outside the normal view range.\nNote: This will make the game noticeably laggier the more you zoom out. I can't do anything about that.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "tileRenderLimit",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0.1,
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "BetterZoom.ZoomIndicatorElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Tile render limit",
+          "tooltip": "This sets at which zoom level you can see more tiles. The lower it is, the laggier the game but the more tiles you can see. \nFor example if you set this to 0.5 (50%) you can see tiles up to 50% zoom.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "zoomSpeed",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0.1,
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Zoom speed",
+          "tooltip": "Changes how fast you zoom in using the keyboard. 1 is normal speed, 10 is 10x faster.",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

@@ -1,0 +1,493 @@
+{
+  "mod": "LureBaitDisplay",
+  "version": "1.1.3",
+  "tmlVersion": "2025.12.3.0",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\3069195391\\2025.12\\LureBaitDisplay.tmod",
+  "configs": [
+    {
+      "type": "ClientConfig",
+      "fullName": "LureBaitDisplay.ClientConfig",
+      "scope": "ClientSide",
+      "fileName": "LureBaitDisplay_ClientConfig.json",
+      "displayName": "Client Config",
+      "members": [
+        {
+          "name": "EnableDraw",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "DrawStyle"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                20,
+                105,
+                239,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Toggle bait display",
+          "tooltip": "Controls whether the bait you are using will be displayed attached to your fishing hook\nMost other options rely on this being enabled",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Display settings"
+        },
+        {
+          "name": "HookDraw",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                20,
+                105,
+                239,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Toggle fishing hook",
+          "tooltip": "Controls whether the fishing hook itself is shown\nThis does not impact or rely on bait display",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "UseCustomDrawScale",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                27,
+                145,
+                255,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Use custom bait scale",
+          "tooltip": "Bait textures will be rescaled to fit a set size (Bait scale)\nThis can look strange, but fixes possible issues with abnormally large or small bait textures",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "CustomDrawScale",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                27,
+                145,
+                255,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                16
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                500
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Bait scale",
+          "tooltip": "Used by 'Use custom bait scale' to decide the size the bait appears as",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DrawOver",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                41,
+                53,
+                230,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Display bait over fishing hook",
+          "tooltip": "Bait will be displayed infront of the fishing hook instead of behind it",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "RotationWithVelocity",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Movement"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                223,
+                63,
+                255,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                145,
+                21,
+                216,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                -2,
+                2
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Bait rotation with movement",
+          "tooltip": "Determines how much the bait rotates with the hook's horizontal movement\nSet this to 0 to disable rotation",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Movement & texture settings"
+        },
+        {
+          "name": "FlipWithDirection",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                223,
+                63,
+                255,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Flip bait with hook direction",
+          "tooltip": "Flips the bait's texture based on the direction the hook is moving\nThis also applies to horizontal offset",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "FlipDirection",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                145,
+                21,
+                216,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Flip bait texture",
+          "tooltip": "Flips the bait's texture regardless of hook direction\nThis does not apply to horizontal offset",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DrawOffsetY",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Offset"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                255,
+                58,
+                77,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                -5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                -200,
+                200
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Vertical offset",
+          "tooltip": "How much further downwards the bait is displayed\nThis can go negative, displaying it further upwards",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Display offsets"
+        },
+        {
+          "name": "DrawOffsetX",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                198,
+                26,
+                78,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                -200,
+                200
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Horizontal offset",
+          "tooltip": "How much further to the right the bait is displayed\nThis can go negative, displaying it further left",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "OriginOffsetX",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                249,
+                27,
+                138,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                186,
+                12,
+                128,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.5
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Horizontal origin point",
+          "tooltip": "Sets how far across the bait texture the origin is set (left -> right)\n(0 = left edge, 0.5 = middle, 1 = right edge)\nOrigin defines the centerpoint of rotation and scale\nThis will affect the bait's position",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "OriginOffsetY",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                186,
+                12,
+                128,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                249,
+                27,
+                138,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Vertical origin point",
+          "tooltip": "Sets how far down the bait texture the origin is set (top -> bottom)\n(0 = top, 0.5 = middle, 1 = bottom)\nOrigin defines the centerpoint of rotation and scale\nThis will affect the bait's position",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

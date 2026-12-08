@@ -1,0 +1,593 @@
+{
+  "mod": "ShimmerQoL",
+  "version": "1.1.5.5",
+  "tmlVersion": "2025.11.3.1",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\3058372966\\2025.11\\ShimmerQoL.tmod",
+  "configs": [
+    {
+      "type": "Config",
+      "fullName": "ShimmerQoL.Config",
+      "scope": "ServerSide",
+      "fileName": "ShimmerQoL_Config.json",
+      "displayName": "Config",
+      "members": [
+        {
+          "name": "transmuteTooltip",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Tooltips"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Display Transmutation Tooltip",
+          "tooltip": "This mod adds a special tooltip to items that have unique transumutations when thrown in Shimmer\nSuch items are labled 'transmutable'\nNote that this won't affect items whose shimmer result isn't an item (Ex: Sparkle Slime Balloon)\nUse this config to toggle the 'transmutable' tooltip",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Tooltips"
+        },
+        {
+          "name": "compoundTooltip",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Compound Material and Transmutation Tooltips",
+          "tooltip": "Tweaks the vanilla material tooltip and 'transmutable' tooltip such that they share a line\nIf an item is both a material and transmutable, the material line is replaced with 'material, transmutable'\nDoes nothing if Display Transmutation Tooltip is off",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "wellCrafting",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "ShimmerWell"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Enable Aether Well Crafting",
+          "tooltip": "Toggles the functionality of the Aether Well\nThis is a special crafting station that allows you to craft the transmutations of items\nNote that this doesn't include items whose shimmer result isn't an item, nor those who simply decraft\nTurning this setting off will not make the Aether Well unobtainable, but it will disable its crafting ability",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Shimmer Well"
+        },
+        {
+          "name": "wellAether",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Require Aether Well to be used in Aether",
+          "tooltip": "Makes it so that Aether Well recipes require you to be in the Aether itself\nDoes nothing if Enable Aether Well Crafting is off",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "unrestrictLunarBrick",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Unrestrict Luminite Brick Transmutation Crafting",
+          "tooltip": "Allows the variants of the Luminite Brick to be obtained via. the Shimmer Well regardless of moon phase\nNormally - like with their actual transmutations - each variant is exclusivley avaliable on a particular moon phase",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "tooltipFix",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Shimmer Well Material Tip Patch",
+          "tooltip": "Resolves a side-effect caused by the recipes added by the Shimmer Well\nSince the Shimmer Well generates recipes for all items with unique transmutations, those items thus qualify as materials\nWhen turned on, this setting attempts to remove the 'material' tooltip from items who only have recipes associated with the Shimmer Well ",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "sellAetherCompass",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "AetherCompass"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                100
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Mystic Compass Sell Chance",
+          "tooltip": "Sets the % chance for the Travelling Merchant to sell the Mystic Compass\nThe Mystic Compass is a special tool that will point you to the Aether\nSet this to 0 to prevent the Compass from being sold, or 100 to guarantee it",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Aether Compass"
+        },
+        {
+          "name": "postEyeCompass",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Restrict Mystic Compass to post-EoC",
+          "tooltip": "When set to true, the Mystic Compass will only be sold once the Eye of Cthulhu is defeated",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "sellAetherPylon",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "AetherPylon"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Sell Aether Pylon",
+          "tooltip": "Toggles if the Aether Pylon is accessible\nIt is sold under the same conditions as other Pylons, but corresponds to the Aether",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Aether Pylon"
+        },
+        {
+          "name": "shimmerPylon",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Pylons transmutate into Aether Pylon",
+          "tooltip": "Makes it so that all vanilla Pylons except for Universal can be shimmered into the Aether Pylon",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "aetherPylonNPCS",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                20
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Nearby NPCs required to use Aether Pylon",
+          "tooltip": "Customize how many nearby NPCs are required to use the Aether Pylon\nThe Aether Pylon only functions in the Aether\nBy default it only requires 1 nearby NPC, as opposed to the normal 2",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "enableConduit",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "GenisisConduit"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Enable Genesis Conduit",
+          "tooltip": "Toggles the Genesis Conduit, a transmutation of the Tinkerer's Workshop\nWhen placed in the Aether, the Conduit adjusts/improves the prefixes that are rolled when crafting\nThis allows using Shimmer decrafting to repeatedly craft items for desired prefixes\nSee below config options for more details and customization",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Genisis Conduit"
+        },
+        {
+          "name": "aetherPrefixing",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Enable Genesis Conduit Prefixing",
+          "tooltip": "When set to true, this feature allows the Genesis Conduit to change how prefixes are applied when in the Aether\nWeapons/Tools/Accessories/etc. created while near the Aether and a Genesis Conduit are affected\nUnder these conditions, affected items will only roll certain prefixes\nSee Genesis Conduit Prefix Whitelist to learn more and customize this behavior",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "usePrefixWhitelist",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Use Prefix Whitelist",
+          "tooltip": "Affects the application of prefixes while near the Aether and a Genesis Conduit\nUnder the above conditions, prefixes that appear when items are created are restricted based on the whitelist below\nSee 'Genesis Conduit Prefix Whitelist' for more details",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "prefixWhitelist",
+          "kind": "field",
+          "clrType": "System.Collections.Generic.List`1[[Terraria.ModLoader.Config.PrefixDefinition, tModLoader, Version=1.4.4.9, Culture=neutral, PublicKeyToken=null]]",
+          "attributes": [],
+          "label": "Genesis Conduit Prefix Whitelist",
+          "tooltip": "Affects the application of prefixes while near the Aether and a Genesis Conduit\nUnder the above conditions, ONLY these prefixes appear when items are created\nBy default, this list includes 'optimal' vanilla prefixes (Ex: Unreal, Godly, Mythical, etc.)\nNote that the blacklist takes prioity over the whitelist if both are enabled and share an entry\nWARNING: No modded prefixes are in the list by default and must be added manually!",
+          "initializer": {
+            "kind": "complex"
+          }
+        },
+        {
+          "name": "usePrefixBlacklist",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Use Prefix Blacklist",
+          "tooltip": "Affects the application of prefixes while near the Aether and a Genesis Conduit\nUnder the above conditions, prefixes that appear when items are created are restricted based on the blacklist below\nSee 'Genesis Conduit Prefix Blacklist' for more details",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "prefixBlacklist",
+          "kind": "field",
+          "clrType": "System.Collections.Generic.List`1[[Terraria.ModLoader.Config.PrefixDefinition, tModLoader, Version=1.4.4.9, Culture=neutral, PublicKeyToken=null]]",
+          "attributes": [],
+          "label": "Genesis Conduit Prefix Blacklist",
+          "tooltip": "Affects the application of prefixes while near the Aether and a Genesis Conduit\nUnder the above conditions, these prefixes NEVER appear when items are created\nBy default, this list includes most vanilla prefixes with negative stats, and accessory prefixes with weaker boosts (Ex: Terrible, Wild, etc.)  \nNote that the blacklist takes prioity over the whitelist if both are enabled and share an entry\nWARNING: No modded prefixes are in the list by default and must be added manually!",
+          "initializer": {
+            "kind": "complex"
+          }
+        },
+        {
+          "name": "nerfPrefixing",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Restrict Genesis Conduit",
+          "tooltip": "Tweaks the Genesis Conduit such that it can only affect items who decraft when shimmered\nItems with special transmutations (Or are otherwise unable to decraft) won't benefit from the Genesis Conduit while this is turned on",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "detransmuteBoosters",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Transmutations"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "De-transmutations: Permanent Upgrade Items",
+          "tooltip": "Allows shimmer-exclusive items which provide a permanent upgrade to be transmuted back into their non-shimmer counterpart\nFor example, the Vital Crystal may be reverted into a Life Crystal\nThis feature also includes support for the following mods;\nThorium Mod, The Clicker Class, Storm's Additions Mod, Q.O.L. 3000",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Transmutations"
+        },
+        {
+          "name": "detransmuteUnsafeWalls",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "De-transmutations: Unsafe Walls",
+          "tooltip": "Allows unsafe walls to be transmuted back into their safe counterparts",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "detransmuteBricks",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "De-transmutations: Bricks",
+          "tooltip": "Allows ancient bricks and Luminite Brick variants (Ex: Astra, Cosmic Ember, etc.) to be transmuted back into their original counterparts",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "detransmuteBiomeChests",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "De-transmutations: Biome Chests",
+          "tooltip": "Allows Biome Chests to be transmuted back into their respective Biome Key\nWarning: Using this is discouraged, as it doesn't account for mods potentially adding unlocked Biome Chests to pre-Plantera areas!\nThis feature also includes support for the following mods;\nThorium Mod, The Clicker Class, Capture Disc Class, Rise of Ages",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "aetheriumBlockTransmute",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Aetherium Block Transmutation",
+          "tooltip": "Allows Aetherium Blocks to be obtained by transmuting Obsidian\nActs an alternative, renewable source of Aetherium Blocks so that you don't have to use up your Shimmer",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

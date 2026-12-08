@@ -1,0 +1,578 @@
+{
+  "mod": "MagicStorage",
+  "version": "0.7.0.11",
+  "tmlVersion": "2025.7.3.0",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2563309347\\2025.7\\MagicStorage.tmod",
+  "configs": [
+    {
+      "type": "MagicStorageConfig",
+      "fullName": "MagicStorage.MagicStorageConfig",
+      "scope": "ClientSide",
+      "fileName": "MagicStorage_MagicStorageConfig.json",
+      "displayName": "Magic Storage Config",
+      "members": [
+        {
+          "name": "quickStackDepositMode",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.MagicStorage.Config.Headers.Storage"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:Chest]  Quick stack deposit mode",
+          "tooltip": "Enable to quick stack with control(ctrl) pressed, disable to quick stack with control(ctrl) released",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[i:MagicStorage/StorageHeart]  Storage GUI Config"
+        },
+        {
+          "name": "useConfigFilter",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.MagicStorage.Config.Headers.Crafting"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:MagicStorage/Config_RecipeFilterAvailable] [i:MagicStorage/Config_RecipeFilterAll]  Use default filter",
+          "tooltip": "Enable to use the filter below, disable to remember last filter selected in game(filter is still used on first open after mod load)",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[i:MagicStorage/CraftingAccess] [i:MagicStorage/DecraftingAccess]  Crafting and Aether GUIs Config"
+        },
+        {
+          "name": "showAllRecipes",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:MagicStorage/Config_RecipeFilterAvailable] [i:MagicStorage/Config_RecipeFilterAll]  Default recipe filter",
+          "tooltip": "Enable to default to all recipes, disable to default to available recipes",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "useOldCraftMenu",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:WorkBench]  Use old Craft buttons",
+          "tooltip": "Enable to use the older UI for crafting in the Crafting GUI",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "recipeBlacklist",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Recipe Whitelist/Blacklist",
+          "tooltip": "Enable to allow whitelisting and blacklisting recipes in the Crafting GUI",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "globalRecipeBlacklist",
+          "kind": "field",
+          "clrType": "System.Collections.Generic.HashSet`1[[Terraria.ModLoader.Config.ItemDefinition, tModLoader, Version=1.4.4.9, Culture=neutral, PublicKeyToken=null]]",
+          "attributes": [
+            {
+              "type": "JsonPropertyAttribute",
+              "fullName": "Newtonsoft.Json.JsonPropertyAttribute",
+              "ctorArgs": [],
+              "namedArgs": {
+                "ItemConverterType": "MagicStorage.MagicStorageConfig+ItemDefinitionToFromStringJsonConverter"
+              }
+            },
+            {
+              "type": "ExpandAttribute",
+              "fullName": "Terraria.ModLoader.Config.ExpandAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Global Recipe Blacklist",
+          "tooltip": "Click with Left Ctrl + Left Shift to add/remove blacklist",
+          "initializer": {
+            "kind": "complex"
+          }
+        },
+        {
+          "name": "globalShimmerItemBlacklist",
+          "kind": "field",
+          "clrType": "System.Collections.Generic.HashSet`1[[Terraria.ModLoader.Config.ItemDefinition, tModLoader, Version=1.4.4.9, Culture=neutral, PublicKeyToken=null]]",
+          "attributes": [
+            {
+              "type": "JsonPropertyAttribute",
+              "fullName": "Newtonsoft.Json.JsonPropertyAttribute",
+              "ctorArgs": [],
+              "namedArgs": {
+                "ItemConverterType": "MagicStorage.MagicStorageConfig+ItemDefinitionToFromStringJsonConverter"
+              }
+            },
+            {
+              "type": "ExpandAttribute",
+              "fullName": "Terraria.ModLoader.Config.ExpandAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Global Item Shimmering Blacklist",
+          "tooltip": "Click with Left Ctrl + Left Shift to add/remove blacklist",
+          "initializer": {
+            "kind": "complex"
+          }
+        },
+        {
+          "name": "clearHistory",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:Book]  Clear recipe history",
+          "tooltip": "Enable to clear the recipe history in the Crafting GUI when opening it",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "recursionCraftingDepth",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                -1,
+                10
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Recipe Recursion Depth",
+          "tooltip": "How deep the recursion goes for crafting recipes in the Crafting UI.\nSet to 0 to disable this feature.\nSet to -1 for infinite depth",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "glowNewItems",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.MagicStorage.Config.Headers.StorageAndCrafting"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:MagicStorage/Config_GlowItemGlowing] [i:MagicStorage/Config_GlowItemNotGlowing]  Display new items/recipes",
+          "tooltip": "Toggles whether new items in the storage will glow to indicate they're new",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[i:MagicStorage/StorageHeart] [i:MagicStorage/CraftingAccess]  Storage and Crafting GUIs Config"
+        },
+        {
+          "name": "clearSearchText",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Clear search text",
+          "tooltip": "Enable to clear the search text when opening the UI",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "searchBarRefreshOnKey",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Search Bar Refreshes on Key Press",
+          "tooltip": "Enable to make the search bar in the Storage and Crafting GUIs refresh the GUI on every key pressed, disable to make the refresh only happen when the search bar is deselected",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "uiFavorites",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:FallenStar]  Favorites Filter Button",
+          "tooltip": "Enable to allow favoriting items/recipes in the Crafting GUI",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "extraFilterIcons",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:Cog]  Display extra sorting icons",
+          "tooltip": "Enable to have the extra sorting options available in the Legacy button layout",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "buttonLayout",
+          "kind": "field",
+          "clrType": "MagicStorage.UI.States.ButtonConfigurationMode",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "MagicStorage.UI.States.ButtonConfigurationMode",
+                  "name": "Legacy",
+                  "value": 0
+                }
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Legacy",
+              "value": 0
+            },
+            {
+              "name": "ModernPaged",
+              "value": 1
+            },
+            {
+              "name": "ModernConfigurable",
+              "value": 2
+            },
+            {
+              "name": "LegacyWithGear",
+              "value": 3
+            },
+            {
+              "name": "LegacyBasicWithPaged",
+              "value": 4
+            },
+            {
+              "name": "ModernDropdown",
+              "value": 5
+            }
+          ],
+          "enumAsString": false,
+          "label": "Sorting/Filtering Button Layout",
+          "tooltip": "Legacy:\n  Layout from v0.5.6.5 and previous versions.\n  The Sorting and Filtering pages are disabled.\nPaged:\n  Sorting and filtering options moved to the Sorting and Filtering pages.\nConfigurable:\n  Select which sorting and filtering options from the Sorting and Filtering pages appear in the main UI page.\nLegacy + Configurable:\n  Layout from v0.5.6.5 and previous versions if \"Display extra sorting icons\" was disabled.\n  An additional gear icon is added which, when clicked, opens a panel containing all of the other options.\n  The Sorting and Filtering pages are disabled.\nLegacy + Paged:\n  Layout from v0.5.6.5 and previous versions if \"Display extra sorting icons\" was disabled.\n  Additional icons are in the Sorting and Filtering pages.\nDropdown:\n  Two dropdown menus are added to the main UI page for selecting the desired sorting and filtering option.\n  The Sorting and Filtering pages are disabled.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "itemDataDebug",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.MagicStorage.Config.Headers.General"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:IronPickaxe]  Item debug information",
+          "tooltip": "Enable to make items in the Storage GUI display whether they have GlobalItem data and allow the \"Print Item Data\" keybinding to print data",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "General Configs"
+        },
+        {
+          "name": "canMovePanels",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "UI Panel Movement",
+          "tooltip": "Disable to prevent moving and resizing the UI panels",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "automatonRemembers",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Automaton remembers last help tip",
+          "tooltip": "The Automaton will remember which help tip it last displayed to the user and display that help tip when interacted with.",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "type": "MagicStorageServerConfig",
+      "fullName": "MagicStorage.MagicStorageServerConfig",
+      "scope": "ServerSide",
+      "fileName": "MagicStorage_MagicStorageServerConfig.json",
+      "displayName": "Magic Storage Server Config",
+      "members": [
+        {
+          "name": "allowAutomatonToMoveIn",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Automaton Housing",
+          "tooltip": "Enable to allow the Automaton to be able to move into housing",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "auditLog",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Server Audit Log",
+          "tooltip": "Enable to make client interactions with any storage system be reported to an audit log",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "localHostAdmin",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Give Server Admin to Local Host",
+          "tooltip": "Enable to force the local host to have the Server Administrator status when joining a server",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "automatonHappiness",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Automaton Happiness Affects Sell Prices",
+          "tooltip": "Disable to prevent the Automaton from affecting the sell value of items sold via Item Selling Mode",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

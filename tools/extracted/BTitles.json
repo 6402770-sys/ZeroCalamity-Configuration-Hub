@@ -1,0 +1,799 @@
+{
+  "mod": "BTitles",
+  "version": "2.8.6.1",
+  "tmlVersion": "2025.4.3.0",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2992680615\\2025.4\\BTitles.tmod",
+  "configs": [
+    {
+      "type": "GeneralConfig",
+      "fullName": "BTitles.GeneralConfig",
+      "scope": "ClientSide",
+      "fileName": "BTitles_GeneralConfig.json",
+      "displayName": "General Config",
+      "members": [
+        {
+          "name": "Position",
+          "kind": "field",
+          "clrType": "BTitles.PositionOption",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Visuals_Config"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Position"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Choose the position of the Title"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "BTitles.PositionOption",
+                  "name": "Top",
+                  "value": 0
+                }
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Top",
+              "value": 0
+            },
+            {
+              "name": "Bottom",
+              "value": 1
+            },
+            {
+              "name": "RPGStyle",
+              "value": 2
+            },
+            {
+              "name": "Custom",
+              "value": 3
+            }
+          ],
+          "enumAsString": false,
+          "label": "Position",
+          "tooltip": "Choose the position of the Title",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Visuals Config"
+        },
+        {
+          "name": "CustomPositionX",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Custom Position X"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.5
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Custom Position X",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "CustomPositionY",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Custom Position Y"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.5
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Custom Position Y",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "Scale",
+          "kind": "field",
+          "clrType": "BTitles.ScaleOption",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Scale"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Set the scale of the title"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "BTitles.ScaleOption",
+                  "name": "Normal",
+                  "value": 1
+                }
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Small",
+              "value": 0
+            },
+            {
+              "name": "Normal",
+              "value": 1
+            },
+            {
+              "name": "Big",
+              "value": 2
+            }
+          ],
+          "enumAsString": false,
+          "label": "Scale",
+          "tooltip": "Set the scale of the title",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "UseCustomTextColors",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Colorize Titles"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Enable or disable custom title colors for each biome"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Colorize Titles",
+          "tooltip": "Enable or disable custom title colors for each biome",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ShowIcons",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Biome Icons"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Enable or disable custom icon for each biome, if available"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Biome Icons",
+          "tooltip": "Enable or disable custom icon for each biome, if available",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DisplaySubtitle",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Display Subtitle"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Enable or disable title subtitle"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Display Subtitle",
+          "tooltip": "Enable or disable title subtitle",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "EnableBackgrounds",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Title Backgrounds"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Enable visibility for title and subtitle backgrounds"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Title Backgrounds",
+          "tooltip": "Enable visibility for title and subtitle backgrounds",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "HideWhileInventoryOpen",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Hide While Inventory Open"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Should titles be hidden when the player inventory is open"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Hide While Inventory Open",
+          "tooltip": "Should titles be hidden when the player inventory is open",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "HideWhileBossIsAlive",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Hide While Boss Is Alive"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Should titles be hidden while a boss is alive"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Hide While Boss Is Alive",
+          "tooltip": "Should titles be hidden while a boss is alive",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "CustomBiomeNames",
+          "kind": "field",
+          "clrType": "System.Collections.Generic.List`1[[BiomeNameMapping, BTitles, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Advanced_Customization"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Custom Biome Names"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Set custom names for the biomes"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Custom Biome Names",
+          "tooltip": "Set custom names for the biomes",
+          "initializer": {
+            "kind": "complex"
+          },
+          "header": "Advanced Customization"
+        },
+        {
+          "name": "EnableDraggableTitle",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Enable Draggable Title"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Enable or disable draggable title if position is set to Custom"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Enable Draggable Title",
+          "tooltip": "Enable or disable draggable title if position is set to Custom",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BiomeCheckDelay",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Biome Check Interval"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Interval between biome checks in seconds"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Biome Check Interval",
+          "tooltip": "Interval between biome checks in seconds",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "TitleAnimation",
+          "kind": "field",
+          "clrType": "BTitles.TitleAnimationType",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Animation"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Animation Type"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Title appear and disappear animation"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "BTitles.TitleAnimationType",
+                  "name": "ShowFade",
+                  "value": 1
+                }
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "None",
+              "value": 0
+            },
+            {
+              "name": "ShowFade",
+              "value": 1
+            },
+            {
+              "name": "ShowFadeSwipe",
+              "value": 2
+            }
+          ],
+          "enumAsString": false,
+          "label": "Animation Type",
+          "tooltip": "Title appear and disappear animation",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Animation"
+        },
+        {
+          "name": "VisibilityDuration",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Visibility Duration"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Time for titles to be displayed on screen in seconds, 0 means infinite"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                5
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Visibility Duration",
+          "tooltip": "Time for titles to be displayed on screen in seconds, 0 means infinite",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "TransitionInDuration",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Transition In Duration"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Time for titles to appear on screen in seconds"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.2
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Transition In Duration",
+          "tooltip": "Time for titles to appear on screen in seconds",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "TransitionOutDuration",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Transition Out Duration"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Time for titles to disappear from screen in seconds"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.2
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Transition Out Duration",
+          "tooltip": "Time for titles to disappear from screen in seconds",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

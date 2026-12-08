@@ -1,0 +1,45 @@
+{
+  "mod": "FancyWhips",
+  "version": "1.1",
+  "tmlVersion": "2023.9.3.0",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\3070430423\\2023.9\\FancyWhips.tmod",
+  "configs": [
+    {
+      "type": "FancyWhipsConfig",
+      "fullName": "FancyWhips.FancyWhipsConfig",
+      "scope": "ServerSide",
+      "fileName": "FancyWhips_FancyWhipsConfig.json",
+      "displayName": "Fancy Whips Config",
+      "members": [
+        {
+          "name": "DefaultHitboxes",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Default Hitboxes",
+          "tooltip": "Toggles the modification of the vanilla whip hitboxes.\nOn: Uses vanilla hitboxes\nOff: Uses hitboxes that better match the tweaked animation",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

@@ -1,0 +1,216 @@
+{
+  "mod": "BossCursor",
+  "version": "3.0.1",
+  "tmlVersion": "2025.6.3.0",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2816694149\\2025.6\\BossCursor.tmod",
+  "configs": [
+    {
+      "type": "Config",
+      "fullName": "BossCursor.Config",
+      "scope": "ClientSide",
+      "fileName": "BossCursor_Config.json",
+      "displayName": "Config",
+      "members": [
+        {
+          "name": "HideOnScreen",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Hide cursor for on screen bosses"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Hide the cursor for bosses, which are inside the view camera."
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Hide cursor for on screen bosses",
+          "tooltip": "Hide the cursor for bosses, which are inside the view camera.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "CursorDistance",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Cursor distance"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "The distance the cursor is from the player."
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                500
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                150
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Cursor distance",
+          "tooltip": "The distance the cursor is from the player.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "CursorSize",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Cursor size scale"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "The scaling factor of the cursor."
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0.1,
+                2
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Cursor size scale",
+          "tooltip": "The scaling factor of the cursor.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BlackListPillars",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Blacklist celestial pillars"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Draw cursors for celestial pillars"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Blacklist celestial pillars",
+          "tooltip": "Draw cursors for celestial pillars",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

@@ -1,0 +1,3293 @@
+{
+  "mod": "CoolerItemVisualEffect",
+  "version": "0.1.20.4",
+  "tmlVersion": "2026.1.3.2",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2829306780\\2026.1\\CoolerItemVisualEffect.tmod",
+  "configs": [
+    {
+      "type": "MeleeConfig",
+      "fullName": "CoolerItemVisualEffect.Common.Config.MeleeConfig",
+      "scope": "ClientSide",
+      "fileName": "CoolerItemVisualEffect_MeleeConfig.json",
+      "displayName": "Melee Visual Config",
+      "members": [
+        {
+          "name": "UsePreview",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Use Preview",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        },
+        {
+          "name": "useRenderEffectPVInOtherConfig",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomPreviewAttribute`1",
+              "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.UseRenderPVPreivew, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Apply special effect in other previews",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "AnnouncementForRelocation",
+          "kind": "field",
+          "clrType": "System.Object",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "MeleeModifyPart"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute`1",
+              "fullName": "LogSpiralLibrary.CodeLibrary.Utilties.CustomModConfigItemAttribute`1[[CoolerItemVisualEffect.Common.Config.AnnouncementElement, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "PropertyPanelIgnoreAttribute",
+              "fullName": "PropertyPanelLibrary.PropertyPanelComponents.Attributes.PropertyPanelIgnoreAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Config changes",
+          "tooltip": "Now the name of this config is Melee Visual Config\nSo here only contains some visual-related configs\nPreviously use modification or not\nand which sequence to excute,\nHas been move to Weapon Group Sets.\n\nMake a keybind or click the blue icon on the right of inventory\nto Open the Weapon Group Manager(W.G.M.)\nClick the book icon in the bottom of W.G.M. to learn more.\n[c/0099FF:--IMPORTANT--]\nIf you find that you can't use weapon in the new version\nPlease check the Melee modify level in the ServerConfig\n(The meaning of each Value will be explained later)\nAnd set a sequence for the Default Group in Weapon Group Manager\n(You need to rebind a value if it shows \"None\")\n\nThe description of new version's \"modify level\" as followed",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[i:1199]Melee Visual Effect Settings"
+        },
+        {
+          "name": "AnnouncementForMeleeModifyLevel",
+          "kind": "field",
+          "clrType": "System.Object",
+          "attributes": [
+            {
+              "type": "CustomModConfigItemAttribute`1",
+              "fullName": "LogSpiralLibrary.CodeLibrary.Utilties.CustomModConfigItemAttribute`1[[CoolerItemVisualEffect.Common.Config.AnnouncementElement, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "PropertyPanelIgnoreAttribute",
+              "fullName": "PropertyPanelLibrary.PropertyPanelComponents.Attributes.PropertyPanelIgnoreAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "About \"Melee Modify Level\"",
+          "tooltip": "Vanilla means no modification.\n\nVisual only means vanilla hitbox with a meanless slash effect\n\nPreset only means you can only use the presets in this Mod(Might be adjusted later)\nYou can see the presets in the Edit Panel, but it will use the one build-in the mod.\n\nServer Provided means that you can use local sequences made by yourself in Single Player,\nbut in Multiplayer, you can only use the sequence provided by the server.\n\nWhich means the sequence made by the Host, notice that when you exit the server and start a single player game,\nthe Sequence almost set to \"None\", and need to be rebind by yourself.\n\nIf you uses a remote server, you need to copy the xml file of the sequence to that server's local folder.\n\nStandard Elements Only means that if you uses a not Standard or Extended Element,\nlike the Zenith Element in Vanilla-Like category,\nthe Sequence will be baned, so you can have some freedom in the server but not too IMBA.\n\nNo Limit means no limit, every player can uses their own made sequence in the server,\nOnly required to set the Mod of the seuqence to LogSpiralLibrary or C.I.V.E\n(The old name of this is \"Overhaul\")\n\n[c/FFFF00:I'd advice to use No Limit Mode, since this is convenient]\n[c/FFFF00:And the migration between old and new version might cause the level to Preset Only,]\n[c/FFFF00:Please set to No Limit by yourself, so sorry about the inconvenience]\n[c/FF99CC:In multiplayer, if you are the host and wish to have a more balanced experience,]\n[c/FF99CC:you can use Preset only or Server Provided mode to prevent IMBA modifications by other player.]",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "baseIndexSwoosh",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                7
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                13
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomPreviewAttribute`1",
+              "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.BaseTexSwooshPreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Style Of Slashing Shape Texture",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 7
+          }
+        },
+        {
+          "name": "animateIndexSwoosh",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                3
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                6
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomPreviewAttribute`1",
+              "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.AnimationTexSwooshPreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Style Of Slashing Animation Texture",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 3
+          }
+        },
+        {
+          "name": "baseIndexStab",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                2
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomPreviewAttribute`1",
+              "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.BaseTexStabPreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Style Of Stab Shape Texture",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "animateIndexStab",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                9
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                11
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomPreviewAttribute`1",
+              "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.AnimationTexStabPreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Style Of Stab Animation Texture",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 5
+          }
+        },
+        {
+          "name": "swooshTimeLeft",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                60
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomPreviewAttribute`1",
+              "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.TimeLeftPreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "LeftTime Of Swoosh",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 10
+          }
+        },
+        {
+          "name": "shake",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.05
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "The Strength Of Screen Shaking",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        },
+        {
+          "name": "dustQuantity",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.05
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.35
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Dust Amount",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 0.35
+          }
+        },
+        {
+          "name": "weaponExtraLight",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "RenderingPart"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.05
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.35
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomPreviewAttribute`1",
+              "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.WeaponExtraLightPreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Extra light of weapon",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 0.35
+          },
+          "header": "[i:2012]Rendering Settings"
+        },
+        {
+          "name": "colorVector",
+          "kind": "field",
+          "clrType": "CoolerItemVisualEffect.Common.Config.Data.ColorVectorData.ColorVector",
+          "attributes": [
+            {
+              "type": "CustomPreviewAttribute`1",
+              "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.ColorVectorPreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Color Coefficient Vector",
+          "tooltip": "",
+          "initializer": {
+            "kind": "complex"
+          },
+          "children": [
+            {
+              "name": "MapColorAlpha",
+              "kind": "property",
+              "clrType": "System.Single",
+              "attributes": [
+                {
+                  "type": "RangeAttribute",
+                  "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                  "ctorArgs": [
+                    0,
+                    1
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DefaultValueAttribute",
+                  "fullName": "System.ComponentModel.DefaultValueAttribute",
+                  "ctorArgs": [
+                    1
+                  ],
+                  "namedArgs": {}
+                }
+              ],
+              "label": "Gradient",
+              "tooltip": "Coefficient Of Gradient",
+              "initializer": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "name": "WeaponColorAlpha",
+              "kind": "property",
+              "clrType": "System.Single",
+              "attributes": [
+                {
+                  "type": "RangeAttribute",
+                  "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                  "ctorArgs": [
+                    0,
+                    1
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DefaultValueAttribute",
+                  "fullName": "System.ComponentModel.DefaultValueAttribute",
+                  "ctorArgs": [
+                    0.25
+                  ],
+                  "namedArgs": {}
+                }
+              ],
+              "label": "Diagonal",
+              "tooltip": "Coefficient Of Weapon Diagonal Color",
+              "initializer": {
+                "kind": "constant",
+                "value": 0.25
+              }
+            },
+            {
+              "name": "HeatMapAlpha",
+              "kind": "property",
+              "clrType": "System.Single",
+              "attributes": [
+                {
+                  "type": "RangeAttribute",
+                  "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                  "ctorArgs": [
+                    0,
+                    1
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DefaultValueAttribute",
+                  "fullName": "System.ComponentModel.DefaultValueAttribute",
+                  "ctorArgs": [
+                    1
+                  ],
+                  "namedArgs": {}
+                }
+              ],
+              "label": "HeatMap",
+              "tooltip": "Coefficient Of HeatMap",
+              "initializer": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "name": "Normalize",
+              "kind": "property",
+              "clrType": "System.Boolean",
+              "attributes": [
+                {
+                  "type": "DefaultValueAttribute",
+                  "fullName": "System.ComponentModel.DefaultValueAttribute",
+                  "ctorArgs": [
+                    true
+                  ],
+                  "namedArgs": {}
+                }
+              ],
+              "label": "Normalize",
+              "tooltip": "If set it to Yes,Dot Product:((1,1,1),ColorVector)) would be 1",
+              "initializer": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "objectType": "ColorVector"
+        },
+        {
+          "name": "alphaFactor",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.05
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1.5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                3
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomPreviewAttribute`1",
+              "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.AlphaScalerPreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Coefficient Of Opacity",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 1.5
+          }
+        },
+        {
+          "name": "heatMapCreateStyle",
+          "kind": "field",
+          "clrType": "CoolerItemVisualEffect.Common.Config.MeleeConfig+HeatMapCreateStyle",
+          "attributes": [
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "CoolerItemVisualEffect.Common.Config.MeleeConfig+HeatMapCreateStyle",
+                  "name": "ByFunction",
+                  "value": 0
+                }
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomPreviewAttribute`1",
+              "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.HeatMapCreatePreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "ByFunction",
+              "value": 0
+            },
+            {
+              "name": "FromTexturePixel",
+              "value": 1
+            },
+            {
+              "name": "CosineGenerate_RGB",
+              "value": 2
+            },
+            {
+              "name": "CosineGenerate_HSL",
+              "value": 3
+            },
+            {
+              "name": "Designate",
+              "value": 4
+            }
+          ],
+          "enumAsString": false,
+          "label": "Heat Map Create Style",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "heatMapFactorStyle",
+          "kind": "field",
+          "clrType": "CoolerItemVisualEffect.Common.Config.MeleeConfig+HeatMapFactorStyle",
+          "attributes": [
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "CoolerItemVisualEffect.Common.Config.MeleeConfig+HeatMapFactorStyle",
+                  "name": "Linear",
+                  "value": 0
+                }
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomPreviewAttribute`1",
+              "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.HeatMapFactorPreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Linear",
+              "value": 0
+            },
+            {
+              "name": "Floor",
+              "value": 1
+            },
+            {
+              "name": "Quadratic",
+              "value": 2
+            },
+            {
+              "name": "SquareRoot",
+              "value": 3
+            },
+            {
+              "name": "SmoothFloor",
+              "value": 4
+            }
+          ],
+          "enumAsString": false,
+          "label": "Style Of HeatMap Factor",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "byFuncData",
+          "kind": "field",
+          "clrType": "CoolerItemVisualEffect.Common.Config.Data.ByFuncHeatMap.ByFuncHeatMapData",
+          "attributes": [
+            {
+              "type": "ExpandAttribute",
+              "fullName": "Terraria.ModLoader.Config.ExpandAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "by Func Data",
+          "tooltip": "",
+          "initializer": {
+            "kind": "complex"
+          },
+          "children": [
+            {
+              "name": "Hue",
+              "kind": "property",
+              "clrType": "CoolerItemVisualEffect.Common.Config.Data.ByFuncHeatMap.ByFuncHeatMapData+HueInfo",
+              "attributes": [],
+              "label": "H",
+              "tooltip": "",
+              "initializer": {
+                "kind": "complex"
+              },
+              "children": [
+                {
+                  "name": "Range",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "DefaultValueAttribute",
+                      "fullName": "System.ComponentModel.DefaultValueAttribute",
+                      "ctorArgs": [
+                        0.2
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.01
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        -1,
+                        1
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "CustomPreviewAttribute`1",
+                      "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.HeatMapRelatedDatePreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+                      "ctorArgs": [],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "range",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "constant",
+                    "value": 0.2
+                  }
+                },
+                {
+                  "name": "Offset",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "DefaultValueAttribute",
+                      "fullName": "System.ComponentModel.DefaultValueAttribute",
+                      "ctorArgs": [
+                        0
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.01
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        0,
+                        1
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "CustomPreviewAttribute`1",
+                      "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.HeatMapRelatedDatePreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+                      "ctorArgs": [],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "offset",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "none"
+                  }
+                }
+              ],
+              "objectType": "HueInfo"
+            },
+            {
+              "name": "Saturation",
+              "kind": "property",
+              "clrType": "CoolerItemVisualEffect.Common.Config.Data.ByFuncHeatMap.ByFuncHeatMapData+SaturationInfo",
+              "attributes": [],
+              "label": "S",
+              "tooltip": "",
+              "initializer": {
+                "kind": "complex"
+              },
+              "children": [
+                {
+                  "name": "Scalar",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "DefaultValueAttribute",
+                      "fullName": "System.ComponentModel.DefaultValueAttribute",
+                      "ctorArgs": [
+                        1.2
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.05
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        0,
+                        5
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "CustomPreviewAttribute`1",
+                      "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.HeatMapRelatedDatePreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+                      "ctorArgs": [],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "scalar",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "constant",
+                    "value": 1.2
+                  }
+                },
+                {
+                  "name": "Range",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "DefaultValueAttribute",
+                      "fullName": "System.ComponentModel.DefaultValueAttribute",
+                      "ctorArgs": [
+                        0
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.05
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        0,
+                        2
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "CustomPreviewAttribute`1",
+                      "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.HeatMapRelatedDatePreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+                      "ctorArgs": [],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "range",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "none"
+                  }
+                },
+                {
+                  "name": "Offset",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "DefaultValueAttribute",
+                      "fullName": "System.ComponentModel.DefaultValueAttribute",
+                      "ctorArgs": [
+                        0.2
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.05
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        -1,
+                        1
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "CustomPreviewAttribute`1",
+                      "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.HeatMapRelatedDatePreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+                      "ctorArgs": [],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "offset",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "constant",
+                    "value": 0.2
+                  }
+                }
+              ],
+              "objectType": "SaturationInfo"
+            },
+            {
+              "name": "Luminosity",
+              "kind": "property",
+              "clrType": "CoolerItemVisualEffect.Common.Config.Data.ByFuncHeatMap.ByFuncHeatMapData+LuminosityInfo",
+              "attributes": [],
+              "label": "L",
+              "tooltip": "",
+              "initializer": {
+                "kind": "complex"
+              },
+              "children": [
+                {
+                  "name": "Scalar",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "DefaultValueAttribute",
+                      "fullName": "System.ComponentModel.DefaultValueAttribute",
+                      "ctorArgs": [
+                        1
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.01
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        0,
+                        5
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "CustomPreviewAttribute`1",
+                      "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.HeatMapRelatedDatePreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+                      "ctorArgs": [],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "scalar",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "constant",
+                    "value": 1
+                  }
+                },
+                {
+                  "name": "Range",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "DefaultValueAttribute",
+                      "fullName": "System.ComponentModel.DefaultValueAttribute",
+                      "ctorArgs": [
+                        0.2
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.05
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        0,
+                        2
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "CustomPreviewAttribute`1",
+                      "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.HeatMapRelatedDatePreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+                      "ctorArgs": [],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "range",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "constant",
+                    "value": 0.2
+                  }
+                },
+                {
+                  "name": "Offset",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "DefaultValueAttribute",
+                      "fullName": "System.ComponentModel.DefaultValueAttribute",
+                      "ctorArgs": [
+                        0
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.05
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        -1,
+                        1
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "CustomPreviewAttribute`1",
+                      "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.HeatMapRelatedDatePreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+                      "ctorArgs": [],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "offset",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "none"
+                  }
+                }
+              ],
+              "objectType": "LuminosityInfo"
+            }
+          ],
+          "objectType": "ByFuncHeatMapData"
+        },
+        {
+          "name": "rgbData",
+          "kind": "field",
+          "clrType": "CoolerItemVisualEffect.Common.Config.Data.CosineGenerateHeatMapData.CosineGenerateHeatMapData_RGB",
+          "attributes": [
+            {
+              "type": "ExpandAttribute",
+              "fullName": "Terraria.ModLoader.Config.ExpandAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomPreviewAttribute`1",
+              "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.CosinePreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "rgb Data",
+          "tooltip": "",
+          "initializer": {
+            "kind": "complex"
+          },
+          "children": [
+            {
+              "name": "Red",
+              "kind": "property",
+              "clrType": "CoolerItemVisualEffect.Common.Config.Data.CosineGenerateHeatMapData.CosineInfo",
+              "attributes": [],
+              "label": "Red",
+              "tooltip": "",
+              "initializer": {
+                "kind": "complex"
+              },
+              "children": [
+                {
+                  "name": "Offset",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        -5,
+                        5
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.01
+                      ],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "Offset",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "constant",
+                    "value": 0.5
+                  }
+                },
+                {
+                  "name": "Amplitude",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        -5,
+                        5
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.01
+                      ],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "Amplitude",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "constant",
+                    "value": 0.5
+                  }
+                },
+                {
+                  "name": "Frequency",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        -5,
+                        5
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.01
+                      ],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "Frequency",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "constant",
+                    "value": 1
+                  }
+                },
+                {
+                  "name": "Phase",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        -5,
+                        5
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.01
+                      ],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "Phase",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "complex"
+                  }
+                }
+              ],
+              "objectType": "CosineInfo"
+            },
+            {
+              "name": "Green",
+              "kind": "property",
+              "clrType": "CoolerItemVisualEffect.Common.Config.Data.CosineGenerateHeatMapData.CosineInfo",
+              "attributes": [],
+              "label": "Green",
+              "tooltip": "",
+              "initializer": {
+                "kind": "complex"
+              },
+              "children": [
+                {
+                  "name": "Offset",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        -5,
+                        5
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.01
+                      ],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "Offset",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "constant",
+                    "value": 0.5
+                  }
+                },
+                {
+                  "name": "Amplitude",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        -5,
+                        5
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.01
+                      ],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "Amplitude",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "constant",
+                    "value": 0.5
+                  }
+                },
+                {
+                  "name": "Frequency",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        -5,
+                        5
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.01
+                      ],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "Frequency",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "constant",
+                    "value": 1
+                  }
+                },
+                {
+                  "name": "Phase",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        -5,
+                        5
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.01
+                      ],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "Phase",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "complex"
+                  }
+                }
+              ],
+              "objectType": "CosineInfo"
+            },
+            {
+              "name": "Blue",
+              "kind": "property",
+              "clrType": "CoolerItemVisualEffect.Common.Config.Data.CosineGenerateHeatMapData.CosineInfo",
+              "attributes": [],
+              "label": "Blue",
+              "tooltip": "",
+              "initializer": {
+                "kind": "complex"
+              },
+              "children": [
+                {
+                  "name": "Offset",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        -5,
+                        5
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.01
+                      ],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "Offset",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "constant",
+                    "value": 0.5
+                  }
+                },
+                {
+                  "name": "Amplitude",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        -5,
+                        5
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.01
+                      ],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "Amplitude",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "constant",
+                    "value": 0.5
+                  }
+                },
+                {
+                  "name": "Frequency",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        -5,
+                        5
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.01
+                      ],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "Frequency",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "constant",
+                    "value": 1
+                  }
+                },
+                {
+                  "name": "Phase",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        -5,
+                        5
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.01
+                      ],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "Phase",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "complex"
+                  }
+                }
+              ],
+              "objectType": "CosineInfo"
+            },
+            {
+              "name": "Global",
+              "kind": "property",
+              "clrType": "CoolerItemVisualEffect.Common.Config.Data.CosineGenerateHeatMapData.CosineInfo",
+              "attributes": [],
+              "label": "Global",
+              "tooltip": "",
+              "initializer": {
+                "kind": "complex"
+              },
+              "children": [
+                {
+                  "name": "Offset",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        -5,
+                        5
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.01
+                      ],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "Offset",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "constant",
+                    "value": 0.5
+                  }
+                },
+                {
+                  "name": "Amplitude",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        -5,
+                        5
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.01
+                      ],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "Amplitude",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "constant",
+                    "value": 0.5
+                  }
+                },
+                {
+                  "name": "Frequency",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        -5,
+                        5
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.01
+                      ],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "Frequency",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "constant",
+                    "value": 1
+                  }
+                },
+                {
+                  "name": "Phase",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        -5,
+                        5
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.01
+                      ],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "Phase",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "complex"
+                  }
+                }
+              ],
+              "objectType": "CosineInfo"
+            }
+          ],
+          "objectType": "CosineGenerateHeatMapData_RGB"
+        },
+        {
+          "name": "hslData",
+          "kind": "field",
+          "clrType": "CoolerItemVisualEffect.Common.Config.Data.CosineGenerateHeatMapData.CosineGenerateHeatMapData_HSL",
+          "attributes": [
+            {
+              "type": "ExpandAttribute",
+              "fullName": "Terraria.ModLoader.Config.ExpandAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomPreviewAttribute`1",
+              "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.CosinePreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "hsl Data",
+          "tooltip": "",
+          "initializer": {
+            "kind": "complex"
+          },
+          "children": [
+            {
+              "name": "Hue",
+              "kind": "property",
+              "clrType": "CoolerItemVisualEffect.Common.Config.Data.CosineGenerateHeatMapData.CosineInfo",
+              "attributes": [],
+              "label": "Hue",
+              "tooltip": "",
+              "initializer": {
+                "kind": "complex"
+              },
+              "children": [
+                {
+                  "name": "Offset",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        -5,
+                        5
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.01
+                      ],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "Offset",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "constant",
+                    "value": 0.5
+                  }
+                },
+                {
+                  "name": "Amplitude",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        -5,
+                        5
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.01
+                      ],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "Amplitude",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "constant",
+                    "value": 0.5
+                  }
+                },
+                {
+                  "name": "Frequency",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        -5,
+                        5
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.01
+                      ],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "Frequency",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "constant",
+                    "value": 1
+                  }
+                },
+                {
+                  "name": "Phase",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        -5,
+                        5
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.01
+                      ],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "Phase",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "complex"
+                  }
+                }
+              ],
+              "objectType": "CosineInfo"
+            },
+            {
+              "name": "Saturation",
+              "kind": "property",
+              "clrType": "CoolerItemVisualEffect.Common.Config.Data.CosineGenerateHeatMapData.CosineInfo",
+              "attributes": [],
+              "label": "Saturation",
+              "tooltip": "",
+              "initializer": {
+                "kind": "complex"
+              },
+              "children": [
+                {
+                  "name": "Offset",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        -5,
+                        5
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.01
+                      ],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "Offset",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "constant",
+                    "value": 0.5
+                  }
+                },
+                {
+                  "name": "Amplitude",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        -5,
+                        5
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.01
+                      ],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "Amplitude",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "constant",
+                    "value": 0.5
+                  }
+                },
+                {
+                  "name": "Frequency",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        -5,
+                        5
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.01
+                      ],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "Frequency",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "constant",
+                    "value": 1
+                  }
+                },
+                {
+                  "name": "Phase",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        -5,
+                        5
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.01
+                      ],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "Phase",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "complex"
+                  }
+                }
+              ],
+              "objectType": "CosineInfo"
+            },
+            {
+              "name": "Luminosity",
+              "kind": "property",
+              "clrType": "CoolerItemVisualEffect.Common.Config.Data.CosineGenerateHeatMapData.CosineInfo",
+              "attributes": [],
+              "label": "Luminosity",
+              "tooltip": "",
+              "initializer": {
+                "kind": "complex"
+              },
+              "children": [
+                {
+                  "name": "Offset",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        -5,
+                        5
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.01
+                      ],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "Offset",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "constant",
+                    "value": 0.5
+                  }
+                },
+                {
+                  "name": "Amplitude",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        -5,
+                        5
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.01
+                      ],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "Amplitude",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "constant",
+                    "value": 0.5
+                  }
+                },
+                {
+                  "name": "Frequency",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        -5,
+                        5
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.01
+                      ],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "Frequency",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "constant",
+                    "value": 1
+                  }
+                },
+                {
+                  "name": "Phase",
+                  "kind": "property",
+                  "clrType": "System.Single",
+                  "attributes": [
+                    {
+                      "type": "RangeAttribute",
+                      "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                      "ctorArgs": [
+                        -5,
+                        5
+                      ],
+                      "namedArgs": {}
+                    },
+                    {
+                      "type": "IncrementAttribute",
+                      "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+                      "ctorArgs": [
+                        0.01
+                      ],
+                      "namedArgs": {}
+                    }
+                  ],
+                  "label": "Phase",
+                  "tooltip": "",
+                  "initializer": {
+                    "kind": "complex"
+                  }
+                }
+              ],
+              "objectType": "CosineInfo"
+            }
+          ],
+          "objectType": "CosineGenerateHeatMapData_HSL"
+        },
+        {
+          "name": "designateData",
+          "kind": "field",
+          "clrType": "CoolerItemVisualEffect.Common.Config.Data.DesignateHeatMap.DesignateHeatMapData",
+          "attributes": [
+            {
+              "type": "ExpandAttribute",
+              "fullName": "Terraria.ModLoader.Config.ExpandAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "CoolerItemVisualEffect.Common.Config.Data.DesignateHeatMap.UI.Vanilla.DesignateColorConfigElement"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomPreviewAttribute`1",
+              "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.DesignedColorPreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "designate Data",
+          "tooltip": "",
+          "initializer": {
+            "kind": "complex"
+          },
+          "children": [
+            {
+              "name": "Colors",
+              "kind": "property",
+              "clrType": "System.Collections.Generic.List`1[[CoolerItemVisualEffect.Common.Config.Data.DesignateHeatMap.DesignateHeatMapData+ColorInfo, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+              "attributes": [],
+              "label": "Colors",
+              "tooltip": "",
+              "initializer": {
+                "kind": "complex"
+              }
+            }
+          ],
+          "objectType": "DesignateHeatMapData"
+        },
+        {
+          "name": "directOfHeatMap",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                3.1415
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                6.283
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.05
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomPreviewAttribute`1",
+              "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.DirectionOfHeatMapPreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Offset Angle Of ColorBar",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 3.1415927
+          }
+        },
+        {
+          "name": "distortConfigs",
+          "kind": "field",
+          "clrType": "LogSpiralLibrary.CodeLibrary.DataStructures.Drawing.RenderDrawingEffects.AirDistortConfigs",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "EffectPart"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "LogSpiralLibrary.CodeLibrary.Utilties.BaseClasses.AvailableConfigElement"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomPreviewAttribute`1",
+              "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.RenderEffectPreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Air Distort Effect",
+          "tooltip": "",
+          "initializer": {
+            "kind": "complex"
+          },
+          "header": "[i:3541]Special Effect Settings",
+          "children": [
+            {
+              "name": "Available",
+              "kind": "property",
+              "clrType": "System.Boolean",
+              "attributes": [],
+              "label": null,
+              "tooltip": null,
+              "initializer": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "name": "Intensity",
+              "kind": "property",
+              "clrType": "System.Single",
+              "attributes": [
+                {
+                  "type": "RangeAttribute",
+                  "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                  "ctorArgs": [
+                    0,
+                    10
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DefaultValueAttribute",
+                  "fullName": "System.ComponentModel.DefaultValueAttribute",
+                  "ctorArgs": [
+                    6
+                  ],
+                  "namedArgs": {}
+                }
+              ],
+              "label": null,
+              "tooltip": null,
+              "initializer": {
+                "kind": "constant",
+                "value": 6
+              }
+            },
+            {
+              "name": "Scaler",
+              "kind": "property",
+              "clrType": "System.Single",
+              "attributes": [
+                {
+                  "type": "RangeAttribute",
+                  "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                  "ctorArgs": [
+                    1,
+                    3
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DefaultValueAttribute",
+                  "fullName": "System.ComponentModel.DefaultValueAttribute",
+                  "ctorArgs": [
+                    1.5
+                  ],
+                  "namedArgs": {}
+                }
+              ],
+              "label": null,
+              "tooltip": null,
+              "initializer": {
+                "kind": "constant",
+                "value": 1.5
+              }
+            },
+            {
+              "name": "Rotation",
+              "kind": "property",
+              "clrType": "System.Single",
+              "attributes": [
+                {
+                  "type": "RangeAttribute",
+                  "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                  "ctorArgs": [
+                    0,
+                    6.2831855
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DefaultValueAttribute",
+                  "fullName": "System.ComponentModel.DefaultValueAttribute",
+                  "ctorArgs": [
+                    0
+                  ],
+                  "namedArgs": {}
+                }
+              ],
+              "label": null,
+              "tooltip": null,
+              "initializer": {
+                "kind": "none"
+              }
+            },
+            {
+              "name": "ColorOffset",
+              "kind": "property",
+              "clrType": "System.Single",
+              "attributes": [
+                {
+                  "type": "RangeAttribute",
+                  "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                  "ctorArgs": [
+                    0,
+                    1
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DefaultValueAttribute",
+                  "fullName": "System.ComponentModel.DefaultValueAttribute",
+                  "ctorArgs": [
+                    0.5
+                  ],
+                  "namedArgs": {}
+                }
+              ],
+              "label": null,
+              "tooltip": null,
+              "initializer": {
+                "kind": "constant",
+                "value": 0.5
+              }
+            }
+          ],
+          "objectType": "AirDistortConfigs"
+        },
+        {
+          "name": "maskConfigs",
+          "kind": "field",
+          "clrType": "LogSpiralLibrary.CodeLibrary.DataStructures.Drawing.RenderDrawingEffects.MaskConfigs",
+          "attributes": [
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "LogSpiralLibrary.CodeLibrary.Utilties.BaseClasses.AvailableConfigElement"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomPreviewAttribute`1",
+              "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.RenderEffectPreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Star Sky Mask Effect",
+          "tooltip": "",
+          "initializer": {
+            "kind": "complex"
+          },
+          "children": [
+            {
+              "name": "Available",
+              "kind": "property",
+              "clrType": "System.Boolean",
+              "attributes": [],
+              "label": null,
+              "tooltip": null,
+              "initializer": {
+                "kind": "none"
+              }
+            },
+            {
+              "name": "SkyStyle",
+              "kind": "property",
+              "clrType": "System.Int32",
+              "attributes": [
+                {
+                  "type": "RangeAttribute",
+                  "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                  "ctorArgs": [
+                    0,
+                    6
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "SliderAttribute",
+                  "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+                  "ctorArgs": [],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DrawTicksAttribute",
+                  "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+                  "ctorArgs": [],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DefaultValueAttribute",
+                  "fullName": "System.ComponentModel.DefaultValueAttribute",
+                  "ctorArgs": [
+                    1
+                  ],
+                  "namedArgs": {}
+                }
+              ],
+              "label": null,
+              "tooltip": null,
+              "initializer": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "name": "GlowColor",
+              "kind": "property",
+              "clrType": "Microsoft.Xna.Framework.Color",
+              "attributes": [
+                {
+                  "type": "DefaultValueAttribute",
+                  "fullName": "System.ComponentModel.DefaultValueAttribute",
+                  "ctorArgs": [
+                    "Microsoft.Xna.Framework.Color",
+                    "152, 74, 255, 255"
+                  ],
+                  "namedArgs": {}
+                }
+              ],
+              "label": null,
+              "tooltip": null,
+              "initializer": {
+                "kind": "complex"
+              }
+            },
+            {
+              "name": "Tier1",
+              "kind": "property",
+              "clrType": "System.Single",
+              "attributes": [
+                {
+                  "type": "RangeAttribute",
+                  "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                  "ctorArgs": [
+                    0,
+                    1
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DefaultValueAttribute",
+                  "fullName": "System.ComponentModel.DefaultValueAttribute",
+                  "ctorArgs": [
+                    0.2
+                  ],
+                  "namedArgs": {}
+                }
+              ],
+              "label": null,
+              "tooltip": null,
+              "initializer": {
+                "kind": "constant",
+                "value": 0.2
+              }
+            },
+            {
+              "name": "Tier2",
+              "kind": "property",
+              "clrType": "System.Single",
+              "attributes": [
+                {
+                  "type": "RangeAttribute",
+                  "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                  "ctorArgs": [
+                    0,
+                    1
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DefaultValueAttribute",
+                  "fullName": "System.ComponentModel.DefaultValueAttribute",
+                  "ctorArgs": [
+                    0.25
+                  ],
+                  "namedArgs": {}
+                }
+              ],
+              "label": null,
+              "tooltip": null,
+              "initializer": {
+                "kind": "constant",
+                "value": 0.25
+              }
+            }
+          ],
+          "objectType": "MaskConfigs"
+        },
+        {
+          "name": "dyeConfigs",
+          "kind": "field",
+          "clrType": "LogSpiralLibrary.CodeLibrary.DataStructures.Drawing.RenderDrawingEffects.DyeConfigs",
+          "attributes": [
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "LogSpiralLibrary.CodeLibrary.Utilties.BaseClasses.AvailableConfigElement"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomPreviewAttribute`1",
+              "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.RenderEffectPreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Dye Effect",
+          "tooltip": "Which shade do you want today?",
+          "initializer": {
+            "kind": "complex"
+          },
+          "children": [
+            {
+              "name": "Available",
+              "kind": "property",
+              "clrType": "System.Boolean",
+              "attributes": [],
+              "label": null,
+              "tooltip": null,
+              "initializer": {
+                "kind": "none"
+              }
+            },
+            {
+              "name": "Dye",
+              "kind": "property",
+              "clrType": "Terraria.ModLoader.Config.ItemDefinition",
+              "attributes": [
+                {
+                  "type": "CustomModConfigItemAttribute",
+                  "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+                  "ctorArgs": [
+                    "LogSpiralLibrary.CodeLibrary.DataStructures.Drawing.RenderDrawingEffects.<DyeEffect>F89FEAFD8F872AD2B54C2BD1E64FBC084EE9DF6D6E75DC204070D3FC2A2F60B14__DyeDefinitionElement"
+                  ],
+                  "namedArgs": {}
+                }
+              ],
+              "label": null,
+              "tooltip": null,
+              "initializer": {
+                "kind": "complex"
+              }
+            }
+          ],
+          "objectType": "DyeConfigs"
+        },
+        {
+          "name": "bloomConfigs",
+          "kind": "field",
+          "clrType": "LogSpiralLibrary.CodeLibrary.DataStructures.Drawing.RenderDrawingEffects.BloomConfigs",
+          "attributes": [
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "LogSpiralLibrary.CodeLibrary.Utilties.BaseClasses.AvailableConfigElement"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomPreviewAttribute`1",
+              "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.RenderEffectPreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Bloom Effect",
+          "tooltip": "",
+          "initializer": {
+            "kind": "complex"
+          },
+          "children": [
+            {
+              "name": "Available",
+              "kind": "property",
+              "clrType": "System.Boolean",
+              "attributes": [],
+              "label": null,
+              "tooltip": null,
+              "initializer": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "name": "Threshold",
+              "kind": "property",
+              "clrType": "System.Single",
+              "attributes": [
+                {
+                  "type": "RangeAttribute",
+                  "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                  "ctorArgs": [
+                    0,
+                    1
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DefaultValueAttribute",
+                  "fullName": "System.ComponentModel.DefaultValueAttribute",
+                  "ctorArgs": [
+                    0
+                  ],
+                  "namedArgs": {}
+                }
+              ],
+              "label": null,
+              "tooltip": null,
+              "initializer": {
+                "kind": "none"
+              }
+            },
+            {
+              "name": "Intensity",
+              "kind": "property",
+              "clrType": "System.Single",
+              "attributes": [
+                {
+                  "type": "RangeAttribute",
+                  "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                  "ctorArgs": [
+                    0,
+                    1
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DefaultValueAttribute",
+                  "fullName": "System.ComponentModel.DefaultValueAttribute",
+                  "ctorArgs": [
+                    1
+                  ],
+                  "namedArgs": {}
+                }
+              ],
+              "label": null,
+              "tooltip": null,
+              "initializer": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "name": "Range",
+              "kind": "property",
+              "clrType": "System.Single",
+              "attributes": [
+                {
+                  "type": "RangeAttribute",
+                  "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                  "ctorArgs": [
+                    1,
+                    12
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DefaultValueAttribute",
+                  "fullName": "System.ComponentModel.DefaultValueAttribute",
+                  "ctorArgs": [
+                    1
+                  ],
+                  "namedArgs": {}
+                }
+              ],
+              "label": null,
+              "tooltip": null,
+              "initializer": {
+                "kind": "constant",
+                "value": 1
+              }
+            },
+            {
+              "name": "Count",
+              "kind": "property",
+              "clrType": "System.Int32",
+              "attributes": [
+                {
+                  "type": "RangeAttribute",
+                  "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                  "ctorArgs": [
+                    1,
+                    5
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "SliderAttribute",
+                  "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+                  "ctorArgs": [],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DrawTicksAttribute",
+                  "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+                  "ctorArgs": [],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DefaultValueAttribute",
+                  "fullName": "System.ComponentModel.DefaultValueAttribute",
+                  "ctorArgs": [
+                    3
+                  ],
+                  "namedArgs": {}
+                }
+              ],
+              "label": null,
+              "tooltip": null,
+              "initializer": {
+                "kind": "constant",
+                "value": 3
+              }
+            },
+            {
+              "name": "DownSampleLevel",
+              "kind": "property",
+              "clrType": "System.Int32",
+              "attributes": [
+                {
+                  "type": "DefaultValueAttribute",
+                  "fullName": "System.ComponentModel.DefaultValueAttribute",
+                  "ctorArgs": [
+                    2
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "RangeAttribute",
+                  "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                  "ctorArgs": [
+                    0,
+                    2
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "SliderAttribute",
+                  "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+                  "ctorArgs": [],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DrawTicksAttribute",
+                  "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+                  "ctorArgs": [],
+                  "namedArgs": {}
+                }
+              ],
+              "label": null,
+              "tooltip": null,
+              "initializer": {
+                "kind": "constant",
+                "value": 2
+              }
+            },
+            {
+              "name": "UseModeMK",
+              "kind": "property",
+              "clrType": "System.Boolean",
+              "attributes": [
+                {
+                  "type": "DefaultValueAttribute",
+                  "fullName": "System.ComponentModel.DefaultValueAttribute",
+                  "ctorArgs": [
+                    true
+                  ],
+                  "namedArgs": {}
+                }
+              ],
+              "label": null,
+              "tooltip": null,
+              "initializer": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "objectType": "BloomConfigs"
+        }
+      ]
+    },
+    {
+      "type": "MiscConfig",
+      "fullName": "CoolerItemVisualEffect.Common.Config.MiscConfig",
+      "scope": "ClientSide",
+      "fileName": "CoolerItemVisualEffect_MiscConfig.json",
+      "displayName": "Misc Config",
+      "members": [
+        {
+          "name": "UsePreview",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomPreviewAttribute`1",
+              "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.UsePVPreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Use Preview",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        },
+        {
+          "name": "useWeaponDisplay",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomPreviewAttribute`1",
+              "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.WeaponDisplayPreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Weapon display switch",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        },
+        {
+          "name": "firstWeaponDisplay",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomPreviewAttribute`1",
+              "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.WeaponDisplayPreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Weapon display in player interface",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        },
+        {
+          "name": "weaponScale",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.05
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0.5,
+                2
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomPreviewAttribute`1",
+              "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.WeaponScalePreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Weapon display size",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        },
+        {
+          "name": "ItemDropEffectActive",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomPreviewAttribute`1",
+              "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.ItemEffectPreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Active Extra Glow Effect To Item In World.",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ItemInventoryEffectActive",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomPreviewAttribute`1",
+              "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.ItemEffectPreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Active Extra Glow Effect To Item In Inventory.",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "VanillaProjectileDrawModifyActive",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomPreviewAttribute`1",
+              "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.ProjectileModificationPreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Active Extra Draw Effect To Projectile.",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        },
+        {
+          "name": "TeleportEffectActive",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomPreviewAttribute`1",
+              "fullName": "LogSpiralLibrary.CodeLibrary.ConfigModification.CustomPreviewAttribute`1[[CoolerItemVisualEffect.Common.Config.Preview.TeleportModificationPreview, CoolerItemVisualEffect, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Active Teleport Extra Effect",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ShowEntryUI",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Display The Entry Button Of Managers",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "ServerConfig",
+      "fullName": "CoolerItemVisualEffect.Common.Config.ServerConfig",
+      "scope": "ServerSide",
+      "fileName": "CoolerItemVisualEffect_ServerConfig.json",
+      "displayName": "Sever Config",
+      "members": [
+        {
+          "name": "meleeModifyLevel",
+          "kind": "field",
+          "clrType": "CoolerItemVisualEffect.Common.Config.ServerConfig+MeleeModifyLevel",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "CoolerItemVisualEffect.Common.Config.ServerConfig+MeleeModifyLevel",
+                  "name": "Overhaul",
+                  "value": 5
+                }
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Vanilla",
+              "value": 0
+            },
+            {
+              "name": "VisualOnly",
+              "value": 1
+            },
+            {
+              "name": "PresetOnly",
+              "value": 2
+            },
+            {
+              "name": "ServerProvide",
+              "value": 3
+            },
+            {
+              "name": "StandardOnly",
+              "value": 4
+            },
+            {
+              "name": "Overhaul",
+              "value": 5
+            }
+          ],
+          "enumAsString": false,
+          "label": "Melee Modify Level",
+          "tooltip": "I know that somebody wants Cool Effects, but keep the balance as well.\nSo I add an option to select the modify-level(Finally)\nThe Host can set the modify-level\nand all the player can set use the modification or not in their melee config.",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        },
+        {
+          "name": "AutoBalanceData",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Auto Balance Damage",
+          "tooltip": "Require \"Overhaul\" melee modify level\nHandled by the host,\navoid IMBA modify\n\nWill NOT INFLUENCE projectile damage\n\nIf the attack speed is doubled, the damage will be halved\n\nA more detailed calculation formula is as follows\nBaseDamage * TimeScaler \n    / sqrt(SizeScaler)\n    / max(1,pow(KnockBackScaler,0.25)) \n    / (1 + 0.01 * CirtAdd + 0.2 * CirtMult)",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        },
+        {
+          "name": "UseItemManager",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Load ConfigSaveLoader Item and GroupManager Item",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

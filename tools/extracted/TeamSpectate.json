@@ -1,0 +1,217 @@
+{
+  "mod": "TeamSpectate",
+  "version": "4.0",
+  "tmlVersion": "2026.4.3.0",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2563098343\\2026.4\\TeamSpectate.tmod",
+  "configs": [
+    {
+      "type": "Config",
+      "fullName": "TeamSpectate.Config",
+      "scope": "ClientSide",
+      "fileName": "TeamSpectate_Config.json",
+      "displayName": "Config",
+      "members": [
+        {
+          "name": "spectateOnDeath",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "QoL"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Spectate the nearest player upon death",
+          "tooltip": "Spectate the nearest player upon death",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Quality of Life"
+        },
+        {
+          "name": "respawnSpectateOffToggle",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Exit spectate mode upon respawn",
+          "tooltip": "Exit spectate mode upon respawn",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "gridMaxColumns",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "GridProperties"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                16
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                6
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Max columns",
+          "tooltip": "Modifies columns limit in spectate menu",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Grid Properties"
+        },
+        {
+          "name": "gridPadding",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                2,
+                16
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                6
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Menu padding",
+          "tooltip": "Modifies spectate menu padding value",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "gridItemGap",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                16
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                6
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Items gap",
+          "tooltip": "Modifies gap between items in spectate menu",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "animationVelocity",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0.2,
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.33
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Animation velocity",
+          "tooltip": "How fast animations play",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

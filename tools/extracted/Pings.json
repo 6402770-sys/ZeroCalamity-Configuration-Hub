@@ -1,0 +1,241 @@
+{
+  "mod": "Pings",
+  "version": "0.3.0.4",
+  "tmlVersion": "2025.4.3.0",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2803799129\\2025.4\\Pings.tmod",
+  "configs": [
+    {
+      "type": "ClientConfig",
+      "fullName": "Pings.ClientConfig",
+      "scope": "ClientSide",
+      "fileName": "Pings_ClientConfig.json",
+      "displayName": "Client Config",
+      "members": [
+        {
+          "name": "CircularParticles",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Circular Particles on Ping Object",
+          "tooltip": "If particles should circulate around the pinged object",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "Highlight",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Highlight Pinged Object",
+          "tooltip": "If the object should appear highlighted (similar to the spelunker effect on ores)",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MouseoverIconSize",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                30
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                4,
+                80
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Mouseover Icon Size",
+          "tooltip": "How big the mouseover size for ping icons is",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "type": "ServerConfig",
+      "fullName": "Pings.ServerConfig",
+      "scope": "ServerSide",
+      "fileName": "Pings_ServerConfig.json",
+      "displayName": "Server Config",
+      "members": [
+        {
+          "name": "PingsPerPlayer",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                50,
+                50,
+                255,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                3
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Maximum amount of pings per player",
+          "tooltip": "Exceeding this limit will delete the oldest ping of that player",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "PingDuration",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                50,
+                50,
+                255,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                10,
+                1800
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                300
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "The lifetime/duration of a ping",
+          "tooltip": "In seconds. If max, infinite duration",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "PingCooldown",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                50,
+                50,
+                255,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                60
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Cooldown between pings",
+          "tooltip": "In seconds",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

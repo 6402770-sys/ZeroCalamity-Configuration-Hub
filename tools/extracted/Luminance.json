@@ -1,0 +1,89 @@
+{
+  "mod": "Luminance",
+  "version": "1.0.14",
+  "tmlVersion": "2026.4.3.0",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\3222493606\\2026.4\\Luminance.tmod",
+  "configs": [
+    {
+      "type": "Config",
+      "fullName": "Luminance.Core.Config",
+      "scope": "ClientSide",
+      "fileName": "Luminance_Config.json",
+      "displayName": "Config",
+      "members": [
+        {
+          "name": "MaxParticles",
+          "kind": "property",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                2500
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                100,
+                5000
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Max Particles",
+          "tooltip": "Changes the maximum number of particles that can exist at once.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ScreenshakeModifier",
+          "kind": "property",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Screenshake Modifier",
+          "tooltip": "Modifies the strength of screenshake effects. Set to 0 to disable screenshake entirely.",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

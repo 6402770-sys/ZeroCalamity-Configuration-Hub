@@ -1,0 +1,70 @@
+{
+  "mod": "BetterExtractinator",
+  "version": "1.2",
+  "tmlVersion": "2023.6.25.29",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2773928114\\2023.6\\BetterExtractinator.tmod",
+  "configs": [
+    {
+      "type": "ModConfigsai",
+      "fullName": "BetterExtractinator.ModConfigsai",
+      "scope": "ServerSide",
+      "fileName": "BetterExtractinator_ModConfigsai.json",
+      "displayName": "Better Extractinator Configurations",
+      "members": [
+        {
+          "name": "ExSpeeed",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                15
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Extractinator Speed Multiplier"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Extractinator Speed Multiplier",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

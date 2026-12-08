@@ -1,0 +1,29 @@
+<UserControl x:Class="Zero.ConfigManager.App.Controls.StatusChip"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Zero.ConfigManager.App.ViewModels"
+             x:Name="Root" Focusable="False">
+    <Border CornerRadius="{StaticResource RadiusPill}" Padding="10,3">
+        <Border.Style>
+            <Style TargetType="Border">
+                <Setter Property="Background" Value="{StaticResource StrokeBrush}" />
+                <Setter Property="TextElement.Foreground" Value="{StaticResource Text2Brush}" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Kind, ElementName=Root}" Value="{x:Static vm:StatusKind.Success}">
+                        <Setter Property="Background" Value="{StaticResource SuccessSoftBrush}" />
+                        <Setter Property="TextElement.Foreground" Value="{StaticResource SuccessBrush}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Kind, ElementName=Root}" Value="{x:Static vm:StatusKind.Warning}">
+                        <Setter Property="Background" Value="{StaticResource WarningSoftBrush}" />
+                        <Setter Property="TextElement.Foreground" Value="{StaticResource WarningBrush}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Kind, ElementName=Root}" Value="{x:Static vm:StatusKind.Error}">
+                        <Setter Property="Background" Value="{StaticResource ErrorSoftBrush}" />
+                        <Setter Property="TextElement.Foreground" Value="{StaticResource ErrorBrush}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Border.Style>
+        <TextBlock Text="{Binding Text, ElementName=Root}" FontSize="{StaticResource FontSizeCaption}" FontWeight="SemiBold" />
+    </Border>
+</UserControl>

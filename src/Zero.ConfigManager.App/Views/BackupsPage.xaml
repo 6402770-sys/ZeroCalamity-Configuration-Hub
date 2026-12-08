@@ -1,0 +1,89 @@
+<UserControl x:Class="Zero.ConfigManager.App.Views.BackupsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:Zero.ConfigManager.App.Controls"
+             xmlns:vm="clr-namespace:Zero.ConfigManager.App.ViewModels"
+             x:Name="Page">
+    <StackPanel Style="{StaticResource PageEnterStyle}">
+        <StackPanel Orientation="Horizontal">
+            <Button Content="Create backup now" Style="{StaticResource AccentButton}" Command="{Binding CreateBackupCommand}" />
+            <Button Content="Full snapshot" Margin="8,0,0,0" Command="{Binding FullSnapshotCommand}"
+                    ToolTip="Records every managed config file, including the ones that do not exist yet" />
+        </StackPanel>
+
+        <TextBlock Text="tModLoader is running. Restoring is disabled until the game closes." Style="{StaticResource CaptionText}"
+                   Foreground="{StaticResource WarningBrush}" Margin="0,10,0,0"
+                   Visibility="{Binding IsGameRunning, Converter={StaticResource BoolToVisibility}}" />
+
+        <c:SpacedTextBlock SpacedText="History" Style="{StaticResource OverlineText}" Margin="0,28,0,10" />
+        <Border Style="{StaticResource CardBorder}" Padding="20" Visibility="{Binding HasSets, Converter={StaticResource InvertedBoolToVisibility}}">
+            <StackPanel>
+                <TextBlock Text="No backups yet" Style="{StaticResource SubtitleText}" />
+                <TextBlock Text="A backup is created automatically before every change. You can also create one yourself at any time." Style="{StaticResource CaptionText}"
+                           TextWrapping="Wrap" Margin="0,4,0,0" />
+            </StackPanel>
+        </Border>
+
+        <ItemsControl ItemsSource="{Binding Sets}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="{x:Type vm:BackupSetViewModel}">
+                    <Border Style="{StaticResource CardBorder}" Padding="12,10" Margin="0,0,0,8">
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Button Style="{StaticResource ChevronButton}" Command="{Binding ToggleExpandedCommand}" Content="{StaticResource GlyphChevronDown}"
+                                        VerticalAlignment="Center" ToolTip="Show the files of this backup" />
+                                <StackPanel Grid.Column="1" Margin="8,0,12,0" VerticalAlignment="Center">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{Binding DateText}" Style="{StaticResource BodyStrongText}" VerticalAlignment="Center" />
+                                        <c:StatusChip Text="{Binding KindText}" Kind="{Binding KindTone}" Margin="10,0,0,0" />
+                                        <c:StatusChip Text="{Binding ValidityText}" Kind="{Binding ValidityTone}" Margin="6,0,0,0" ToolTip="{Binding InvalidReason}" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                        <TextBlock Text="{Binding Reason}" Style="{StaticResource CaptionText}" TextTrimming="CharacterEllipsis" MaxWidth="460" ToolTip="{Binding Reason}" />
+                                        <TextBlock Text=" · " Style="{StaticResource CaptionText}" />
+                                        <TextBlock Text="{Binding FileCountText}" Style="{StaticResource CaptionText}" />
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Content="Restore all" Height="32" Padding="12,0" Margin="0,0,4,0"
+                                            Command="{Binding DataContext.RestoreAllCommand, ElementName=Page}" CommandParameter="{Binding}"
+                                            IsEnabled="{Binding IsValid}" />
+                                    <Button Content="Delete" Style="{StaticResource DangerButton}" Height="32" Padding="12,0"
+                                            Command="{Binding DataContext.DeleteCommand, ElementName=Page}" CommandParameter="{Binding}"
+                                            IsEnabled="{Binding CanDelete}" ToolTip="{Binding DeleteTooltip}" ToolTipService.ShowOnDisabled="True" />
+                                </StackPanel>
+                            </Grid>
+                            <TextBlock Text="{Binding InvalidReason}" Style="{StaticResource CaptionText}" Foreground="{StaticResource ErrorBrush}" Margin="44,6,0,0" TextWrapping="Wrap"
+                                       Visibility="{Binding IsValid, Converter={StaticResource InvertedBoolToVisibility}}" />
+                            <ItemsControl ItemsSource="{Binding Files}" Margin="44,10,0,2" Visibility="{Binding IsExpanded, Converter={StaticResource BoolToVisibility}}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="{x:Type vm:BackupFileViewModel}">
+                                        <Border BorderBrush="{StaticResource StrokeBrush}" BorderThickness="0,1,0,0" Padding="0,4">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Text="{Binding FileName}" Style="{StaticResource BodyText}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Grid.Column="1" Text="{Binding StateText}" Style="{StaticResource CaptionText}" VerticalAlignment="Center" Margin="12,0" ToolTip="{Binding StateTooltip}" />
+                                                <Button Grid.Column="2" Content="Restore" Style="{StaticResource GhostButton}" Height="28" Padding="10,0"
+                                                        Command="{Binding DataContext.RestoreFileCommand, ElementName=Page}" CommandParameter="{Binding}"
+                                                        IsEnabled="{Binding Owner.IsValid}" />
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+</UserControl>

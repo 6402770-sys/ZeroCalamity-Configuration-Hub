@@ -1,0 +1,92 @@
+{
+  "mod": "AutoReroll",
+  "version": "2024.8.31",
+  "tmlVersion": "2024.6.3.1",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2707400823\\2024.6\\AutoReroll.tmod",
+  "configs": [
+    {
+      "type": "Config",
+      "fullName": "AutoReroll.Config",
+      "scope": "ClientSide",
+      "fileName": "AutoReroll_Config.json",
+      "displayName": "Config",
+      "members": [
+        {
+          "name": "ReforgePerSec",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "AutoReforge Speed"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Reforge Per Sec"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "AutoReforge Speed",
+          "tooltip": "Reforge Per Sec",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "UseDefaultReforgeMenu",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Use Default Reforge Menu",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

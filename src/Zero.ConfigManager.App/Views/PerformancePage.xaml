@@ -1,0 +1,174 @@
+<UserControl x:Class="Zero.ConfigManager.App.Views.PerformancePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:Zero.ConfigManager.App.Controls"
+             xmlns:vm="clr-namespace:Zero.ConfigManager.App.ViewModels"
+             x:Name="Page">
+    <UserControl.Resources>
+        <!-- Plain clickable host: all visuals live in the card template -->
+        <Style x:Key="CardButton" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource AccentFocusVisual}" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Stretch" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <DataTemplate x:Key="PresetCardTemplate" DataType="{x:Type vm:PresetCardViewModel}">
+            <Button Style="{StaticResource CardButton}" Command="{Binding DataContext.SelectCardCommand, ElementName=Page}" CommandParameter="{Binding}">
+                <Grid>
+                    <Border x:Name="Card" Padding="16" BorderThickness="1" CornerRadius="{StaticResource RadiusCard}">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Background" Value="{StaticResource SurfaceBrush}" />
+                                <Setter Property="BorderBrush" Value="{StaticResource StrokeBrush}" />
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="{StaticResource SurfaceHoverBrush}" />
+                                    </Trigger>
+                                    <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                        <Setter Property="Background" Value="{StaticResource SurfaceHoverBrush}" />
+                                        <Setter Property="BorderBrush" Value="{StaticResource StrokeStrongBrush}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsCustom}" Value="True">
+                                        <Setter Property="BorderBrush" Value="{StaticResource ClearBrush}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                        <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <StackPanel>
+                            <Grid>
+                                <c:SpacedTextBlock SpacedText="{Binding Name}" Style="{StaticResource TitleText}" Spacing="1" IsUpperCase="True" VerticalAlignment="Center" />
+                                <c:StatusChip Text="ACTIVE" Kind="Success" HorizontalAlignment="Right"
+                                              Visibility="{Binding IsActive, Converter={StaticResource BoolToVisibility}}" />
+                            </Grid>
+                            <TextBlock Text="{Binding Hardware}" Style="{StaticResource CaptionText}" Margin="0,4,0,0" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"
+                                       LineHeight="16" LineStackingStrategy="BlockLineHeight" MaxHeight="32" ToolTip="{Binding Hardware}" />
+                            <ItemsControl ItemsSource="{Binding Segments}" Margin="0,12,0,12"
+                                          Visibility="{Binding IsCustom, Converter={StaticResource InvertedBoolToVisibility}}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <UniformGrid Rows="1" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Height="6" CornerRadius="3" Margin="0,0,3,0">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Setter Property="Background" Value="{StaticResource StrokeStrongBrush}" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding}" Value="True">
+                                                            <Setter Property="Background" Value="{StaticResource AccentBrush}" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Text="{Binding VisualSummary}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"
+                                       LineHeight="16" LineStackingStrategy="BlockLineHeight" MaxHeight="48" Margin="0,0,0,2"
+                                       ToolTip="{Binding VisualSummary}" />
+                        </StackPanel>
+                    </Border>
+                    <!-- dashed outline for the CUSTOM card -->
+                    <Rectangle RadiusX="12" RadiusY="12" Stroke="{StaticResource StrokeStrongBrush}" StrokeThickness="1" StrokeDashArray="4 3"
+                               IsHitTestVisible="False" Visibility="{Binding IsCustom, Converter={StaticResource BoolToVisibility}}">
+                        <Rectangle.Style>
+                            <Style TargetType="Rectangle">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                        <Setter Property="Stroke" Value="{StaticResource AccentBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Rectangle.Style>
+                    </Rectangle>
+                </Grid>
+            </Button>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <StackPanel Style="{StaticResource PageEnterStyle}">
+
+        <c:SpacedTextBlock SpacedText="Official presets" Style="{StaticResource OverlineText}" Margin="0,0,0,10" />
+        <ItemsControl ItemsSource="{Binding OfficialCards}" ItemTemplate="{StaticResource PresetCardTemplate}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <c:ResponsivePanel MinItemWidth="200" MaxColumns="5" Spacing="12" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+        </ItemsControl>
+
+        <c:SpacedTextBlock SpacedText="Personal" Style="{StaticResource OverlineText}" Margin="0,24,0,10" />
+        <c:ResponsivePanel MinItemWidth="200" MaxColumns="5" Spacing="12">
+            <ContentControl Content="{Binding CustomCard}" ContentTemplate="{StaticResource PresetCardTemplate}" Focusable="False" />
+        </c:ResponsivePanel>
+
+        <!-- Detail panel -->
+        <Border Style="{StaticResource CardBorder}" Padding="24" Margin="0,24,0,0">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <c:SpacedTextBlock SpacedText="{Binding SelectedName}" Style="{StaticResource TitleText}" Spacing="1" IsUpperCase="True" VerticalAlignment="Center" />
+                    <c:StatusChip Text="ACTIVE" Kind="Success" Margin="12,0,0,0" Visibility="{Binding IsSelectedActive, Converter={StaticResource BoolToVisibility}}" />
+                </StackPanel>
+                <TextBlock Text="{Binding SelectedHardware}" Style="{StaticResource CaptionText}" Margin="0,4,0,0" />
+                <TextBlock Text="{Binding SelectedDescription}" Style="{StaticResource BodyText}" Foreground="{StaticResource Text2Brush}"
+                           TextWrapping="Wrap" Margin="0,12,0,0" />
+
+                <c:SpacedTextBlock SpacedText="Trade-offs" Style="{StaticResource OverlineText}" Margin="0,20,0,6" />
+                <TextBlock Text="{Binding SelectedTradeoffs}" Style="{StaticResource BodyText}" TextWrapping="Wrap" />
+
+                <StackPanel Visibility="{Binding IsCustomSelected, Converter={StaticResource InvertedBoolToVisibility}}">
+                    <c:SpacedTextBlock SpacedText="What will change" Style="{StaticResource OverlineText}" Margin="0,20,0,8" />
+                    <TextBlock Text="Nothing: your settings already match this preset." Style="{StaticResource CaptionText}"
+                               Visibility="{Binding ShowNoChanges, Converter={StaticResource BoolToVisibility}}" />
+                    <ItemsControl ItemsSource="{Binding Changes}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:PreviewItemViewModel}">
+                                <Grid Margin="0,0,0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Title}" Style="{StaticResource BodyText}" TextTrimming="CharacterEllipsis" Margin="0,0,16,0" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Change}" Style="{StaticResource CaptionText}" VerticalAlignment="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <StackPanel Visibility="{Binding HasSkipped, Converter={StaticResource BoolToVisibility}}">
+                        <c:SpacedTextBlock SpacedText="Skipped" Style="{StaticResource OverlineText}" Margin="0,16,0,6" />
+                        <ItemsControl ItemsSource="{Binding SkippedItems}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding}" Style="{StaticResource CaptionText}" Foreground="{StaticResource WarningBrush}" Margin="0,0,0,4" TextWrapping="Wrap" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+                        <Button Content="{Binding ApplyText}" Style="{StaticResource AccentButton}" Command="{Binding ApplyCommand}" />
+                        <TextBlock Text="Close tModLoader to apply a preset." Style="{StaticResource CaptionText}" Foreground="{StaticResource WarningBrush}"
+                                   VerticalAlignment="Center" Margin="16,0,0,0"
+                                   Visibility="{Binding IsGameRunning, Converter={StaticResource BoolToVisibility}}" />
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

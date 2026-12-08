@@ -1,0 +1,142 @@
+{
+  "mod": "LogSpiralLibrary",
+  "version": "0.2.0.2",
+  "tmlVersion": "2026.1.3.2",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\3019394991\\2026.1\\LogSpiralLibrary.tmod",
+  "configs": [
+    {
+      "type": "LogSpiralLibraryMiscConfig",
+      "fullName": "LogSpiralLibrary.LogSpiralLibraryMiscConfig",
+      "scope": "ClientSide",
+      "fileName": "LogSpiralLibrary_LogSpiralLibraryMiscConfig.json",
+      "displayName": "Log Spiral Library Misc Config",
+      "members": [
+        {
+          "name": "screenShakingSetting",
+          "kind": "field",
+          "clrType": "LogSpiralLibrary.LogSpiralLibraryMiscConfig+ShakingSetting",
+          "attributes": [
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "LogSpiralLibrary.CodeLibrary.Utilties.BaseClasses.AvailableConfigElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "screen Shaking Setting",
+          "tooltip": "",
+          "initializer": {
+            "kind": "complex"
+          },
+          "children": [
+            {
+              "name": "strength",
+              "kind": "field",
+              "clrType": "System.Single",
+              "attributes": [
+                {
+                  "type": "RangeAttribute",
+                  "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                  "ctorArgs": [
+                    0,
+                    1
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DefaultValueAttribute",
+                  "fullName": "System.ComponentModel.DefaultValueAttribute",
+                  "ctorArgs": [
+                    0.25
+                  ],
+                  "namedArgs": {}
+                }
+              ],
+              "label": "strength",
+              "tooltip": "",
+              "initializer": {
+                "kind": "constant",
+                "value": 0.25
+              }
+            },
+            {
+              "name": "Available",
+              "kind": "property",
+              "clrType": "System.Boolean",
+              "attributes": [],
+              "label": "Available",
+              "tooltip": "",
+              "initializer": {
+                "kind": "constant",
+                "value": 1
+              }
+            }
+          ],
+          "objectType": "ShakingSetting"
+        },
+        {
+          "name": "WTHConfig",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Mystery setting!!",
+          "tooltip": "This actually comes from a beta version that forgot to delete the debugging code\nSome friends thought it was fun, so I kept it",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "type": "SurroundStateConfig",
+      "fullName": "LogSpiralLibrary.CodeLibrary.SurroundStateConfig",
+      "scope": "ClientSide",
+      "fileName": "LogSpiralLibrary_SurroundStateConfig.json",
+      "displayName": "Surround State Config",
+      "members": [
+        {
+          "name": "CheckCycleLength",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Check Cycle Length",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

@@ -1,0 +1,223 @@
+{
+  "mod": "tMusicPlayer",
+  "version": "1.1",
+  "tmlVersion": "2023.10.3.0",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2663387058\\2023.10\\tMusicPlayer.tmod",
+  "configs": [
+    {
+      "type": "TMPConfig",
+      "fullName": "tMusicPlayer.TMPConfig",
+      "scope": "ClientSide",
+      "fileName": "tMusicPlayer_TMPConfig.json",
+      "displayName": "Personalize your music player!",
+      "members": [
+        {
+          "name": "ResetPanels",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Defaults"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                23,
+                25,
+                81,
+                255
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Reset panel positions",
+          "tooltip": "Only accepts changes while in-game",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[c/ffeb6e:Default Preferences]"
+        },
+        {
+          "name": "StartWithSmall",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                23,
+                25,
+                81,
+                255
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Music player defaults to mini-mode",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "StartWithListView",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                23,
+                25,
+                81,
+                255
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Selection panel defaults to list view",
+          "tooltip": "By default, the selection panel uses grid view.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "EnableMoreTooltips",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Accessibility"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                23,
+                25,
+                81,
+                255
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Smart Cursor: Enable button tooltips",
+          "tooltip": "While smart cursor is toggled on, most buttons display information about them.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[c/ffeb6e:Accessibility]"
+        },
+        {
+          "name": "HoverTextPopOut",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                23,
+                25,
+                81,
+                255
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Pop-out text in list view",
+          "tooltip": "If using list view, hovering over the entry text will make it pop out.\nThis can be useful if the name of the music box name or mod is too long.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "EnableDebugMode",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                23,
+                25,
+                81,
+                255
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Enable Debug Mode",
+          "tooltip": "Features of debug mode:\n* Chat messages of when a music box is added or removed from the playable list",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

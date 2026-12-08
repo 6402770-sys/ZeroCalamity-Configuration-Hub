@@ -1,0 +1,79 @@
+{
+  "mod": "Wikithis",
+  "version": "2.5.1.6",
+  "tmlVersion": "2026.10.3.1",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2832487441\\2026.10\\Wikithis.tmod",
+  "configs": [
+    {
+      "type": "WikithisConfig",
+      "fullName": "Wikithis.WikithisConfig",
+      "scope": "ClientSide",
+      "fileName": "Wikithis_WikithisConfig.json",
+      "displayName": "Wikithis Config",
+      "members": [
+        {
+          "name": "OpenSteamBrowser",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Open Steam Overlay instead of browser",
+          "tooltip": "Whenever a wiki page for item is opened, it will open Steam Overlay.\nIf Steam isn't available, then it will open browser. {$DefaultEnabled}",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "TooltipsEnabled",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Show tooltips",
+          "tooltip": "Disables wiki tooltips if disabled.\n{$DefaultEnabled}",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "CanWikiNPCs",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Show NPC Wiki",
+          "tooltip": "When enabled, allows to open wiki pages when pressed on NPCs.\n{$DefaultDisabled}",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

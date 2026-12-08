@@ -1,0 +1,975 @@
+{
+  "mod": "TerrariaAmbience",
+  "version": "0.3.7.1",
+  "tmlVersion": "2026.4.3.0",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2811905172\\2026.4\\TerrariaAmbience.tmod",
+  "configs": [
+    {
+      "type": "UIConfig",
+      "fullName": "TerrariaAmbience.Core.UIConfig",
+      "scope": "ClientSide",
+      "fileName": "TerrariaAmbience_UIConfig.json",
+      "displayName": "UI Config",
+      "members": [
+        {
+          "name": "showMainMenuUi",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "MainMenu"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Show Main Menu UI",
+          "tooltip": "Whether or not to show the Discord server promotion/disclaimer on the main menu.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Main Menu"
+        },
+        {
+          "name": "showAmbientForecastUi",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "In-game"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Show Ambient Forecast UI",
+          "tooltip": "Whether or not to display the ambient forecast UI near the hotbar.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "In-game"
+        }
+      ]
+    },
+    {
+      "type": "FootstepsConfig",
+      "fullName": "TerrariaAmbience.Core.FootstepsConfig",
+      "scope": "ClientSide",
+      "fileName": "TerrariaAmbience_FootstepsConfig.json",
+      "displayName": "Footsteps Config",
+      "members": [
+        {
+          "name": "entityFootstepsVolume",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Entity Footsteps Volume",
+          "tooltip": "Sets the volume of footstep audio for numerous NPCs, including Town NPCs, Zombies, and more.\nSet to 0 to disable.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "masterFootstepsVolume",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Footsteps Volume",
+          "tooltip": "Controls master volume of footsteps. Set to zero to disable them.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "wetStepsEnabled",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Wet Steps",
+          "tooltip": "Whether or not to have wet footstep sounds when it is raining and the player is not under a roof.\nDo know that there is a *little* bit of performance gain from disabling this.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "areArmorAndVanitySoundsEnabled",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Armor/Vanity Sounds",
+          "tooltip": "Determines whether or not the extra sounds that having armor/vanity equipped play when walking around.",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "type": "AmbientConfig",
+      "fullName": "TerrariaAmbience.Core.AmbientConfig",
+      "scope": "ClientSide",
+      "fileName": "TerrariaAmbience_AmbientConfig.json",
+      "displayName": "Ambience Config",
+      "members": [
+        {
+          "name": "bossFightMusicAdjust",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "RealTimeTweaks"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Bossfight Music Adjust",
+          "tooltip": "If enabled, the mod will increase the music volume (gradually) to the 'Bossfight Music Adjust On' when a boss is active, and 'Bossfight Music Adjust Off' otherwise.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Real-Time Tweaks"
+        },
+        {
+          "name": "bossFightMusicVolume",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.8
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Bossfight Music Adjust On",
+          "tooltip": "If 'Bossfight Music Adjust' is enabled, the music volume will slowly go up to this value if a boss is active.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "bossFightMusicMin",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.2
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Bossfight Music Adjust Off",
+          "tooltip": "If 'Bossfight Music Adjust' is enabled, the music volume will slowly go down to this value if no boss is active",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "debugInterface",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Debugging"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Toggle Debug",
+          "tooltip": "Toggle volume debugging values, such as snow, crickets, and more.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Debugging"
+        },
+        {
+          "name": "showInfoAndWarnings",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Show Info/Warnings",
+          "tooltip": "Whether or not to display important information and warnings to the chat when problematic errors occur.\nHaving this disabled can remove small annoyances, but can make it hard to identify what is destroying your game's performance.\nEnable this option if you are having severe framerate drops to see if any errors are being spammed into the chat.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "overallVolume",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "AmbienceTrackVolumes"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Master Volume",
+          "tooltip": "The master volume of ambience from this mod.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Fine-Tuning"
+        },
+        {
+          "name": "transitionHarshness",
+          "kind": "field",
+          "clrType": "System.String",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                "0.01"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Ambient Transition Speed",
+          "tooltip": "Changes the harshness between ambient track transitions. Keep it low for a nice, soothing transition.\nPut it closer to 1 and make it near-instant.\nAnywhere under 0.075 is a good value.\nMaking it go too low can cause issues or make things a bit unwanted. Choose the value at your own risk!\nDISCLAIMER: Making this input a non-floating-point numeric type will cause the value to default to 0.01.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "forestVolumes",
+          "kind": "field",
+          "clrType": "System.Single[]",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                [
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Forest",
+          "tooltip": "Order: Top -> Bottom\n\nMorning\nAfternoon\nEvening\nNight",
+          "initializer": {
+            "kind": "complex"
+          }
+        },
+        {
+          "name": "snowVolume",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Tundra",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "jungleVolumes",
+          "kind": "field",
+          "clrType": "System.Single[]",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                [
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Jungle",
+          "tooltip": "Order: Top -> Bottom\n\nSurfaceDay\nSurfaceNight\nUndergroundDay\nUndergroundNight",
+          "initializer": {
+            "kind": "complex"
+          }
+        },
+        {
+          "name": "evilVolumes",
+          "kind": "field",
+          "clrType": "System.Single[]",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "World Evils",
+          "tooltip": "Order: Top -> Bottom\n\nCorruption\nCrimson",
+          "initializer": {
+            "kind": "complex"
+          }
+        },
+        {
+          "name": "desertVolume",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Desert",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "oceanVolume",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Ocean",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "cavernsVolume",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Caverns",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "hellVolume",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Hell",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "breezeVolume",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Breeze",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "underwaterVolume",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Submerged",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "type": "AudioConfig",
+      "fullName": "TerrariaAmbience.Core.AudioConfig",
+      "scope": "ClientSide",
+      "fileName": "TerrariaAmbience_AudioConfig.json",
+      "displayName": "Audio Config",
+      "members": [
+        {
+          "name": "campfireSounds",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "SoundEffects"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Toggle Campfire Volumetric Sound",
+          "tooltip": "Toggle on to turn campfire sounds on. Toggle off to turn them off.\nTurned on by default.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Sound Additions"
+        },
+        {
+          "name": "craftingSoundsVolume",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Crafting Sounds Volume",
+          "tooltip": "Changes the volume multiplier of the sounds made when a player crafts an item. Set to 0 to disable.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "slimySounds",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Slimy Sounds",
+          "tooltip": "Toggle the sounds that slimes create when jumping and landing.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "woodCreaks",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Wood Creaks",
+          "tooltip": "Toggle the sounds that slightly unsupported wood make.\nDo note that this can potentially increase FPS, as this can be a hefty process.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "dynamicAnimalSounds",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Various Animal Sounds",
+          "tooltip": "Toggle the (somewhat loud) sounds that play and have dynamic sound updating based on location-to-player panning.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "chestSounds",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Container Sounds",
+          "tooltip": "If enabled, certain containers will play sounds when opened/closed.\nThis config is shared with everyone in the server.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "runSoundsEnabled",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Running Sounnds",
+          "tooltip": "The toggle for the Vanilla \"Running\" sound when using boots (i.e: Hermes)",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "newSplashSounds",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "New Splash Sounds",
+          "tooltip": "Toggle on to turn this mod's new water interaction sounds on. Toggle off to turn them off.\nTurned on by default.\nThis config is shared with everyone in the server.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "isReverbEnabled",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "SoundFilters"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Reverb",
+          "tooltip": "Makes sounds have a reverberation factor depending on environment or depth, depending on what settings for reverb you have enabled.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Sound Filters"
+        },
+        {
+          "name": "reverbUsingRaycasting",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Reverb Raycasting",
+          "tooltip": "If enabled, reverb will use an immensely more accurate approach to calculating reverb.\nIf Reverb is disabled, this setting changes nothing.\nBe aware that enabling this comes at a sizable performance cost.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "reverbMaxArea",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                2500
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1500,
+                5000
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Reverb Max Area",
+          "tooltip": "The maximum area (in tiles/blocks) the reverb/rooms system can occupy, centering at the player's head.\nYou can set this value higher for a more realistic sound feel for larger rooms, but also comes with an increasingly larger computational cost.\nIf \"Reverb Raycasting\" is enabled, this setting becomes more computationally expensive, and should be kept at a reasonable value.\nIf \"Advanced Reverb\" is disabled, this setting does nothing.\nA value of 2500 is good for most computers, but can be a little small. 5000 is large and can cause framerate issues on weaker systems.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "audioFiltersRefreshTime",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                60
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Audio Filters Refresh Time",
+          "tooltip": "The time (in ticks) between updating calculating properties of all sound filters.\nLower values are more intensive on the CPU, and higher values have the opposite effect.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "advancedReverbCalculation",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Advanced Reverb",
+          "tooltip": "Toggle advanced audio reverb calculation algorithms. This setting does nothing if \"Reverb\" is disabled.\nDisabling this will increase your reverb factor by how deep you are into the world.\nHaving this disabled will make reverb apply as a scalar and not dynamically, such as sounding more spacious in bigger rooms.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "isSoundDampeningEnabled",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Sound Dampening",
+          "tooltip": "Makes sounds sound dampened when appropriate (i.e: underwater).",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "isSoundOcclusionEnabled",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Sound Occlusion",
+          "tooltip": "Makes sounds muffled when the Line-of-Sight to the player is blocked, depending on distance and density of the blockage.",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "type": "InventorySoundsConfig",
+      "fullName": "TerrariaAmbience.Content.InventorySounds.InventorySoundsConfig",
+      "scope": "ClientSide",
+      "fileName": "TerrariaAmbience_InventorySoundsConfig.json",
+      "displayName": "Inventory Sounds Config",
+      "members": [
+        {
+          "name": "useItemSwapSounds",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Use Sounds on Item Change",
+          "tooltip": "Have this set to 'On' if you want to hear sounds while changing held items.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "volumeMultiplier",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Sound Multiplier",
+          "tooltip": "Change the master volume of inventory sounds.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "enabledDynamicSoundsSystem",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Dynamic Inventory Sounds",
+          "tooltip": "Whether or not the dynamic inventory sounds system is enabled or not.\nIf disabled, regular 'grab' sounds will be used.",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

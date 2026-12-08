@@ -1,0 +1,45 @@
+{
+  "mod": "CalamityRarities",
+  "version": "1.2.2",
+  "tmlVersion": "2025.12.3.0",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2853817477\\2025.12\\CalamityRarities.tmod",
+  "configs": [
+    {
+      "type": "CalamityRaritiesConfig",
+      "fullName": "CalamityRarities.CalamityRaritiesConfig",
+      "scope": "ServerSide",
+      "fileName": "CalamityRarities_CalamityRaritiesConfig.json",
+      "displayName": "Calamity Rarities Config",
+      "members": [
+        {
+          "name": "UseUniqueRarities",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Use Unique Rarities",
+          "tooltip": "Gives calamity items with unique colored text their own rarity so that they show up\nwith those colors when being hovered over in the hotbar and dropped in the world\nImportant: This setting requires a reload and cannot be changed while in a world\nIt must be changed by going to Workshop->Manage Mods->Then pushing the Cog next to Calamity Rarities",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

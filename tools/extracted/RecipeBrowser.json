@@ -1,0 +1,237 @@
+{
+  "mod": "RecipeBrowser",
+  "version": "0.12.0.3",
+  "tmlVersion": "2026.7.3.0",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2619954303\\2026.7\\RecipeBrowser.tmod",
+  "configs": [
+    {
+      "type": "RecipeBrowserClientConfig",
+      "fullName": "RecipeBrowser.RecipeBrowserClientConfig",
+      "scope": "ClientSide",
+      "fileName": "RecipeBrowser_RecipeBrowserClientConfig.json",
+      "displayName": "Recipe Browser Client Config",
+      "members": [
+        {
+          "name": "ShowRecipeModSource",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Show Recipe Mod Source",
+          "tooltip": "Show which mod adds which recipe in the recipe catalog. Disable for immersion.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ShowItemModSource",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Show Item Mod Source",
+          "tooltip": "Show which mod adds which item in the recipe catalog. Disable for immersion.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ShowNPCModSource",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Show NPC Mod Source",
+          "tooltip": "Show which mod adds which NPC in the bestiary. Disable for immersion.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "RecipeBrowserSize",
+          "kind": "property",
+          "clrType": "Microsoft.Xna.Framework.Vector2",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "AutomaticSettings"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                "Microsoft.Xna.Framework.Vector2",
+                "475, 350"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                1920
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Recipe Browser Size",
+          "tooltip": "Size of the Recipe Browser UI. This will automatically save, no need to adjust",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Automatic Settings"
+        },
+        {
+          "name": "RecipeBrowserPosition",
+          "kind": "property",
+          "clrType": "Microsoft.Xna.Framework.Vector2",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                "Microsoft.Xna.Framework.Vector2",
+                "400, 400"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                1920
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Recipe Browser Position",
+          "tooltip": "Position of the Recipe Browser UI. This will automatically save, no need to adjust",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "FavoritedRecipePanelPosition",
+          "kind": "property",
+          "clrType": "Microsoft.Xna.Framework.Vector2",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                "Microsoft.Xna.Framework.Vector2",
+                "-310, 90"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                -1920,
+                0
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Favorited Recipes Position",
+          "tooltip": "Position of the Favorited Recipes UI. This will automatically save, no need to adjust",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "OnlyShowFavoritedWhileInInventory",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Only Show Favorited While Inventory Open",
+          "tooltip": "Automatically show and hide favorited recipes panel.\nThis will automatically save, no need to adjust",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ShowOtherPlayersFavoritedRecipes",
+          "kind": "property",
+          "clrType": "RecipeBrowser.ShowOtherPlayersFavoritedRecipesOption",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "RecipeBrowser.ShowOtherPlayersFavoritedRecipesOption",
+                  "name": "ShowAll",
+                  "value": 0
+                }
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "ShowAll",
+              "value": 0
+            },
+            {
+              "name": "ShowTeamOnly",
+              "value": 1
+            },
+            {
+              "name": "Hide",
+              "value": 2
+            }
+          ],
+          "enumAsString": false,
+          "label": "Show Other Players' Favorited Recipes",
+          "tooltip": "Whether or not to show the favorited recipes of other players for collaboration.\nThis will automatically save, no need to adjust",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

@@ -1,0 +1,132 @@
+<UserControl x:Class="Zero.ConfigManager.App.Views.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:Zero.ConfigManager.App.Controls">
+    <UserControl.Resources>
+        <!-- One folder row: label, path, source, Browse… and Use automatic -->
+        <Style x:Key="FolderPath" TargetType="TextBlock" BasedOn="{StaticResource BodyText}">
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            <Setter Property="Margin" Value="0,2,0,0" />
+        </Style>
+    </UserControl.Resources>
+
+    <StackPanel Style="{StaticResource PageEnterStyle}">
+
+        <c:SpacedTextBlock SpacedText="Folders" Style="{StaticResource OverlineText}" Margin="0,0,0,10" />
+        <Border Style="{StaticResource CardBorder}" Padding="20,16">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,16,0" VerticalAlignment="Center">
+                        <TextBlock Text="Save folder" Style="{StaticResource BodyStrongText}" />
+                        <TextBlock Text="{Binding SaveDirText}" Style="{StaticResource FolderPath}" ToolTip="{Binding SaveDirText}" />
+                        <TextBlock Text="{Binding SaveSourceText}" Style="{StaticResource CaptionText}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Content="Browse…" Command="{Binding BrowseSaveCommand}" />
+                        <Button Content="Use automatic" Style="{StaticResource GhostButton}" Margin="8,0,0,0" Command="{Binding AutoSaveCommand}"
+                                IsEnabled="{Binding IsSaveManual}" />
+                    </StackPanel>
+                </Grid>
+
+                <Border BorderBrush="{StaticResource StrokeBrush}" BorderThickness="0,1,0,0" Margin="0,14,0,14" />
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,16,0" VerticalAlignment="Center">
+                        <TextBlock Text="tModLoader install folder" Style="{StaticResource BodyStrongText}" />
+                        <TextBlock Text="{Binding InstallDirText}" Style="{StaticResource FolderPath}" ToolTip="{Binding InstallDirText}" />
+                        <TextBlock Text="{Binding InstallSourceText}" Style="{StaticResource CaptionText}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Content="Browse…" Command="{Binding BrowseInstallCommand}" />
+                        <Button Content="Use automatic" Style="{StaticResource GhostButton}" Margin="8,0,0,0" Command="{Binding AutoInstallCommand}"
+                                IsEnabled="{Binding IsInstallManual}" />
+                    </StackPanel>
+                </Grid>
+
+                <Border BorderBrush="{StaticResource StrokeBrush}" BorderThickness="0,1,0,0" Margin="0,14,0,14" />
+
+                <StackPanel>
+                    <TextBlock Text="ModConfigs folder" Style="{StaticResource BodyStrongText}" />
+                    <TextBlock Text="{Binding ModConfigsDirText}" Style="{StaticResource FolderPath}" ToolTip="{Binding ModConfigsDirText}" />
+                    <TextBlock Text="Always the ModConfigs folder inside the save folder." Style="{StaticResource CaptionText}" Margin="0,2,0,0" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <c:SpacedTextBlock SpacedText="Behaviour" Style="{StaticResource OverlineText}" Margin="0,28,0,10" />
+        <Border Style="{StaticResource CardBorder}" Padding="20,16">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,16,0" VerticalAlignment="Center">
+                        <TextBlock Text="Apply pending changes automatically when tModLoader closes" Style="{StaticResource BodyStrongText}" TextWrapping="Wrap" />
+                        <TextBlock Text="Changes made while the game runs wait until it exits, then are written with a backup." Style="{StaticResource CaptionText}" Margin="0,2,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <CheckBox Grid.Column="1" Style="{StaticResource ToggleSwitchStyle}" IsChecked="{Binding ApplyWhenClosed}" VerticalAlignment="Center" />
+                </Grid>
+
+                <Border BorderBrush="{StaticResource StrokeBrush}" BorderThickness="0,1,0,0" Margin="0,14,0,14" />
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,16,0" VerticalAlignment="Center">
+                        <TextBlock Text="Backups to keep" Style="{StaticResource BodyStrongText}" />
+                        <TextBlock Text="Oldest automatic backups are removed beyond this number (10 to 500). Manual and full backups are kept." Style="{StaticResource CaptionText}" Margin="0,2,0,0" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <c:NumberBox Grid.Column="1" Width="{StaticResource NumberBoxWidth}" VerticalAlignment="Center" IsInteger="True"
+                                 Minimum="{Binding RetentionMinimum}" Maximum="{Binding RetentionMaximum}" Step="10" Value="{Binding BackupRetention, Mode=TwoWay}" />
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <c:SpacedTextBlock SpacedText="Shortcuts" Style="{StaticResource OverlineText}" Margin="0,28,0,10" />
+        <StackPanel Orientation="Horizontal">
+            <Button Content="Open logs folder" Command="{Binding OpenLogsCommand}" />
+            <Button Content="Open backups folder" Margin="8,0,0,0" Command="{Binding OpenBackupsCommand}" />
+        </StackPanel>
+
+        <c:SpacedTextBlock SpacedText="About" Style="{StaticResource OverlineText}" Margin="0,28,0,10" />
+        <Border Style="{StaticResource CardBorder}" Padding="20,16">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="170" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="App version" Style="{StaticResource CaptionText}" Margin="0,0,0,6" />
+                    <TextBlock Grid.Column="1" Text="{Binding AppVersion}" Style="{StaticResource BodyText}" Margin="0,0,0,6" />
+                    <TextBlock Grid.Row="1" Text="Modpack" Style="{StaticResource CaptionText}" Margin="0,0,0,6" />
+                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding ModpackName}" Style="{StaticResource BodyText}" Margin="0,0,0,6" />
+                    <TextBlock Grid.Row="2" Text="Modpack id" Style="{StaticResource CaptionText}" Margin="0,0,0,6" />
+                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding ModpackId}" Style="{StaticResource BodyText}" Margin="0,0,0,6" />
+                    <TextBlock Grid.Row="3" Text="Registry generated" Style="{StaticResource CaptionText}" Margin="0,0,0,6" />
+                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding RegistryGenerated}" Style="{StaticResource BodyText}" Margin="0,0,0,6" />
+                    <TextBlock Grid.Row="4" Text="Registry schema" Style="{StaticResource CaptionText}" />
+                    <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding SchemaVersion}" Style="{StaticResource BodyText}" />
+                </Grid>
+                <TextBlock Text="{Binding PrivacyText}" Style="{StaticResource CaptionText}" Foreground="{StaticResource Text2Brush}" TextWrapping="Wrap" Margin="0,14,0,0" />
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

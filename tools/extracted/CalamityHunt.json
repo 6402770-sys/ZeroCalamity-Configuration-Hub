@@ -1,0 +1,271 @@
+{
+  "mod": "CalamityHunt",
+  "version": "1.2.3",
+  "tmlVersion": "2026.4.3.0",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\3241967932\\2026.4\\CalamityHunt.tmod",
+  "configs": [
+    {
+      "type": "Config",
+      "fullName": "CalamityHunt.Common.Systems.Config",
+      "scope": "ClientSide",
+      "fileName": "CalamityHunt_Config.json",
+      "displayName": "Config",
+      "members": [
+        {
+          "name": "shadowspecCurse",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.CalamityHunt.Configs.Config.Headers.ContentHeader"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Shadowspec Curse",
+          "tooltip": "Curses all Shadowspec-tier items until Goozma is defeated, making them unusable",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Content"
+        },
+        {
+          "name": "GoozmaMusicPreference",
+          "kind": "field",
+          "clrType": "System.String",
+          "attributes": [
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "OptionStringsAttribute",
+              "fullName": "Terraria.ModLoader.Config.OptionStringsAttribute",
+              "ctorArgs": [
+                [
+                  "Vanilla",
+                  "Exiled One",
+                  "Jteoh"
+                ]
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                "Exiled One"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Goozma Music Preference",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "infernum",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Infernum AI",
+          "tooltip": "Causes Goozma to use its Death Mode AI while the Infernum Mod's Infernum Mode is active",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "debugMode",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Debug Mode",
+          "tooltip": "Enables features optimized for testing game mechanics\nNot recommended for usage by players",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "photosensitiveToggle",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.CalamityHunt.Configs.Config.Headers.VisualHeader"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Toggle Photosensitive Effects",
+          "tooltip": "Disables certain effects which may trigger photosensitivity",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Visuals"
+        },
+        {
+          "name": "MonsoonLightning",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Monsoon Thunder",
+          "tooltip": "Enables or disables the Slime Monsoon's thunder visuals",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "StressX",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.CalamityHunt.Configs.Config.Headers.StressHeader"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                47.5
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Stress Meter X Position",
+          "tooltip": "Adjusts the Stress Meter's horizontal position, measured as a % of your screen width",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Stress Meter"
+        },
+        {
+          "name": "StressY",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                3.9761431
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Stress Meter Y Position",
+          "tooltip": "Adjusts the Stress Meter's vertical position, measured as a % of your screen height",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "StressShake",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                4
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                2
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Stress Meter Shake Toggle",
+          "tooltip": "Toggles the Stress Meter's shaking effect",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

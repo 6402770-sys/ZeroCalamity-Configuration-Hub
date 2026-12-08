@@ -1,0 +1,133 @@
+<UserControl x:Class="Zero.ConfigManager.App.Views.DashboardPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:Zero.ConfigManager.App.Controls"
+             xmlns:vm="clr-namespace:Zero.ConfigManager.App.ViewModels">
+    <StackPanel Style="{StaticResource PageEnterStyle}">
+
+        <!-- Loading -->
+        <TextBlock Text="Looking for tModLoader and your mod configs…" Style="{StaticResource CaptionText}" Margin="0,8,0,0"
+                   Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibility}}" />
+
+        <!-- Error: save / ModConfigs folder not found -->
+        <Border Style="{StaticResource CardBorder}" Padding="20" Background="{StaticResource ErrorSoftBrush}"
+                BorderBrush="{StaticResource ErrorBrush}" Margin="0,0,0,16"
+                Visibility="{Binding HasError, Converter={StaticResource BoolToVisibility}}">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{StaticResource GlyphError}" Style="{StaticResource IconText}" Foreground="{StaticResource ErrorBrush}" Margin="0,0,10,0" />
+                    <TextBlock Text="tModLoader folder not found" Style="{StaticResource SubtitleText}" />
+                </StackPanel>
+                <TextBlock Text="{Binding ErrorMessage}" Style="{StaticResource BodyText}" Foreground="{StaticResource Text2Brush}" TextWrapping="Wrap" Margin="0,8,0,0" />
+                <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                    <Button Content="Choose folder…" Style="{StaticResource AccentButton}" Command="{Binding ChooseFolderCommand}" />
+                    <Button Content="Rescan" Margin="8,0,0,0" Command="{Binding RescanCommand}" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <StackPanel Visibility="{Binding IsReady, Converter={StaticResource BoolToVisibility}}">
+
+            <!-- Hero -->
+            <Grid>
+                <Border Style="{StaticResource CardBorder}" Padding="24,20" />
+                <Border CornerRadius="{StaticResource RadiusCard}" Background="{StaticResource HeroGlowBrush}" IsHitTestVisible="False" />
+                <StackPanel Margin="24,20">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="ZERO: CALAMITY CO-OP" Style="{StaticResource TitleText}" VerticalAlignment="Center" />
+                        <c:StatusChip Text="{Binding CompatText}" Kind="{Binding CompatKind}" Margin="16,0,0,0" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <TextBlock Text="{StaticResource GlyphFolder}" Style="{StaticResource IconText}" FontSize="13" Margin="0,0,8,0" />
+                        <TextBlock Text="{Binding InstallPathText}" Style="{StaticResource CaptionText}" TextTrimming="CharacterEllipsis" ToolTip="{Binding InstallPathText}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                        <TextBlock Text="{StaticResource GlyphSave}" Style="{StaticResource IconText}" FontSize="13" Margin="0,0,8,0" />
+                        <TextBlock Text="{Binding SavePathText}" Style="{StaticResource CaptionText}" TextTrimming="CharacterEllipsis" ToolTip="{Binding SavePathText}" />
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+
+            <!-- Stats -->
+            <c:ResponsivePanel MinItemWidth="190" MaxColumns="4" Spacing="12" Margin="0,16,0,0">
+                <c:StatCard Label="Supported mods detected" Value="{Binding SupportedModsText}" />
+                <c:StatCard Label="Active preset" Value="{Binding ActivePresetText}" />
+                <c:StatCard Label="Modified settings" Value="{Binding ModifiedText}" />
+                <c:StatCard Label="Pending changes" Value="{Binding PendingText}" />
+                <c:StatCard Label="Last backup" Value="{Binding LastBackupText}" />
+            </c:ResponsivePanel>
+
+            <!-- Quick actions -->
+            <c:SpacedTextBlock SpacedText="Quick actions" Style="{StaticResource OverlineText}" Margin="0,28,0,10" />
+            <WrapPanel>
+                <Button Content="Choose preset" Style="{StaticResource AccentButton}" Command="{Binding ChoosePresetCommand}" Margin="0,0,8,8" />
+                <Button Content="Create backup now" Command="{Binding CreateBackupCommand}" Margin="0,0,8,8" />
+                <Button Content="Open ModConfigs folder" Command="{Binding OpenModConfigsCommand}" Margin="0,0,8,8" />
+                <Button Content="Rescan" Command="{Binding RescanCommand}" Margin="0,0,8,8" />
+            </WrapPanel>
+
+            <!-- Notices from discovery -->
+            <ItemsControl ItemsSource="{Binding Notices}" Margin="0,8,0,0">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type vm:NoticeViewModel}">
+                        <Border Margin="0,0,0,8" Padding="14,10" CornerRadius="{StaticResource RadiusControl}">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="Background" Value="{StaticResource StrokeBrush}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Kind}" Value="{x:Static vm:StatusKind.Warning}">
+                                            <Setter Property="Background" Value="{StaticResource WarningSoftBrush}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Kind}" Value="{x:Static vm:StatusKind.Error}">
+                                            <Setter Property="Background" Value="{StaticResource ErrorSoftBrush}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <TextBlock Text="{Binding Message}" Style="{StaticResource CaptionText}" Foreground="{StaticResource TextBrush}" TextWrapping="Wrap" />
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- Mod compatibility table -->
+            <c:SpacedTextBlock SpacedText="Mod compatibility" Style="{StaticResource OverlineText}" Margin="0,20,0,10" />
+            <Border Style="{StaticResource CardBorder}" Padding="8,4">
+                <StackPanel>
+                    <Grid Margin="12,8,12,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="150" />
+                        </Grid.ColumnDefinitions>
+                        <c:SpacedTextBlock SpacedText="Mod" Style="{StaticResource OverlineText}" />
+                        <c:SpacedTextBlock Grid.Column="1" SpacedText="Installed" Style="{StaticResource OverlineText}" />
+                        <c:SpacedTextBlock Grid.Column="2" SpacedText="Tested" Style="{StaticResource OverlineText}" />
+                        <c:SpacedTextBlock Grid.Column="3" SpacedText="Status" Style="{StaticResource OverlineText}" />
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding Mods}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:ModRowViewModel}">
+                                <Border BorderBrush="{StaticResource StrokeBrush}" BorderThickness="0,1,0,0" Padding="12,8">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="2*" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="150" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding Name}" Style="{StaticResource BodyText}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="0,0,12,0" />
+                                        <TextBlock Grid.Column="1" Text="{Binding InstalledVersion}" Style="{StaticResource CaptionText}" VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="2" Text="{Binding TestedVersion}" Style="{StaticResource CaptionText}" VerticalAlignment="Center" />
+                                        <c:StatusChip Grid.Column="3" Text="{Binding StatusText}" Kind="{Binding StatusKind}" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

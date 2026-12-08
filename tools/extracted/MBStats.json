@@ -1,0 +1,307 @@
+{
+  "mod": "MBStats",
+  "version": "0.4.10",
+  "tmlVersion": "2024.2.3.0",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2822937879\\2024.2\\MBStats.tmod",
+  "configs": [
+    {
+      "type": "MBStatsConfigServer",
+      "fullName": "MBStats.MBStatsConfigServer",
+      "scope": "ServerSide",
+      "fileName": "MBStats_MBStatsConfigServer.json",
+      "displayName": "M B Stats Config Server",
+      "members": [
+        {
+          "name": "ShowDamageDealt",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Show Damage Dealt"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Send Damage Dealt to chat after a bossfight."
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Show Damage Dealt",
+          "tooltip": "Send Damage Dealt to chat after a bossfight.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ShowDamageTaken",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Show Damage Taken"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Send Damage Taken to chat after a bossfight."
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Show Damage Taken",
+          "tooltip": "Send Damage Taken to chat after a bossfight.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ShowTimeAliveDeathCount",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Show Time Alive/Death Count"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Send Time Alive or Death Count to chat after a bossfight."
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Show Time Alive/Death Count",
+          "tooltip": "Send Time Alive or Death Count to chat after a bossfight.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ShowAverageDPS",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Show Average DPS"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Send Average DPS to chat after a bossfight."
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Show Average DPS",
+          "tooltip": "Send Average DPS to chat after a bossfight.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "UseTimeAliveInstead",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Use Time Alive in Multiplayer"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Will replace the death count with time players are alive for in multiplayer (useful if you have no respawning)."
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Use Time Alive in Multiplayer",
+          "tooltip": "Will replace the death count with time players are alive for in multiplayer (useful if you have no respawning).",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "CountAllMobs",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Count All Mobs"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Any mob that is damaged during a bossfight will be counted towards damage dealt (useful if a boss' minions aren't being counted)."
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Count All Mobs",
+          "tooltip": "Any mob that is damaged during a bossfight will be counted towards damage dealt (useful if a boss' minions aren't being counted).",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ClampDamage",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Clamp Damage Taken to Player Health"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Damage done to the player that exceeds their total remaining health will not be counted."
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Clamp Damage Taken to Player Health",
+          "tooltip": "Damage done to the player that exceeds their total remaining health will not be counted.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DamageContribution",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Only Count Contributing Players"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Will only send stats after a boss fight if the player has dealt damage (useful if players are fighting bosses solo in multiplayer)."
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Only Count Contributing Players",
+          "tooltip": "Will only send stats after a boss fight if the player has dealt damage (useful if players are fighting bosses solo in multiplayer).",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

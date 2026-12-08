@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Zero.ConfigManager.Core/Zero.ConfigManager.Core.csproj" />
+    <Project Path="src/Zero.ConfigManager.App/Zero.ConfigManager.App.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Zero.ConfigManager.Extractor/Zero.ConfigManager.Extractor.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Zero.ConfigManager.Tests/Zero.ConfigManager.Tests.csproj" />
+  </Folder>
+</Solution>

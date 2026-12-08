@@ -1,0 +1,170 @@
+{
+  "mod": "CatalystMod",
+  "version": "1.1.8",
+  "tmlVersion": "2026.6.3.4",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2838015851\\2026.6\\CatalystMod.tmod",
+  "configs": [
+    {
+      "type": "CatalystClientConfig",
+      "fullName": "CatalystMod.Common.Configuration.CatalystClientConfig",
+      "scope": "ClientSide",
+      "fileName": "CatalystMod_CatalystClientConfig.json",
+      "displayName": "Client Options",
+      "members": [
+        {
+          "name": "TextSparkles",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.Config.CatalystClientConfig.VisualsHeader"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:3459] Text Sparkles",
+          "tooltip": "Whether or not some special rarities have sparkles.\nThis may make text hard to read when enabled.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": null
+        },
+        {
+          "name": "CatharsisBarX",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.Config.CatalystClientConfig.MiscHeader"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                255,
+                138,
+                131,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                255,
+                68,
+                136,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                67.5
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:CatalystMod/Catharsis] Catharsis Meter X Position",
+          "tooltip": "The X position of the Catharsis Blood Charge meter, measured as a % of your screen width.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": null
+        },
+        {
+          "name": "CatharsisBarY",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                255,
+                138,
+                131,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                255,
+                68,
+                136,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                3.15
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:CatalystMod/Catharsis] Catharsis Meter Y Position",
+          "tooltip": "The Y position of the Catharsis Blood Charge meter, measured as a % of your screen height.",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

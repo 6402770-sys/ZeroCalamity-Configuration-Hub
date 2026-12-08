@@ -1,0 +1,154 @@
+{
+  "mod": "BetterBlending",
+  "version": "1.2.6",
+  "tmlVersion": "2024.12.3.1",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2816941454\\2024.12\\BetterBlending.tmod",
+  "configs": [
+    {
+      "type": "BetterBlendingConfig",
+      "fullName": "BetterBlending.BetterBlendingConfig",
+      "scope": "ClientSide",
+      "fileName": "BetterBlending_BetterBlendingConfig.json",
+      "displayName": "Client Config",
+      "members": [
+        {
+          "name": "EnableDirtOreBorders",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Enable dirt borders on ore"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:11]Enable dirt borders on ore",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "EnableSnowDirtBorders",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Enable dirt borders on snow"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "This can result in weirdness between certain ice block frames and snow in edge cases, but works most of the time. Blame Relogic."
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:593]Enable dirt borders on snow",
+          "tooltip": "This can result in weirdness between certain ice block frames and snow in edge cases, but works most of the time.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "blendStyle",
+          "kind": "property",
+          "clrType": "System.String",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Blending Style"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "OptionStringsAttribute",
+              "fullName": "Terraria.ModLoader.Config.OptionStringsAttribute",
+              "ctorArgs": [
+                [
+                  "Classic",
+                  "All-Blend"
+                ]
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Classic: Classic Better Blending; blends environmental tiles while leaving building blocks alone\nAll-Blend: Blends ALL non-FrameImportant, solid tiles"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                "Classic"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Blending Style",
+          "tooltip": "Classic: Blends environmental tiles while leaving building blocks alone\nAll-Blend: Blends ALL non-FrameImportant tiles",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

@@ -1,0 +1,323 @@
+{
+  "mod": "HighFPSSupport",
+  "version": "0.6.6.5",
+  "tmlVersion": "2025.3.3.1",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\3119712528\\2025.3\\HighFPSSupport.tmod",
+  "configs": [
+    {
+      "type": "Config",
+      "fullName": "HighFPSSupport.Config",
+      "scope": "ClientSide",
+      "fileName": "HighFPSSupport_Config.json",
+      "displayName": "Config",
+      "members": [
+        {
+          "name": "motionInterpolation",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "FPSControl"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Motion Smoothing",
+          "tooltip": "Smooths the motion of most entities in the world, animating them at your monitor's refresh rate.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "FPS Control"
+        },
+        {
+          "name": "mouseEveryFrame",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Responsive Mouse",
+          "tooltip": "Updates the position of the mouse every frame instead of every tick.\nAllows the mouse to move at your monitor's FPS.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "uiSpeedLimit",
+          "kind": "field",
+          "clrType": "HighFPSSupport.UISpeedLimitType",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "HighFPSSupport.UISpeedLimitType",
+                  "name": "Double",
+                  "value": 1
+                }
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Default",
+              "value": 0
+            },
+            {
+              "name": "Double",
+              "value": 1
+            },
+            {
+              "name": "NoLimit",
+              "value": 2
+            }
+          ],
+          "enumAsString": false,
+          "label": "UI Speed Limit",
+          "tooltip": "The speed at which items are crafted, purchased, stacks are split and the crafting UI scrolls all scales with framerate.\nBecause of this, very high framerates can cause these actions to be uncontrollably fast.\nThis setting enforces a limit on how fast these actions can be performed.\n\n[c/80C0F0:Default:] Identical to [c/80C0F0:Frame Skip: On].\n[c/80A0F0:Double:] Twice as fast as [c/80C0F0:Default] (similar to [c/80A0F0:Frame Skip: Off] when running at 120 FPS.)\n[c/80A0F0:No Limit:] Identical to [c/80A0F0:Frame Skip: Off] in vanilla.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "limitFPS",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Limit FPS",
+          "tooltip": "Limits your frame rate to the value specified below.\nIt is recommended to cap frame rate your monitor's refresh rate as doing so can reduce input latency and stuttering.\n[c/FF8000:Requires Frame Skip: Off to work properly.]",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "fpsLimit",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                30,
+                1000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                120
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "FPS Limit",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "allowTickRateModification",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "SpeedControl"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Modify Tick Rate",
+          "tooltip": "Forces the game to run at the tick rate specified below.\nThe game will function similarly to [c/80C0F0:Frame Skip: On/Subtle], but will only skip frames if your FPS drops below the specified value.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Speed Control"
+        },
+        {
+          "name": "tickRate",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                60
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                10,
+                6000
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Tick Rate",
+          "tooltip": "Changes the rate at which the game updates, affecting the speed at which everything moves.\n[c/FF8000:Highly experimental. UI inputs will often miss at values below 60, and more often the lower this is set.]\n[c/FF8000:This setting must remain at 60 in multiplayer.]",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "soundPitchAdjustment",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Sound Pitch Adjustment",
+          "tooltip": "Causes changes in Tick Rate to affect the pitch of sounds.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "backgroundTileOptimization",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Optimizations"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Background Tile Optimization",
+          "tooltip": "Optimizes the particularly slow background rendering when underground.\n[c/FFD890:Fastest on 'Color' lighting, not supported on Retro/Trippy.]",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Optimizations - [c/FFD890:Most stable/fastest on 'Color' lighting]"
+        },
+        {
+          "name": "blackTileOptimization",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Black Tile Optimization",
+          "tooltip": "Optimizes black tile rendering. Improves performance on the surface and in the underworld.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "lightingPhase3Optimization",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Lighting Phase 3 Optimization",
+          "tooltip": "Optimizes Lighting Phase 3. May or may not provide a performance increase.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "solidTileOptimization",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Solid Tile Optimization",
+          "tooltip": "Optimizes solid tile rendering. Significantly improves performance when tiles are on screen.\n[c/FFD890:Color lighting only!]\n[c/FF8000:Highly experimental. Can cause visual issues.]",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

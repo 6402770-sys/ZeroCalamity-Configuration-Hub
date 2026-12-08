@@ -1,0 +1,777 @@
+{
+  "mod": "WeaponDisplay",
+  "version": "1.20.1",
+  "tmlVersion": "2023.6.25.31",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2763158325\\2023.6\\WeaponDisplay.tmod",
+  "configs": [
+    {
+      "type": "Configuration",
+      "fullName": "WeaponDisplay.Configuration",
+      "scope": "ClientSide",
+      "fileName": "WeaponDisplay_Configuration.json",
+      "displayName": "Visual Effect Settings",
+      "members": [
+        {
+          "name": "ShowWeapon",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.Config.head1"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.Config.Old1"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.Config.Old2"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Weapon Display Switch",
+          "tooltip": "Yes, enable weapon display. No, disable weapon display. The default is yes",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Weapon Display"
+        },
+        {
+          "name": "DyeUsed",
+          "kind": "field",
+          "clrType": "WeaponDisplay.DyeSlot",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.Config.1"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.Config.2"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "WeaponDisplay.DyeSlot",
+                  "name": "None",
+                  "value": 0
+                }
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "None",
+              "value": 0
+            },
+            {
+              "name": "Head",
+              "value": 1
+            },
+            {
+              "name": "Body",
+              "value": 2
+            },
+            {
+              "name": "Leg",
+              "value": 3
+            }
+          ],
+          "enumAsString": false,
+          "label": "Dye used in weapons",
+          "tooltip": "The dye effect of the selected armor slot will be applied to the displayed weapon.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ShowGlow",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.Config.3"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.Config.4"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Weapon glowmask drawing switch",
+          "tooltip": "Yes, to turn on the weapon glowmask drawing(It will only take effect when the body armor has a glowmask, the effect is the same as the armor glowmask), no, to cancel. Default is No",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "GlowLighting",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.05
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.8
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.Config.5"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.Config.6"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Weapon glowmask brightness",
+          "tooltip": "Adjust the brightness of weapon glowmask",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "WeaponScale",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.05
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0.5,
+                2
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.Config.11"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.Config.12"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Weapon display size",
+          "tooltip": "Adjust the display size of weapons",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "LightItem",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.Config.head2"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.Config.9"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.Config.10"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Item light effect in world",
+          "tooltip": "Yes, to turn on the lighting effect of items in world, No, to cancel. Default is Yes",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Item Effect"
+        },
+        {
+          "name": "LightItemNum",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                2
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.Config.23"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "The type of Item light effect in world",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "CoolerSwooshActive",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.Config.head3"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.Config.7"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.Config.8"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "More cool slashing effects",
+          "tooltip": "Are you tired with the vanilla melee swing style? \nIf you want to affect the actual attack effect, please go to the gameplay settings to open the hitbox",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Slash Visual Effect (affects only the visual effect, not the gameplay)"
+        },
+        {
+          "name": "IsLighterDecider",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.05
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.Config.13"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.Config.14"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Slash effect brightness",
+          "tooltip": "Brightness greater than 0.5 will use high-brightness slashing",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "UseItemTexForSwoosh",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.Config.15"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.Config.16"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Slashing effect color",
+          "tooltip": "Yes, associate the slashing effect color with the diagonal color of the enabled weapon map, no, use a single color. Default is Yes",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ItemAdditive",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.Config.17"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.Config.18"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Weapon and weapon swing effects are translucent and highlighted",
+          "tooltip": "阿汪:I think this is weird but someone wants this",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ToolsNoUseNewSwooshEffect",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.Config.19"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.Config.20"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Cancel the effect of the new slashing effect on tools",
+          "tooltip": "Yes, to cancel the effect of the new slashing effect on the tool, No, not cancel, the default is No",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "type": "ConfigurationServer",
+      "fullName": "WeaponDisplay.ConfigurationServer",
+      "scope": "ServerSide",
+      "fileName": "WeaponDisplay_ConfigurationServer.json",
+      "displayName": "Gameplay Settings",
+      "members": [
+        {
+          "name": "UseHitbox",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.ConfigurationServer.SlashSettings"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.ConfigurationServer.HitboxName"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.ConfigurationServer.HitboxTooltip"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Use a new hitbox that matches the swing effect",
+          "tooltip": "Yes, to enable a new hitbox for the weapon, no, to use the vanilla hitbox. Default is Yes",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Slash Gameplay Effect (affects only the gameplay, not the visual effect)"
+        },
+        {
+          "name": "ItemAttackCD",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                20
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                4
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.ConfigurationServer.AttackablesName"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.ConfigurationServer.AttackablesTooltip"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Melee Slash Attackable Enemies Amount",
+          "tooltip": "Maximum number of enemies that can be damaged at one swing of the weapon.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "CanParry",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.ConfigurationServer.Parry"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.ConfigurationServer.ParryName"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.ConfigurationServer.ParryTooltip"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Weapon Parry",
+          "tooltip": "If yes, the weapons listed below will be able to parry attacks.\nUseful only when equipped with shield accessories",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Parry Settings"
+        },
+        {
+          "name": "ParryItems",
+          "kind": "field",
+          "clrType": "System.Collections.Generic.List`1[[Terraria.ModLoader.Config.ItemDefinition, tModLoader, Version=1.4.4.9, Culture=neutral, PublicKeyToken=null]]",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.ConfigurationServer.ParryListName"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.WeaponDisplay.ConfigurationServer.ParryListTooltip"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Add parry effect to these weapons:",
+          "tooltip": "List of weapons that can be used for parrying",
+          "initializer": {
+            "kind": "complex"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

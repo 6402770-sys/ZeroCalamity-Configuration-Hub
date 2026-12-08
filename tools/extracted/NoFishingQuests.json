@@ -1,0 +1,156 @@
+{
+  "mod": "NoFishingQuests",
+  "version": "3.2.0.5",
+  "tmlVersion": "2025.3.3.1",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2563082541\\2025.3\\NoFishingQuests.tmod",
+  "configs": [
+    {
+      "type": "Config",
+      "fullName": "NoFishingQuests.Config",
+      "scope": "ServerSide",
+      "fileName": "NoFishingQuests_Config.json",
+      "displayName": "Config",
+      "members": [
+        {
+          "name": "useCustomCurrency",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Use custom currency",
+          "tooltip": "Toggles if the angler's shop should use a custom currency or normal coins.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "minAnglerCoins",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                10
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Max. Angler coins",
+          "tooltip": "Minimum amount of Angler coins you get per Quest",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "maxAnglerCoins",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                10
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Min. Angler coins",
+          "tooltip": "Maximal amount of Angler coins you get per Quest",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "goldMultiplier",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                2
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0.5,
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Gold price multiplier",
+          "tooltip": "A multiplier to change the price of items when buying with gold coins",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

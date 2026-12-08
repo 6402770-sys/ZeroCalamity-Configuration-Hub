@@ -1,0 +1,398 @@
+{
+  "mod": "BetterTaxes",
+  "version": "3.1.2",
+  "tmlVersion": "2023.6.25.20",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2926204876\\2023.6\\BetterTaxes.tmod",
+  "configs": [
+    {
+      "type": "BetterTaxesConfig",
+      "fullName": "BetterTaxes.BetterTaxesConfig",
+      "scope": "ServerSide",
+      "fileName": "BetterTaxes_BetterTaxesConfig.json",
+      "displayName": null,
+      "members": [
+        {
+          "name": "TaxRates",
+          "kind": "property",
+          "clrType": "System.Collections.Generic.Dictionary`2[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[BetterTaxes.SpecialInt, BetterTaxes, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+          "attributes": [
+            {
+              "type": "DefaultDictionaryKeyValueAttribute",
+              "fullName": "Terraria.ModLoader.Config.DefaultDictionaryKeyValueAttribute",
+              "ctorArgs": [
+                ""
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.BetterTaxes.Config.Configuration"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelKeyAttribute",
+              "ctorArgs": [
+                "$Mods.BetterTaxes.Config.TaxRates"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipKeyAttribute",
+              "ctorArgs": [
+                "$Mods.BetterTaxes.Config.TaxRatesD"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "TaxRates",
+          "tooltip": "Maps \"statements\" representing game progression to rent per NPC. See the GitHub page.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Configuration"
+        },
+        {
+          "name": "EnableAutoCollect",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelKeyAttribute",
+              "ctorArgs": [
+                "$Mods.BetterTaxes.Config.EnableAutoCollect"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipKeyAttribute",
+              "ctorArgs": [
+                "$Mods.BetterTaxes.Config.EnableAutoCollectD"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "EnableAutoCollect",
+          "tooltip": "Should the Tax Collector place his stored money into any personal storage item in his room at midnight?",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "TimeBetweenPaychecks",
+          "kind": "property",
+          "clrType": "BetterTaxes.SpecialInt",
+          "attributes": [
+            {
+              "type": "LabelKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelKeyAttribute",
+              "ctorArgs": [
+                "$Mods.BetterTaxes.Config.TimeBetweenPaychecks"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipKeyAttribute",
+              "ctorArgs": [
+                "$Mods.BetterTaxes.Config.TimeBetweenPaychecksD"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                60
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                183,
+                88,
+                25,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                300
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "UnitsAttribute",
+              "fullName": "BetterTaxes.UI.UnitsAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "BetterTaxes.UI.Unit",
+                  "name": "Time",
+                  "value": 1
+                }
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "TimeBetweenPaychecks",
+          "tooltip": "The amount of time between updates of the Tax Collector's money storage.",
+          "initializer": {
+            "kind": "none"
+          },
+          "children": [],
+          "objectType": "SpecialInt"
+        },
+        {
+          "name": "MoneyCap",
+          "kind": "property",
+          "clrType": "BetterTaxes.SpecialInt",
+          "attributes": [
+            {
+              "type": "LabelKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelKeyAttribute",
+              "ctorArgs": [
+                "$Mods.BetterTaxes.Config.MoneyCap"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipKeyAttribute",
+              "ctorArgs": [
+                "$Mods.BetterTaxes.Config.MoneyCapD"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                1000000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                50000000
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "MoneyCap",
+          "tooltip": "The amount of money that the Tax Collector can hold at once.",
+          "initializer": {
+            "kind": "none"
+          },
+          "children": [],
+          "objectType": "SpecialInt"
+        },
+        {
+          "name": "HappinessBoost",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "LabelKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelKeyAttribute",
+              "ctorArgs": [
+                "$Mods.BetterTaxes.Config.HappinessBoost"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipKeyAttribute",
+              "ctorArgs": [
+                "$Mods.BetterTaxes.Config.HappinessBoostD"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                129,
+                250,
+                102,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "BetterTaxes.UI.HappinessRangeElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "HappinessBoost",
+          "tooltip": "The amount to multiply the happiness tax rate and money cap multiplier by.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ExpertModeBoost",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "LabelKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelKeyAttribute",
+              "ctorArgs": [
+                "$Mods.BetterTaxes.Config.ExpertModeBoost"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipKeyAttribute",
+              "ctorArgs": [
+                "$Mods.BetterTaxes.Config.ExpertModeBoostD"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1.5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                135,
+                206,
+                250,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "BetterTaxes.UI.BoostRangeElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "ExpertModeBoost",
+          "tooltip": "The amount to multiply tax rates by in an expert mode world.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MasterModeBoost",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "LabelKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelKeyAttribute",
+              "ctorArgs": [
+                "$Mods.BetterTaxes.Config.MasterModeBoost"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipKeyAttribute",
+              "ctorArgs": [
+                "$Mods.BetterTaxes.Config.MasterModeBoostD"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                2
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                135,
+                206,
+                250,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "BetterTaxes.UI.BoostRangeElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "MasterModeBoost",
+          "tooltip": "The amount to multiply tax rates by in a master mode world.",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

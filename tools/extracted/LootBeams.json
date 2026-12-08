@@ -1,0 +1,386 @@
+{
+  "mod": "LootBeams",
+  "version": "1.9.4.5",
+  "tmlVersion": "2026.6.3.6",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2847872897\\2026.6\\LootBeams.tmod",
+  "configs": [
+    {
+      "type": "LootBeamConfig",
+      "fullName": "LootBeams.LootBeamConfig",
+      "scope": "ClientSide",
+      "fileName": "LootBeams_LootBeamConfig.json",
+      "displayName": "Config",
+      "members": [
+        {
+          "name": "ColorOverrides",
+          "kind": "field",
+          "clrType": "System.Collections.Generic.Dictionary`2[[Terraria.ModLoader.Config.ItemDefinition, tModLoader, Version=1.4.4.9, Culture=neutral, PublicKeyToken=null],[Microsoft.Xna.Framework.Color, FNA, Version=23.10.0.0, Culture=neutral, PublicKeyToken=null]]",
+          "attributes": [],
+          "label": "Color Overrides",
+          "tooltip": "Allows customizing loot beam colors for specific items.\nCurrently does not support rarity-wide color definitions.\nNote: Alpha value goes unused, but should be set to 255 for an accurate color preview.",
+          "initializer": {
+            "kind": "complex"
+          }
+        },
+        {
+          "name": "CustomWhitelist",
+          "kind": "field",
+          "clrType": "System.Collections.Generic.List`1[[Terraria.ModLoader.Config.ItemDefinition, tModLoader, Version=1.4.4.9, Culture=neutral, PublicKeyToken=null]]",
+          "attributes": [],
+          "label": "Custom Whitelist",
+          "tooltip": "These items will ALWAYS have a loot beam regardless of conditions.",
+          "initializer": {
+            "kind": "complex"
+          }
+        },
+        {
+          "name": "CustomBlacklist",
+          "kind": "field",
+          "clrType": "System.Collections.Generic.List`1[[Terraria.ModLoader.Config.ItemDefinition, tModLoader, Version=1.4.4.9, Culture=neutral, PublicKeyToken=null]]",
+          "attributes": [],
+          "label": "Custom Blacklist",
+          "tooltip": "These items will NEVER have a loot beam regardless of conditions.\nTakes priority over the custom whitelist.",
+          "initializer": {
+            "kind": "complex"
+          }
+        },
+        {
+          "name": "UseMiniBeam",
+          "kind": "field",
+          "clrType": "System.Collections.Generic.List`1[[Terraria.ModLoader.Config.ItemDefinition, tModLoader, Version=1.4.4.9, Culture=neutral, PublicKeyToken=null]]",
+          "attributes": [],
+          "label": "Minimized Beams",
+          "tooltip": "These items will have a set loot beam size of 0.5, mainly used for currencies and/or to reduce distraction.\nOpacity affects beam and glow individually as normal.",
+          "initializer": {
+            "kind": "complex"
+          }
+        },
+        {
+          "name": "MinRarity",
+          "kind": "property",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                -2,
+                11
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Minimum Rarity",
+          "tooltip": "The minimum rarity for an item to have a loot beam?\nSetting this to -2 will disable the loot beams entirely from non-overriden items. (Check Custom Overrides)\nRange: -2 to 11\nDefault: 1",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MinValue",
+          "kind": "property",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                2147483647
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Minimum Value",
+          "tooltip": "How valuable in copper coins an item must be to have a loot beam?\nRemember: A silver coin is equal to 100 copper, a gold coin is equal to 10,000 copper,\nand a platinum coin is equal to 1,000,000 copper.\nAnother important distinction is that this is for BUY value, not sell value,\nso be sure to refer to any relevant wiki to find an item's purchase price.\nRange: More than or equal to 0\nDefault: 1",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "HighlightQuest",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Always Highlight Quest Items",
+          "tooltip": "Self-explanatory.\nOverrides Minimum Value.\nDefault: On",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "HighlightExpert",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Always Highlight Expert Items",
+          "tooltip": "Self-explanatory.\nOverrides Minimum Value.\nDefault: On",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "HighlightMaster",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Always Highlight Master Items",
+          "tooltip": "Self-explanatory.\nOverrides Minimum Value.\nDefault: On",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BeamScale",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0.5,
+                2
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.75
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.05
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Beam Scale",
+          "tooltip": "Self-explanatory.\nItems defined in the Minimized Beams list always have a scale of 0.5\nRange: 0.5 to 2.0\nDefault: 0.75",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BeamOpacity",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.05
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Beam Opacity",
+          "tooltip": "Self-explanatory.\nRange: 0.0 to 1.0\nDefault: 1.0",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "GlowScale",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0.5,
+                2
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.75
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.05
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Glow Scale",
+          "tooltip": "Self-explanatory.\nItems defined in the Minimized Beams list always have a scale of 0.5\nRange: 0.5 to 2.0\nDefault: 0.75",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "GlowOpacity",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.05
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Glow Opacity",
+          "tooltip": "Self-explanatory.\nRange: 0.0 to 1.0\nDefault: 1.0",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "FlashScale",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                7.5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.05
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Flash Scale",
+          "tooltip": "The size of the flash when a beam appears\nSetting this to 1.0 effectively disables the flash\nThis flash does not appear for Minimized Beams\nRange: 1.0 to 10.0\nDefault: 7.5",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DrawAdditive",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Brighter Beams",
+          "tooltip": "When enabled, loot beams will use additive blending during drawing\nThis will cause the beams to look brighter, especially against bright backgrounds\nWithout it, the beams will appear darker, but have more accurate coloration\nThis option is ignored if Shape of Light is installed, due to a known incompatibility\nDefault: On",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

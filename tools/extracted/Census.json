@@ -1,0 +1,92 @@
+{
+  "mod": "Census",
+  "version": "0.5.2.8",
+  "tmlVersion": "2026.7.3.0",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2687866031\\2026.7\\Census.tmod",
+  "configs": [
+    {
+      "type": "CensusConfigClient",
+      "fullName": "Census.CensusConfigClient",
+      "scope": "ClientSide",
+      "fileName": "Census_CensusConfigClient.json",
+      "displayName": "Census Config Client",
+      "members": [
+        {
+          "name": "ShowLocatingArrow",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Show NPC Locating Arrows",
+          "tooltip": "Hover over an NPC in the housing menu to see which direction the NPC is.\nUseful for finding Town NPC you lost track of.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ArrowColor",
+          "kind": "field",
+          "clrType": "Microsoft.Xna.Framework.Color",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                "Microsoft.Xna.Framework.Color",
+                "173, 255, 47, 255"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Locating Arrow Color",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DisableConditionsText",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [],
+          "label": "Disable Spawn Conditions Text",
+          "tooltip": "Enable this to prevent the spawn condition text from showing.\nUse this if you want to see Town NPCs that could spawn but don't want to be spoiled on how to actually get them to spawn.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DisableAutoLocalization",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "DeveloperOptions"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Disable Auto Localization",
+          "tooltip": "By default, Census will add localization keys for spawn condition text for Town NPC contained in mods being built.\nSet to true to disable this behavior.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[c/ff0000:Developer Options]"
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

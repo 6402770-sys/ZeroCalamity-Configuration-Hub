@@ -1,0 +1,1222 @@
+[
+  {
+    "id": "potato",
+    "name": "POTATO",
+    "description": "Maximum performance. Turns off the optional lighting engines, bloom, background effects and most extra particles.",
+    "hardware": "Very limited hardware: old laptops, integrated graphics, low-end CPUs.",
+    "visualSummary": "Close to vanilla visuals: no smooth/fancy lighting, no bloom, minimal particles and weapon effects.",
+    "tradeoffs": "Lowest visual fidelity. Several tile-rendering optimizations from High FPS Support are enabled; they may cause minor visual artifacts.",
+    "overrides": [
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "QualityPreset",
+        "value": 10
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseSmoothLighting",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "LightMapRenderMode",
+        "value": 0
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseLightMapBlurring",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseEnhancedBlurring",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "SimulateNormalMaps",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "SimulateNonSolidNormals",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "SimulateTileEntityNormals",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseTileEntitySmoothLighting",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseAmbientOcclusion",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "DoNonSolidAmbientOcclusion",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "DoTileEntityAmbientOcclusion",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseFancyLightingEngine",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "FancyLightingEngineMode",
+        "value": 1
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "SimulateGlobalIllumination",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseFancySkyRendering",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "PreferencesConfig",
+        "key": "HdrBloom",
+        "value": false
+      },
+      {
+        "mod": "Lights",
+        "config": "LightsConfig",
+        "key": "UseLight",
+        "value": false
+      },
+      {
+        "mod": "Lights",
+        "config": "LightsConfig",
+        "key": "UseBloom",
+        "value": false
+      },
+      {
+        "mod": "Lights",
+        "config": "LightsConfig",
+        "key": "BloomCounts",
+        "value": 1
+      },
+      {
+        "mod": "CalamityMod",
+        "config": "CalamityClientConfig",
+        "key": "ParticleLimit",
+        "value": 500
+      },
+      {
+        "mod": "CalamityMod",
+        "config": "CalamityClientConfig",
+        "key": "Afterimages",
+        "value": false
+      },
+      {
+        "mod": "CalamityMod",
+        "config": "CalamityClientConfig",
+        "key": "FancyBackgroundVisuals",
+        "value": false
+      },
+      {
+        "mod": "CalamityMod",
+        "config": "CalamityClientConfig",
+        "key": "SunkenSeaBackgroundDistortion",
+        "value": false
+      },
+      {
+        "mod": "CalamityMod",
+        "config": "CalamityClientConfig",
+        "key": "TileTextureBlendingQuality",
+        "value": 0
+      },
+      {
+        "mod": "Luminance",
+        "config": "Config",
+        "key": "MaxParticles",
+        "value": 500
+      },
+      {
+        "mod": "ParticleLibrary",
+        "config": "ParticleLibraryConfig",
+        "key": "ParticleLimit",
+        "value": 1
+      },
+      {
+        "mod": "HighFPSSupport",
+        "config": "Config",
+        "key": "backgroundTileOptimization",
+        "value": true
+      },
+      {
+        "mod": "HighFPSSupport",
+        "config": "Config",
+        "key": "blackTileOptimization",
+        "value": true
+      },
+      {
+        "mod": "HighFPSSupport",
+        "config": "Config",
+        "key": "lightingPhase3Optimization",
+        "value": true
+      },
+      {
+        "mod": "HighFPSSupport",
+        "config": "Config",
+        "key": "solidTileOptimization",
+        "value": true
+      },
+      {
+        "mod": "BetterZoom",
+        "config": "Config",
+        "key": "renderMoreTiles",
+        "value": false
+      },
+      {
+        "mod": "CoolerItemVisualEffect",
+        "config": "MeleeConfig",
+        "key": "dustQuantity",
+        "value": 0
+      },
+      {
+        "mod": "WeaponDisplay",
+        "config": "Configuration",
+        "key": "ShowGlow",
+        "value": false
+      },
+      {
+        "mod": "WeaponDisplay",
+        "config": "Configuration",
+        "key": "CoolerSwooshActive",
+        "value": false
+      },
+      {
+        "mod": "WeaponDisplay",
+        "config": "Configuration",
+        "key": "LightItem",
+        "value": false
+      },
+      {
+        "mod": "ImproveGame",
+        "config": "UIConfigs",
+        "key": "EnableBlur",
+        "value": false
+      },
+      {
+        "mod": "SilkyUIFramework",
+        "config": "SilkyUIClientConfig",
+        "key": "EnableBlur",
+        "value": false
+      },
+      {
+        "mod": "OreExcavator",
+        "config": "OreExcavatorConfig_Client",
+        "key": "reducedEffects",
+        "value": true
+      }
+    ]
+  },
+  {
+    "id": "low",
+    "name": "LOW",
+    "description": "Stable performance with basic smooth lighting, reduced particles and limited extra effects.",
+    "hardware": "Modest hardware: entry-level dedicated or recent integrated graphics.",
+    "visualSummary": "Smooth bilinear lighting, base Lights and Shadows lighting without bloom, reduced particle budgets.",
+    "tradeoffs": "No ambient occlusion, fancy lighting engine, fancy sky or background distortion.",
+    "overrides": [
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "QualityPreset",
+        "value": 10
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseSmoothLighting",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "LightMapRenderMode",
+        "value": 0
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseLightMapBlurring",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseEnhancedBlurring",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "SimulateNormalMaps",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "SimulateNonSolidNormals",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "SimulateTileEntityNormals",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseTileEntitySmoothLighting",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseAmbientOcclusion",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "DoNonSolidAmbientOcclusion",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "DoTileEntityAmbientOcclusion",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseFancyLightingEngine",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "FancyLightingEngineMode",
+        "value": 1
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "SimulateGlobalIllumination",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseFancySkyRendering",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "PreferencesConfig",
+        "key": "HdrBloom",
+        "value": false
+      },
+      {
+        "mod": "Lights",
+        "config": "LightsConfig",
+        "key": "UseLight",
+        "value": true
+      },
+      {
+        "mod": "Lights",
+        "config": "LightsConfig",
+        "key": "UseBloom",
+        "value": false
+      },
+      {
+        "mod": "Lights",
+        "config": "LightsConfig",
+        "key": "BloomCounts",
+        "value": 1
+      },
+      {
+        "mod": "CalamityMod",
+        "config": "CalamityClientConfig",
+        "key": "ParticleLimit",
+        "value": 2000
+      },
+      {
+        "mod": "CalamityMod",
+        "config": "CalamityClientConfig",
+        "key": "Afterimages",
+        "value": true
+      },
+      {
+        "mod": "CalamityMod",
+        "config": "CalamityClientConfig",
+        "key": "FancyBackgroundVisuals",
+        "value": false
+      },
+      {
+        "mod": "CalamityMod",
+        "config": "CalamityClientConfig",
+        "key": "SunkenSeaBackgroundDistortion",
+        "value": false
+      },
+      {
+        "mod": "CalamityMod",
+        "config": "CalamityClientConfig",
+        "key": "TileTextureBlendingQuality",
+        "value": 1
+      },
+      {
+        "mod": "Luminance",
+        "config": "Config",
+        "key": "MaxParticles",
+        "value": 1250
+      },
+      {
+        "mod": "ParticleLibrary",
+        "config": "ParticleLibraryConfig",
+        "key": "ParticleLimit",
+        "value": 2
+      },
+      {
+        "mod": "HighFPSSupport",
+        "config": "Config",
+        "key": "backgroundTileOptimization",
+        "value": true
+      },
+      {
+        "mod": "HighFPSSupport",
+        "config": "Config",
+        "key": "blackTileOptimization",
+        "value": true
+      },
+      {
+        "mod": "HighFPSSupport",
+        "config": "Config",
+        "key": "lightingPhase3Optimization",
+        "value": false
+      },
+      {
+        "mod": "HighFPSSupport",
+        "config": "Config",
+        "key": "solidTileOptimization",
+        "value": false
+      },
+      {
+        "mod": "BetterZoom",
+        "config": "Config",
+        "key": "renderMoreTiles",
+        "value": false
+      },
+      {
+        "mod": "CoolerItemVisualEffect",
+        "config": "MeleeConfig",
+        "key": "dustQuantity",
+        "value": 0.2
+      },
+      {
+        "mod": "WeaponDisplay",
+        "config": "Configuration",
+        "key": "ShowGlow",
+        "value": false
+      },
+      {
+        "mod": "WeaponDisplay",
+        "config": "Configuration",
+        "key": "CoolerSwooshActive",
+        "value": true
+      },
+      {
+        "mod": "WeaponDisplay",
+        "config": "Configuration",
+        "key": "LightItem",
+        "value": true
+      },
+      {
+        "mod": "ImproveGame",
+        "config": "UIConfigs",
+        "key": "EnableBlur",
+        "value": false
+      },
+      {
+        "mod": "SilkyUIFramework",
+        "config": "SilkyUIClientConfig",
+        "key": "EnableBlur",
+        "value": false
+      },
+      {
+        "mod": "OreExcavator",
+        "config": "OreExcavatorConfig_Client",
+        "key": "reducedEffects",
+        "value": true
+      }
+    ]
+  },
+  {
+    "id": "medium",
+    "name": "MEDIUM",
+    "description": "Balanced preset. Mostly the mods' own default values.",
+    "hardware": "Mid-range gaming PCs. Recommended default.",
+    "visualSummary": "Bicubic smooth lighting, ambient occlusion, fancy lighting engine (low), bloom and standard particle budgets.",
+    "tradeoffs": "Balanced. Advanced normal maps and high-quality lighting stay off.",
+    "overrides": [
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "QualityPreset",
+        "value": 50
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseSmoothLighting",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "LightMapRenderMode",
+        "value": 1
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseLightMapBlurring",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseEnhancedBlurring",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "SimulateNormalMaps",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "SimulateNonSolidNormals",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "SimulateTileEntityNormals",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseTileEntitySmoothLighting",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseAmbientOcclusion",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "DoNonSolidAmbientOcclusion",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "DoTileEntityAmbientOcclusion",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseFancyLightingEngine",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "FancyLightingEngineMode",
+        "value": 1
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "SimulateGlobalIllumination",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseFancySkyRendering",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "PreferencesConfig",
+        "key": "HdrBloom",
+        "value": true
+      },
+      {
+        "mod": "Lights",
+        "config": "LightsConfig",
+        "key": "UseLight",
+        "value": true
+      },
+      {
+        "mod": "Lights",
+        "config": "LightsConfig",
+        "key": "UseBloom",
+        "value": true
+      },
+      {
+        "mod": "Lights",
+        "config": "LightsConfig",
+        "key": "BloomCounts",
+        "value": 2
+      },
+      {
+        "mod": "CalamityMod",
+        "config": "CalamityClientConfig",
+        "key": "ParticleLimit",
+        "value": 5000
+      },
+      {
+        "mod": "CalamityMod",
+        "config": "CalamityClientConfig",
+        "key": "Afterimages",
+        "value": true
+      },
+      {
+        "mod": "CalamityMod",
+        "config": "CalamityClientConfig",
+        "key": "FancyBackgroundVisuals",
+        "value": true
+      },
+      {
+        "mod": "CalamityMod",
+        "config": "CalamityClientConfig",
+        "key": "SunkenSeaBackgroundDistortion",
+        "value": true
+      },
+      {
+        "mod": "CalamityMod",
+        "config": "CalamityClientConfig",
+        "key": "TileTextureBlendingQuality",
+        "value": 1
+      },
+      {
+        "mod": "Luminance",
+        "config": "Config",
+        "key": "MaxParticles",
+        "value": 2500
+      },
+      {
+        "mod": "ParticleLibrary",
+        "config": "ParticleLibraryConfig",
+        "key": "ParticleLimit",
+        "value": 3
+      },
+      {
+        "mod": "HighFPSSupport",
+        "config": "Config",
+        "key": "backgroundTileOptimization",
+        "value": false
+      },
+      {
+        "mod": "HighFPSSupport",
+        "config": "Config",
+        "key": "blackTileOptimization",
+        "value": false
+      },
+      {
+        "mod": "HighFPSSupport",
+        "config": "Config",
+        "key": "lightingPhase3Optimization",
+        "value": false
+      },
+      {
+        "mod": "HighFPSSupport",
+        "config": "Config",
+        "key": "solidTileOptimization",
+        "value": false
+      },
+      {
+        "mod": "BetterZoom",
+        "config": "Config",
+        "key": "renderMoreTiles",
+        "value": true
+      },
+      {
+        "mod": "CoolerItemVisualEffect",
+        "config": "MeleeConfig",
+        "key": "dustQuantity",
+        "value": 0.35
+      },
+      {
+        "mod": "WeaponDisplay",
+        "config": "Configuration",
+        "key": "ShowGlow",
+        "value": false
+      },
+      {
+        "mod": "WeaponDisplay",
+        "config": "Configuration",
+        "key": "CoolerSwooshActive",
+        "value": true
+      },
+      {
+        "mod": "WeaponDisplay",
+        "config": "Configuration",
+        "key": "LightItem",
+        "value": true
+      },
+      {
+        "mod": "ImproveGame",
+        "config": "UIConfigs",
+        "key": "EnableBlur",
+        "value": false
+      },
+      {
+        "mod": "SilkyUIFramework",
+        "config": "SilkyUIClientConfig",
+        "key": "EnableBlur",
+        "value": true
+      },
+      {
+        "mod": "OreExcavator",
+        "config": "OreExcavatorConfig_Client",
+        "key": "reducedEffects",
+        "value": false
+      }
+    ]
+  },
+  {
+    "id": "high",
+    "name": "HIGH",
+    "description": "Enhanced lighting, normal maps, better tile blending and larger particle budgets.",
+    "hardware": "Gaming PCs with a capable dedicated GPU and a modern CPU.",
+    "visualSummary": "Overbright bicubic lighting, normal maps, medium fancy lighting engine, glowmasks and UI blur.",
+    "tradeoffs": "Higher CPU and GPU cost than MEDIUM, especially in busy boss fights.",
+    "overrides": [
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "QualityPreset",
+        "value": 10
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseSmoothLighting",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "LightMapRenderMode",
+        "value": 2
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseLightMapBlurring",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseEnhancedBlurring",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "SimulateNormalMaps",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "SimulateNonSolidNormals",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "SimulateTileEntityNormals",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseTileEntitySmoothLighting",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseAmbientOcclusion",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "DoNonSolidAmbientOcclusion",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "DoTileEntityAmbientOcclusion",
+        "value": false
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseFancyLightingEngine",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "FancyLightingEngineMode",
+        "value": 2
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "SimulateGlobalIllumination",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseFancySkyRendering",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "PreferencesConfig",
+        "key": "HdrBloom",
+        "value": true
+      },
+      {
+        "mod": "Lights",
+        "config": "LightsConfig",
+        "key": "UseLight",
+        "value": true
+      },
+      {
+        "mod": "Lights",
+        "config": "LightsConfig",
+        "key": "UseBloom",
+        "value": true
+      },
+      {
+        "mod": "Lights",
+        "config": "LightsConfig",
+        "key": "BloomCounts",
+        "value": 2
+      },
+      {
+        "mod": "CalamityMod",
+        "config": "CalamityClientConfig",
+        "key": "ParticleLimit",
+        "value": 7500
+      },
+      {
+        "mod": "CalamityMod",
+        "config": "CalamityClientConfig",
+        "key": "Afterimages",
+        "value": true
+      },
+      {
+        "mod": "CalamityMod",
+        "config": "CalamityClientConfig",
+        "key": "FancyBackgroundVisuals",
+        "value": true
+      },
+      {
+        "mod": "CalamityMod",
+        "config": "CalamityClientConfig",
+        "key": "SunkenSeaBackgroundDistortion",
+        "value": true
+      },
+      {
+        "mod": "CalamityMod",
+        "config": "CalamityClientConfig",
+        "key": "TileTextureBlendingQuality",
+        "value": 2
+      },
+      {
+        "mod": "Luminance",
+        "config": "Config",
+        "key": "MaxParticles",
+        "value": 3750
+      },
+      {
+        "mod": "ParticleLibrary",
+        "config": "ParticleLibraryConfig",
+        "key": "ParticleLimit",
+        "value": 3
+      },
+      {
+        "mod": "HighFPSSupport",
+        "config": "Config",
+        "key": "backgroundTileOptimization",
+        "value": false
+      },
+      {
+        "mod": "HighFPSSupport",
+        "config": "Config",
+        "key": "blackTileOptimization",
+        "value": false
+      },
+      {
+        "mod": "HighFPSSupport",
+        "config": "Config",
+        "key": "lightingPhase3Optimization",
+        "value": false
+      },
+      {
+        "mod": "HighFPSSupport",
+        "config": "Config",
+        "key": "solidTileOptimization",
+        "value": false
+      },
+      {
+        "mod": "BetterZoom",
+        "config": "Config",
+        "key": "renderMoreTiles",
+        "value": true
+      },
+      {
+        "mod": "CoolerItemVisualEffect",
+        "config": "MeleeConfig",
+        "key": "dustQuantity",
+        "value": 0.6
+      },
+      {
+        "mod": "WeaponDisplay",
+        "config": "Configuration",
+        "key": "ShowGlow",
+        "value": true
+      },
+      {
+        "mod": "WeaponDisplay",
+        "config": "Configuration",
+        "key": "CoolerSwooshActive",
+        "value": true
+      },
+      {
+        "mod": "WeaponDisplay",
+        "config": "Configuration",
+        "key": "LightItem",
+        "value": true
+      },
+      {
+        "mod": "ImproveGame",
+        "config": "UIConfigs",
+        "key": "EnableBlur",
+        "value": true
+      },
+      {
+        "mod": "SilkyUIFramework",
+        "config": "SilkyUIClientConfig",
+        "key": "EnableBlur",
+        "value": true
+      },
+      {
+        "mod": "OreExcavator",
+        "config": "OreExcavatorConfig_Client",
+        "key": "reducedEffects",
+        "value": false
+      }
+    ]
+  },
+  {
+    "id": "ultra",
+    "name": "ULTRA",
+    "description": "Maximum supported visual fidelity across all installed visual mods.",
+    "hardware": "Powerful gaming PCs.",
+    "visualSummary": "Fancy Lighting Ultra (enhanced HDR, all normal maps, high-quality engine), maximum bloom and particle budgets.",
+    "tradeoffs": "Most demanding preset. Unlimited Particle Library particles can be expensive in heavy fights.",
+    "overrides": [
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "QualityPreset",
+        "value": 60
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseSmoothLighting",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "LightMapRenderMode",
+        "value": 3
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseLightMapBlurring",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseEnhancedBlurring",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "SimulateNormalMaps",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "SimulateNonSolidNormals",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "SimulateTileEntityNormals",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseTileEntitySmoothLighting",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseAmbientOcclusion",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "DoNonSolidAmbientOcclusion",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "DoTileEntityAmbientOcclusion",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseFancyLightingEngine",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "FancyLightingEngineMode",
+        "value": 4
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "SimulateGlobalIllumination",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "LightingConfig",
+        "key": "UseFancySkyRendering",
+        "value": true
+      },
+      {
+        "mod": "FancyLighting",
+        "config": "PreferencesConfig",
+        "key": "HdrBloom",
+        "value": true
+      },
+      {
+        "mod": "Lights",
+        "config": "LightsConfig",
+        "key": "UseLight",
+        "value": true
+      },
+      {
+        "mod": "Lights",
+        "config": "LightsConfig",
+        "key": "UseBloom",
+        "value": true
+      },
+      {
+        "mod": "Lights",
+        "config": "LightsConfig",
+        "key": "BloomCounts",
+        "value": 3
+      },
+      {
+        "mod": "CalamityMod",
+        "config": "CalamityClientConfig",
+        "key": "ParticleLimit",
+        "value": 10000
+      },
+      {
+        "mod": "CalamityMod",
+        "config": "CalamityClientConfig",
+        "key": "Afterimages",
+        "value": true
+      },
+      {
+        "mod": "CalamityMod",
+        "config": "CalamityClientConfig",
+        "key": "FancyBackgroundVisuals",
+        "value": true
+      },
+      {
+        "mod": "CalamityMod",
+        "config": "CalamityClientConfig",
+        "key": "SunkenSeaBackgroundDistortion",
+        "value": true
+      },
+      {
+        "mod": "CalamityMod",
+        "config": "CalamityClientConfig",
+        "key": "TileTextureBlendingQuality",
+        "value": 2
+      },
+      {
+        "mod": "Luminance",
+        "config": "Config",
+        "key": "MaxParticles",
+        "value": 5000
+      },
+      {
+        "mod": "ParticleLibrary",
+        "config": "ParticleLibraryConfig",
+        "key": "ParticleLimit",
+        "value": 4
+      },
+      {
+        "mod": "HighFPSSupport",
+        "config": "Config",
+        "key": "backgroundTileOptimization",
+        "value": false
+      },
+      {
+        "mod": "HighFPSSupport",
+        "config": "Config",
+        "key": "blackTileOptimization",
+        "value": false
+      },
+      {
+        "mod": "HighFPSSupport",
+        "config": "Config",
+        "key": "lightingPhase3Optimization",
+        "value": false
+      },
+      {
+        "mod": "HighFPSSupport",
+        "config": "Config",
+        "key": "solidTileOptimization",
+        "value": false
+      },
+      {
+        "mod": "BetterZoom",
+        "config": "Config",
+        "key": "renderMoreTiles",
+        "value": true
+      },
+      {
+        "mod": "CoolerItemVisualEffect",
+        "config": "MeleeConfig",
+        "key": "dustQuantity",
+        "value": 1
+      },
+      {
+        "mod": "WeaponDisplay",
+        "config": "Configuration",
+        "key": "ShowGlow",
+        "value": true
+      },
+      {
+        "mod": "WeaponDisplay",
+        "config": "Configuration",
+        "key": "CoolerSwooshActive",
+        "value": true
+      },
+      {
+        "mod": "WeaponDisplay",
+        "config": "Configuration",
+        "key": "LightItem",
+        "value": true
+      },
+      {
+        "mod": "ImproveGame",
+        "config": "UIConfigs",
+        "key": "EnableBlur",
+        "value": true
+      },
+      {
+        "mod": "SilkyUIFramework",
+        "config": "SilkyUIClientConfig",
+        "key": "EnableBlur",
+        "value": true
+      },
+      {
+        "mod": "OreExcavator",
+        "config": "OreExcavatorConfig_Client",
+        "key": "reducedEffects",
+        "value": false
+      }
+    ]
+  }
+]

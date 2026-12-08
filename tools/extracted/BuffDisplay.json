@@ -1,0 +1,45 @@
+{
+  "mod": "BuffDisplay",
+  "version": "1.0.5",
+  "tmlVersion": "2023.9.3.3",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2863092349\\2023.9\\BuffDisplay.tmod",
+  "configs": [
+    {
+      "type": "DisplayConfig",
+      "fullName": "BuffDisplay.DisplayConfig",
+      "scope": "ClientSide",
+      "fileName": "BuffDisplay_DisplayConfig.json",
+      "displayName": "Display Config",
+      "members": [
+        {
+          "name": "tieredBuffsAreTheSame",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Tiered Buff Hiding",
+          "tooltip": "Disable to make tiered buffs (e.g. the Beetle Endurance buffs) be considered separate for the hiding logic.",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

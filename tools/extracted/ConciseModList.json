@@ -1,0 +1,179 @@
+{
+  "mod": "ConciseModList",
+  "version": "1.4.3.3",
+  "tmlVersion": "2026.7.3.0",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\3001692619\\2026.7\\ConciseModList.tmod",
+  "configs": [
+    {
+      "type": "ConciseModConfig",
+      "fullName": "ConciseModList.ConciseModConfig",
+      "scope": "ClientSide",
+      "fileName": "ConciseModList_ConciseModConfig.json",
+      "displayName": "Config",
+      "members": [
+        {
+          "name": "EnabledModsFirst",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Show enabled mods at the top of the list",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ConfigButton",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Config Button",
+          "tooltip": "You can still right click a mod icon to open config when this is off",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SteamIcon",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Steam Icon",
+          "tooltip": "If a mod is from steam workshop, the steam icon will appear on the mod icon",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ModpackIcon",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Modpack Icon",
+          "tooltip": "If a mod is from mod pack, the modpack icon will appear on the mod icon",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "UpdateDot",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Update Dot",
+          "tooltip": "The dot that will appear on the mod icon when the mod is updated",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ObsidianSkull",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Obsidian Skull",
+          "tooltip": "The skull indicating that there is no preview build for this mod",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ModReferenceIcon",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Mod Reference Icon",
+          "tooltip": "The icon indicating that this mod has dependencies",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "TranslationModIcon",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Translation Mod Icon",
+          "tooltip": "The icon indicating that this mod translates other mods",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

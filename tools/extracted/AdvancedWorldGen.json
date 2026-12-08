@@ -1,0 +1,169 @@
+{
+  "mod": "AdvancedWorldGen",
+  "version": "3.1.7.10",
+  "tmlVersion": "2025.9.3.4",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2562968836\\2025.9\\AdvancedWorldGen.tmod",
+  "configs": [
+    {
+      "type": "WorldgenSettings",
+      "fullName": "AdvancedWorldGen.Base.WorldgenSettings",
+      "scope": "ServerSide",
+      "fileName": "AdvancedWorldGen_WorldgenSettings.json",
+      "displayName": "Worldgen Settings",
+      "members": [
+        {
+          "name": "FasterWorldgen",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelKeyAttribute",
+              "ctorArgs": [
+                "$Mods.AdvancedWorldGen.Config.FasterWorldgen.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipKeyAttribute",
+              "ctorArgs": [
+                "$Mods.AdvancedWorldGen.Config.FasterWorldgen.Tooltip"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Overhauled Worldgen",
+          "tooltip": "Tweaks the worldgen so it is faster and more adapted to custom sized worlds.\nWorlds smaller than 4200 x ... can't be generated without it.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SaveOnFail",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelKeyAttribute",
+              "ctorArgs": [
+                "$Mods.AdvancedWorldGen.Config.SaveOnFail.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipKeyAttribute",
+              "ctorArgs": [
+                "$Mods.AdvancedWorldGen.Config.SaveOnFail.Tooltip"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Save on failed worldgen",
+          "tooltip": "If the worldgen fails or is aborted, saves it anyway.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "VanillaWeight",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelKeyAttribute",
+              "ctorArgs": [
+                "$Mods.AdvancedWorldGen.Config.VanillaWeight.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipKeyAttribute",
+              "ctorArgs": [
+                "$Mods.AdvancedWorldGen.Config.VanillaWeight.Tooltip"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Less accurate worldgen time prediction",
+          "tooltip": "Enable it to debug your mods faster not much sense to enable it otherwise.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ZenithEnabler",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelKeyAttribute",
+              "ctorArgs": [
+                "$Mods.AdvancedWorldGen.Config.ZenithEnabler.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipKeyAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipKeyAttribute",
+              "ctorArgs": [
+                "$Mods.AdvancedWorldGen.Config.ZenithEnabler.Tooltip"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Enable other options with Zenith",
+          "tooltip": "Enables Drunk, Don't Starve, For The Worthy, No Traps and Remix options when enabling Zenith.",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

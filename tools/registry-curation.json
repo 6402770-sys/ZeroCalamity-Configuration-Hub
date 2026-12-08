@@ -1,0 +1,318 @@
+{
+  "$comment": "Curation input for the registry generator. include: member paths ('*' = all supported top-level members; nested paths like 'a.b' must be listed explicitly). exclude: paths removed after include. set: per-member overrides (category, alsoIn, label, description, min, max). Unsupported CLR types are skipped automatically and listed in tools/extracted/_registry_report.md. Only ClientSide configs are accepted.",
+  "schemaVersion": 1,
+  "modpackId": "zero-calamity-coop",
+  "modpackName": "ZERO: CALAMITY CO-OP",
+  "mods": {
+    "FancyLighting": {
+      "displayName": "Fancy Lighting",
+      "configs": {
+        "LightingConfig": { "category": "Graphics", "include": ["*"] },
+        "PreferencesConfig": { "category": "Graphics", "include": ["*"], "set": { "ThreadCount": { "category": "Advanced", "description": "-1 = automatic (mod default)." } } },
+        "CompatibilityConfig": { "category": "Advanced", "include": ["*"] }
+      }
+    },
+    "Lights": {
+      "displayName": "Lights and Shadows",
+      "configs": { "LightsConfig": { "category": "Graphics", "include": ["*"] } }
+    },
+    "BetterBlending": {
+      "displayName": "Better Blending",
+      "configs": { "BetterBlendingConfig": { "category": "Graphics", "include": ["*"] } }
+    },
+    "LootBeams": {
+      "displayName": "Loot Beams",
+      "configs": { "LootBeamConfig": { "category": "Graphics", "include": ["*"] } }
+    },
+    "ImprovedTorches": {
+      "displayName": "Improved Torches",
+      "configs": { "ImprovedTorchesConfigClient": { "category": "Graphics", "include": ["*"], "set": { "DisableTorchFlickering": { "alsoIn": ["Accessibility"] } } } }
+    },
+    "WeaponDisplay": {
+      "displayName": "Weapon Display",
+      "configs": { "Configuration": { "category": "Graphics", "include": ["*"] } }
+    },
+    "CoolerItemVisualEffect": {
+      "displayName": "Cooler Item Visual Effect",
+      "configs": {
+        "MeleeConfig": {
+          "category": "Graphics",
+          "include": ["baseIndexSwoosh", "animateIndexSwoosh", "baseIndexStab", "animateIndexStab", "swooshTimeLeft", "shake", "dustQuantity", "weaponExtraLight", "alphaFactor", "distortConfigs.Available", "distortConfigs.Intensity", "bloomConfigs.Available", "bloomConfigs.Intensity", "maskConfigs.Available"],
+          "set": {
+            "shake": { "category": "Accessibility" },
+            "distortConfigs.Available": { "label": "Air distortion effect" },
+            "distortConfigs.Intensity": { "label": "Air distortion intensity" },
+            "bloomConfigs.Available": { "label": "Bloom effect" },
+            "bloomConfigs.Intensity": { "label": "Bloom intensity" },
+            "maskConfigs.Available": { "label": "Star sky mask effect" }
+          }
+        },
+        "MiscConfig": { "category": "Graphics", "include": ["*"], "exclude": ["UsePreview"], "set": { "ShowEntryUI": { "category": "Interface" } } }
+      }
+    },
+    "HighFPSSupport": {
+      "displayName": "High FPS Support",
+      "configs": {
+        "Config": {
+          "category": "Graphics",
+          "include": ["*"],
+          "exclude": ["allowTickRateModification", "tickRate"],
+          "set": { "uiSpeedLimit": { "category": "Interface" }, "mouseEveryFrame": { "category": "Interface" }, "soundPitchAdjustment": { "category": "Audio" } }
+        }
+      }
+    },
+    "BetterZoom": {
+      "displayName": "Better Zoom",
+      "configs": {
+        "Config": {
+          "category": "Interface",
+          "include": ["*"],
+          "set": { "renderMoreTiles": { "category": "Graphics" }, "tileRenderLimit": { "category": "Graphics" }, "scaleBackground": { "category": "Graphics" } }
+        }
+      }
+    },
+    "CalamityMod": {
+      "displayName": "Calamity Mod",
+      "configs": {
+        "CalamityClientConfig": {
+          "category": "Interface",
+          "include": ["*"],
+          "set": {
+            "TextEffects": { "category": "Graphics" },
+            "Afterimages": { "category": "Graphics" },
+            "SunkenSeaBackgroundDistortion": { "category": "Graphics", "alsoIn": ["Accessibility"] },
+            "FancyBackgroundVisuals": { "category": "Graphics" },
+            "ParticleLimit": { "category": "Graphics", "alsoIn": ["Accessibility"] },
+            "StealthInvisibility": { "category": "Graphics" },
+            "EnergyShieldOpacity": { "category": "Graphics" },
+            "TileTextureBlendingQuality": { "category": "Graphics" },
+            "Photosensitivity": { "category": "Accessibility" },
+            "ScreenshakePower": { "category": "Accessibility" },
+            "MisophoniaSupport": { "category": "Accessibility" },
+            "BoCSpriteChange": { "category": "Accessibility" },
+            "DisableGravityScreenSwap": { "category": "Accessibility" },
+            "Interludes": { "category": "Audio" },
+            "DevourerofGodsEulogy": { "category": "Audio" },
+            "AbyssLayer3Alt": { "category": "Audio" },
+            "FasterFallHotkey": { "category": "Advanced" },
+            "SetBonusDoubleTap": { "category": "Advanced" },
+            "StutterFix": { "category": "Advanced" }
+          }
+        }
+      }
+    },
+    "CalamityHunt": {
+      "displayName": "Calamity Hunt of the Old God",
+      "configs": {
+        "Config": {
+          "category": "Interface",
+          "include": ["GoozmaMusicPreference", "photosensitiveToggle", "MonsoonLightning", "StressX", "StressY", "StressShake"],
+          "set": { "GoozmaMusicPreference": { "category": "Audio" }, "photosensitiveToggle": { "category": "Accessibility" }, "MonsoonLightning": { "category": "Accessibility" } }
+        }
+      }
+    },
+    "CatalystMod": {
+      "displayName": "Catalyst",
+      "configs": { "CatalystClientConfig": { "category": "Interface", "include": ["*"], "set": { "TextSparkles": { "category": "Graphics" } } } }
+    },
+    "Luminance": {
+      "displayName": "Luminance",
+      "configs": { "Config": { "category": "Graphics", "include": ["*"], "set": { "ScreenshakeModifier": { "category": "Accessibility" } } } }
+    },
+    "ParticleLibrary": {
+      "displayName": "Particle Library",
+      "configs": { "ParticleLibraryConfig": { "category": "Graphics", "include": ["*"], "exclude": ["DebugUI"] } }
+    },
+    "LogSpiralLibrary": {
+      "displayName": "LogSpiral Library",
+      "configs": {
+        "LogSpiralLibraryMiscConfig": {
+          "category": "Accessibility",
+          "include": ["screenShakingSetting.Available", "screenShakingSetting.strength"],
+          "set": { "screenShakingSetting.Available": { "label": "Screen shake" }, "screenShakingSetting.strength": { "label": "Screen shake strength" } }
+        }
+      }
+    },
+    "LookMod": {
+      "displayName": "Look Mod",
+      "configs": { "IMVConfigClient": { "category": "Graphics", "include": ["*"] } }
+    },
+    "MountAndJourney": {
+      "displayName": "Mount and Journey",
+      "configs": { "MountAndJourneyConfig": { "category": "Graphics", "include": ["*"], "set": { "MountDashKeybindOnly": { "category": "Advanced" } } } }
+    },
+    "PylonShield": {
+      "displayName": "Pylon Shield",
+      "configs": { "PylonShieldClientConfig": { "category": "Graphics", "include": ["*"], "exclude": ["PylonAuraID2"] } }
+    },
+    "ImproveGame": {
+      "displayName": "Quality of Terraria",
+      "configs": {
+        "UIConfigs": {
+          "category": "Interface",
+          "include": ["*"],
+          "exclude": ["ShowMoreData", "QoLAutoTrash", "MagicMirrorInstantTp", "AutoSummon", "ResetNativeUI"],
+          "set": {
+            "ThemeType": { "label": "UI color scheme (Stormdark)" },
+            "EnableBlur": { "category": "Graphics" },
+            "SingleBlur": { "category": "Graphics" },
+            "BlurZoomMultiplierDenominator": { "category": "Graphics" },
+            "BlurIterationCount": { "category": "Graphics" },
+            "BlurIterationOffsetMultiplier": { "category": "Graphics" },
+            "BlurMixingNumber": { "category": "Graphics" },
+            "ExplosionEffect": { "category": "Graphics" },
+            "InfernoTransparency": { "category": "Graphics" },
+            "InvisibleTransparency": { "category": "Graphics" },
+            "RemoveGraveyardVisual": { "category": "Graphics" },
+            "RemoveGraveyardMist": { "category": "Graphics" },
+            "RemoveGraveyardMusic": { "category": "Audio" },
+            "KeepFocus": { "category": "Advanced" }
+          }
+        }
+      }
+    },
+    "SilkyUIFramework": {
+      "displayName": "Silky UI Framework",
+      "configs": { "SilkyUIClientConfig": { "category": "Graphics", "include": ["*"], "set": { "MouseTextOffset": { "category": "Interface" }, "DeathTextOffset": { "category": "Interface" } } } }
+    },
+    "Fargowiltas": {
+      "displayName": "Fargo's Mutant Mod",
+      "configs": {
+        "FargoClientConfig": {
+          "category": "Interface",
+          "include": ["*"],
+          "set": {
+            "TransparentFriendlyProjectiles": { "category": "Graphics", "min": 0, "max": 1 },
+            "DebuffOpacity": { "min": 0, "max": 1 },
+            "DebuffFaderRatio": { "min": 0, "max": 1 },
+            "DoubleTapDashDisabled": { "category": "Advanced" },
+            "DoubleTapSetBonusDisabled": { "category": "Advanced" },
+            "MultiplayerDeathSpectate": { "category": "Advanced" }
+          }
+        }
+      }
+    },
+    "BossChecklist": {
+      "displayName": "Boss Checklist",
+      "configs": {
+        "BossLogConfiguration": { "category": "Interface", "include": ["*"], "exclude": ["Debug"] },
+        "FeatureConfiguration": { "category": "Interface", "include": ["*"], "set": { "TimerSounds": { "category": "Audio" } } }
+      }
+    },
+    "RecipeBrowser": {
+      "displayName": "Recipe Browser",
+      "configs": { "RecipeBrowserClientConfig": { "category": "Interface", "include": ["*"] } }
+    },
+    "BetterBossBarPlus": {
+      "displayName": "Better Boss Bar Plus",
+      "configs": { "Config": { "category": "Interface", "include": ["*"], "set": { "bossIconFlashing": { "alsoIn": ["Accessibility"] } } } }
+    },
+    "BTitles": {
+      "displayName": "Biome Titles",
+      "configs": { "GeneralConfig": { "category": "Interface", "include": ["*"], "set": { "BiomeCheckDelay": { "category": "Advanced" } } } }
+    },
+    "BuffDisplay": { "displayName": "Buff Display", "configs": { "DisplayConfig": { "category": "Interface", "include": ["*"] } } },
+    "BossCursor": { "displayName": "Boss Cursor", "configs": { "Config": { "category": "Interface", "include": ["*"] } } },
+    "CompareItemStats": { "displayName": "Compare Item Stats", "configs": { "CISClientConfig": { "category": "Interface", "include": ["*"] } } },
+    "Census": { "displayName": "Census", "configs": { "CensusConfigClient": { "category": "Interface", "include": ["*"], "exclude": ["DisableAutoLocalization"] } } },
+    "ConciseModList": { "displayName": "Concise Mod List", "configs": { "ConciseModConfig": { "category": "Interface", "include": ["*"] } } },
+    "DialogueTweak": { "displayName": "Dialogue Tweak", "configs": { "Configuration": { "category": "Interface", "include": ["*"] } } },
+    "ExpandedInventory": { "displayName": "Expanded Inventory", "configs": { "EIClientConfig": { "category": "Interface", "include": ["*"] } } },
+    "FasterUI": { "displayName": "Faster UI", "configs": { "FasterUIConfig": { "category": "Interface", "include": ["*"] } } },
+    "LuckReader": { "displayName": "Luck Reader", "configs": { "Client": { "category": "Interface", "include": ["*"], "set": { "checkInterval": { "category": "Advanced" } } } } },
+    "LureBaitDisplay": { "displayName": "Lure Bait Display", "configs": { "ClientConfig": { "category": "Interface", "include": ["*"] } } },
+    "NPCNameDisplay": { "displayName": "NPC Name Display", "configs": { "NPCNameDisplayConfig": { "category": "Interface", "include": ["*"] } } },
+    "Pings": { "displayName": "Pings", "configs": { "ClientConfig": { "category": "Interface", "include": ["*"] } } },
+    "DefinitiveMultiplayer": { "displayName": "Definitive Multiplayer", "configs": { "ClientConfig": { "category": "Interface", "include": ["*"] } } },
+    "HPAware": {
+      "displayName": "HP Aware",
+      "configs": {
+        "Modconfig": {
+          "category": "Interface",
+          "include": ["*"],
+          "exclude": ["EnableEasyAddToBL"],
+          "set": {
+            "DisableMLShader": { "category": "Accessibility" },
+            "EnableHurtOverlay": { "category": "Accessibility" },
+            "HurtOverlayType": { "category": "Accessibility" },
+            "HurtUseDarkColors": { "category": "Accessibility" },
+            "HurtAlpha": { "category": "Accessibility" },
+            "HurtSpeed": { "category": "Accessibility" },
+            "HaveIntensity": { "category": "Accessibility" },
+            "EnableLowHpOverlay": { "category": "Accessibility" },
+            "ClassicLowHpOverlay": { "category": "Accessibility" },
+            "LowHpUseDarkColors": { "category": "Accessibility" },
+            "Overlaytrigger": { "category": "Accessibility", "min": 0, "max": 1 },
+            "LowHpAlpha": { "category": "Accessibility" },
+            "LowHpFlash": { "category": "Accessibility" },
+            "EnableGrayVision": { "category": "Accessibility" },
+            "GrayTrigger": { "category": "Accessibility", "min": 0, "max": 1 },
+            "GrayMaxIntensity": { "category": "Accessibility", "min": 0, "max": 1 },
+            "EnableLowHpAudio": { "category": "Audio" },
+            "LowHpSound": { "category": "Audio" },
+            "LowHpSdFreq": { "category": "Audio" },
+            "EnableAudioMuffle": { "category": "Audio" },
+            "MuffleTrigger": { "category": "Audio", "min": 0, "max": 1 },
+            "MuffleIntensity": { "category": "Audio", "min": 0, "max": 1 },
+            "EnablePSAudio": { "category": "Audio" },
+            "HPBarTrigger": { "min": 0, "max": 1 },
+            "HPBarOpacity": { "min": 0, "max": 1 }
+          }
+        }
+      }
+    },
+    "MagicStorage": {
+      "displayName": "Magic Storage",
+      "configs": {
+        "MagicStorageConfig": {
+          "category": "Interface",
+          "include": ["*"],
+          "exclude": ["clearHistory", "itemDataDebug"],
+          "set": { "recursionCraftingDepth": { "category": "Advanced" }, "quickStackDepositMode": { "category": "Advanced" } }
+        }
+      }
+    },
+    "TeamSpectate": {
+      "displayName": "Team Spectate",
+      "configs": { "Config": { "category": "Interface", "include": ["*"], "set": { "spectateOnDeath": { "category": "Advanced" }, "respawnSpectateOffToggle": { "category": "Advanced" } } } }
+    },
+    "tMusicPlayer": { "displayName": "tMusic Player", "configs": { "TMPConfig": { "category": "Interface", "include": ["*"], "exclude": ["ResetPanels", "EnableDebugMode"] } } },
+    "Wikithis": { "displayName": "Wikithis", "configs": { "WikithisConfig": { "category": "Interface", "include": ["*"] } } },
+    "WingSlotExtra": { "displayName": "Wing Slot Extra", "configs": { "WingSlotConfig": { "category": "Interface", "include": ["SlotsNextToAccessories", "SlotsAlongAccessories"] } } },
+    "SharedMap": { "displayName": "Shared Map", "configs": { "ClientConfig": { "category": "Interface", "include": ["*"], "set": { "displaynotifs": { "label": "Display notifications" } } } } },
+    "AutoTrash": { "displayName": "Auto Trash", "configs": { "AutoTrashClientConfig": { "category": "Interface", "include": ["SlotPositionX", "SlotPositionY"] } } },
+    "OreExcavator": {
+      "displayName": "Ore Excavator",
+      "configs": {
+        "OreExcavatorConfig_Client": {
+          "category": "Interface",
+          "include": ["showCursorTooltips", "showItemTooltips", "reducedEffects"],
+          "set": { "showCursorTooltips": { "label": "Show cursor tooltips" }, "showItemTooltips": { "label": "Show item tooltips" }, "reducedEffects": { "category": "Graphics", "label": "Reduced effects" } }
+        }
+      }
+    },
+    "HelpfulHotkeys": {
+      "displayName": "Helpful Hotkeys",
+      "configs": { "HelpfulHotkeysClientConfig": { "category": "Advanced", "include": ["*"], "exclude": ["ShowDeveloperInfoQueryModOrigin"], "set": { "ShowSmartQuickStackToChests": { "category": "Interface" } } } }
+    },
+    "BetterAutosave": {
+      "displayName": "Better Autosave",
+      "configs": { "BClientConfig": { "category": "Advanced", "include": ["*"] } }
+    },
+    "WorldGenPreviewer": { "displayName": "World Gen Previewer", "configs": { "Config": { "category": "Advanced", "include": ["*"] } } },
+    "TerrariaAmbience": {
+      "displayName": "Terraria Ambience",
+      "configs": {
+        "UIConfig": { "category": "Interface", "include": ["*"] },
+        "FootstepsConfig": { "category": "Audio", "include": ["*"] },
+        "AmbientConfig": { "category": "Audio", "include": ["*"], "exclude": ["debugInterface"], "set": { "showInfoAndWarnings": { "category": "Interface" } } },
+        "AudioConfig": { "category": "Audio", "include": ["*"], "set": { "audioFiltersRefreshTime": { "category": "Advanced" } } },
+        "InventorySoundsConfig": { "category": "Audio", "include": ["*"] }
+      }
+    },
+    "TerrariaAmbienceAPI": {
+      "displayName": "Terraria Ambience API",
+      "configs": { "PlayerConfig": { "category": "Audio", "include": ["player_FadeAmbienceOnFocusLost"] } }
+    }
+  }
+}

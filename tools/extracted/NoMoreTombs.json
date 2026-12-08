@@ -1,0 +1,179 @@
+{
+  "mod": "NoMoreTombs",
+  "version": "2.1",
+  "tmlVersion": "2024.4.3.2",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2835407664\\2024.4\\NoMoreTombs.tmod",
+  "configs": [
+    {
+      "type": "Configuration",
+      "fullName": "NoMoreTombs.Configuration",
+      "scope": "ServerSide",
+      "fileName": "NoMoreTombs_Configuration.json",
+      "displayName": "Configuration",
+      "members": [
+        {
+          "name": "NoTombstones",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelArgsAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelArgsAttribute",
+              "ctorArgs": [
+                [
+                  "$Disable Tombstones"
+                ]
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipArgsAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipArgsAttribute",
+              "ctorArgs": [
+                [
+                  "$Prevents tombstones from being spawned when you die\nDefaults to true"
+                ]
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "No Tombstones",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "NoDeathMessage",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelArgsAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelArgsAttribute",
+              "ctorArgs": [
+                [
+                  "$Disable Death Message"
+                ]
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipArgsAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipArgsAttribute",
+              "ctorArgs": [
+                [
+                  "$Prevents death messages from being shown when you die\nDefaults to false"
+                ]
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "No Death Message",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "TownNPCTombs",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelArgsAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelArgsAttribute",
+              "ctorArgs": [
+                [
+                  "$Enable Tombs From Town NPC Deaths"
+                ]
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipArgsAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipArgsAttribute",
+              "ctorArgs": [
+                [
+                  "$Allows town NPCs to drop tombstones when they die while the player is on any difficulty\nDefaults to false"
+                ]
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Town NPC Tombs",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "NoTownNPCTombs",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelArgsAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelArgsAttribute",
+              "ctorArgs": [
+                [
+                  "$Disable Tombs From Town NPC Deaths in Hardcore"
+                ]
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipArgsAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipArgsAttribute",
+              "ctorArgs": [
+                [
+                  "$Disables town NPCs dropping tombstones when they die while the player is on hardcore mode\nTakes precedense over the previous setting\nDefaults to false"
+                ]
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "No Town NPC Tombs",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

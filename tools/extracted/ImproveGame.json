@@ -1,0 +1,4878 @@
+{
+  "mod": "ImproveGame",
+  "version": "1.8.3",
+  "tmlVersion": "2026.10.3.1",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2797518634\\2026.10\\ImproveGame.tmod",
+  "configs": [
+    {
+      "type": "AvailableModItemConfigs",
+      "fullName": "ImproveGame.Common.Configs.AvailableModItemConfigs",
+      "scope": "ServerSide",
+      "fileName": "ImproveGame_AvailableModItemConfigs.json",
+      "displayName": "Mod Item Config",
+      "members": [
+        {
+          "name": "AvailableMagickWand",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/MagickWand] Wand of Blasts Usable",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        },
+        {
+          "name": "AvailableSpaceWand",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/SpaceWand] Wand of Space Usable",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        },
+        {
+          "name": "AvailableStarburstWand",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/StarburstWand] Wand of Starblasts Usable",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        },
+        {
+          "name": "AvailableWallPlace",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/WallPlace] Wand of Technology Usable",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        },
+        {
+          "name": "AvailableCreateWand",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/CreateWand] Wand of Architecture Usable",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        },
+        {
+          "name": "AvailableLiquidWand",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/LiquidWand] Wand of Liquids Usable",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        },
+        {
+          "name": "AvailableLiquidWandAdvanced",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/LiquidWandAdvanced] Ultimate Wand of Liquids Usable",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        },
+        {
+          "name": "AvailablePotionBag",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/PotionBag] Potion Bag Usable",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        },
+        {
+          "name": "AvailableBannerChest",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/BannerChest] Banner Box Usable",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        },
+        {
+          "name": "AvailableAutofisher",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/Autofisher] Fishing Machine Usable",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        },
+        {
+          "name": "AvailablePaintWand",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/PaintWand] Wand of Painting Usable",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        },
+        {
+          "name": "AvailableConstructWand",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/ConstructWand] Wand of Construction Usable",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        },
+        {
+          "name": "AvailableMoveChest",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/MoveChest] Wand of Void Usable",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        },
+        {
+          "name": "AvailableCoinOne",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/CoinOne] Lucky Coin Obtainable",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        },
+        {
+          "name": "AvailableExtremeStorage",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/ExtremeStorage] Storage Manager Usable",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        },
+        {
+          "name": "AvailableDetectorDrone",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/DetectorDrone] Explorer Drone Usable",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        },
+        {
+          "name": "AvailableBaitSupplier",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/BaitSupplier] Bait Chamber Usable",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        },
+        {
+          "name": "AvailableActuationRodMkII",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/ActuationRodMkII] Ultimate Wand of Actuation Usable",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        },
+        {
+          "name": "AvailableShimmerBucket",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/ShimmerBucket] Shimmer Bucket Usable",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 1
+          }
+        }
+      ]
+    },
+    {
+      "type": "ImproveConfigs",
+      "fullName": "ImproveGame.Common.Configs.ImproveConfigs",
+      "scope": "ServerSide",
+      "fileName": "ImproveGame_ImproveConfigs.json",
+      "displayName": "Main Config",
+      "members": [
+        {
+          "name": "OtherFunctions",
+          "kind": "field",
+          "clrType": "System.Object",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Others"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "ImproveGame.Common.Configs.Elements.OtherFunctionsElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Non-configurable Functions",
+          "tooltip": "Displaying detailed item drop of a grab bag while clicking the \"Display grab bag loot\" keybind.\nA hotkey to swap the hotbar with the second row of inventory.\nA filter panel which opens when the icon of Lifeform Analyzer is clicked.\nChest items inspection when the cursor is hovered on it and Alt is pressed.\nTooltip simplification ('favorite' tooltip removal, detailed tooltip in vanity slots).\nIncreased using speed of and enabled auto-use for Life Crystal, Mana Crystal and Life Fruit.\nMiddle clicking mount items will toggle the mounts.\nAll hair styles can be chosen upon character creation.\nTeleportation rod hotkey. Uses Rod of Discord or Rod of Harmony in any inventory, prioritize RoH.\nHome-returning hotkey. Uses any infinite home-returning item in any inventory, prioritize Potion of Return.\nAmmo can be used from the Big Backpack",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[centeritem/h4:HandOfCreation] Others"
+        },
+        {
+          "name": "OpenConfig",
+          "kind": "field",
+          "clrType": "System.Object",
+          "attributes": [
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "ImproveGame.Common.Configs.Elements.OpenConfigElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Open Configuration File",
+          "tooltip": "Any config will only appear in the file after being modified.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "OpenFaq",
+          "kind": "field",
+          "clrType": "System.Object",
+          "attributes": [
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "ImproveGame.Common.Configs.Elements.FaqElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Frequently Asked Questions",
+          "tooltip": "It is highly recommended to take a look at this webpage whenever you encounter\nany problems, as it includes solutions to the following questions:\n- How to hide infinite buffs?\n- How to disable auto-deposit for money?\n- How to hide the buff icons on the player's head?",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ILoveBalance",
+          "kind": "field",
+          "clrType": "System.Object",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Presets"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "ImproveGame.Common.Configs.Elements.ILoveBalanceElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "I LOVE Balance",
+          "tooltip": "If you want a more vanilla-based gameplay experience, this preset will be your best choice\nIn this preset, you will keep the buffs on death instead of having infinite buffs\nMost functions are adjusted to a relatively balanced level\nto let you have a decent gameplay while enjoying a vanilla-like difficulty\n(Use this mod's items at your own consideration, as some of them might be IMBA)\n(You can still make adjustments after choosing a preset)",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[centeritem:ImproveGame/PaintWand] Presets"
+        },
+        {
+          "name": "FukMeCalamity",
+          "kind": "field",
+          "clrType": "System.Object",
+          "attributes": [
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "ImproveGame.Common.Configs.Elements.FukMeCalamityElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "tIMBALoader",
+          "tooltip": "This preset includes most convenient features that significantly reduce most repetitive work\nIf you are playing Calamity's Revengeance Mode or Fargo's Souls's Eternity Mode, this would be a nice option\nMost configurations are quality of life, to make the gameplay focus more on progressing and defeating bosses\n(You can still make adjustments after choosing a preset)",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "AllOff",
+          "kind": "field",
+          "clrType": "System.Object",
+          "attributes": [
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "ImproveGame.Common.Configs.Elements.AllOffElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Turn Them OFF",
+          "tooltip": "Restores (almost) all configurations to vanilla state, play vanilla Terraria",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ItemMaxStack",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Item"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                9999
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                2147483647
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:9] Max Stack",
+          "tooltip": "Sets the max stack size for items\nThe max stack size for coins cannot be changed",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[centeritem/h4:LifeCrystal] Item Config"
+        },
+        {
+          "name": "QuestFishStack",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:Clownfish] Stackable Quest Fishes",
+          "tooltip": "Quest fishes will be stackable, and can be fished or picked up even if the same fish is in the inventory.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SuperVault",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:3813] Big Backpack",
+          "tooltip": "A separate inventory with 100 slots which can be used in crafting\nHas 'auto pickup' and 'smart pickup' features\nPlease assign a hotkey in Settings → Controls → scroll down and find 'Big Backpack'",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SuperVoidVault",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:4131] Auto Pickup for Personal Storage",
+          "tooltip": "Allows other portable storages to automatically store collected items once the player's inventory is full\nPriority: Piggy Bank → Safe → Defender's Forge → Void Vault",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SmartVoidVault",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:4076] Smart Pickup for Personal Storage",
+          "tooltip": "If some items are already in your Void Vault, the items will be picked from your inventory into the Void Vault",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "GrabDistance",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                75
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:5010] Increase Item Pickup Range (measured in blocks)",
+          "tooltip": "Increases the pickup range for items. Pickup speed will also be increased",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ExtraToolSpeed",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.125
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "ImproveGame.Common.Configs.Round4FloatElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:4056] Tool Speed Multiplier",
+          "tooltip": "Setting it to 0 disables the config. The higher the value, the faster the speed. This will not affect the attack speed or dps.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ModifyPlayerPlaceSpeed",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:2214] Increase Tile Placement Speed",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ModifyPlayerTileRange",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                20
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                2
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:2215] Increase Tile Placement Range",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "TileSpeed_Blacklist",
+          "kind": "field",
+          "clrType": "System.Collections.Generic.List`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+          "attributes": [],
+          "label": "[centeritem:1448] Blacklist of Tile Placing Boost",
+          "tooltip": "Tile's placing speed and range won't be boosted if its name contains any of the following texts\nCase-insensitive",
+          "initializer": {
+            "kind": "complex"
+          }
+        },
+        {
+          "name": "NoConsume_SummonItem",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:560] Non-Consumable Summon Items",
+          "tooltip": "Only for vanilla boss and event summon items",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "NoConsume_Ammo",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:3104] Infinite Ammo",
+          "tooltip": "Ammo in a stack of 3996 or more will not be consumed",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "NoConsume_Projectile",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:42] Infinite Thrown Weapons",
+          "tooltip": "Thrown weapons in a stack of 3996 or more will not be consumed",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "NoConsume_Wire",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:530] Infinite Wire",
+          "tooltip": "Wire in a stack of 3996 or more will not be consumed",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ImprovePrefix",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:1551] Retrospective Reforging",
+          "tooltip": "Prefixes which have been already rolled can be applied manually",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MiddleEnableBank",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:87] Middle Click to Open Personal Inventories",
+          "tooltip": "When you middle click a personal storage item in your inventory,\nit will open the corresponding inventory\nAlso disables the distance limit of portable storages",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "FasterExtractinator",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ChlorophyteExtractinator] Fast Extractinator",
+          "tooltip": "Greatly increases the extracting speed of the Extractinator",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BedEverywhere",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:Bed] Unlimited Bed Respawn",
+          "tooltip": "Beds can set respawn points in any condition, regardless of housing requirements.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "NoSleepRestrictions",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:Bed] Unconditional Sleeping",
+          "tooltip": "Sleeping accelerates time in any condition",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BedTimeRate",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                5,
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:Bed] Sleeping Time Rate",
+          "tooltip": "Allows you to change how fast time goes while sleeping, 5 times by default.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "PylonPlaceNoRestriction",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "PylonMechanics"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:TeleportationPylonPurity] Unlimited Pylon Placement",
+          "tooltip": "Place any number of pylons anywhere",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[centeritem:4951] Pylon Restrictions"
+        },
+        {
+          "name": "PylonTeleNoNear",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:TeleportationPylonUnderground] Global Pylon Teleportation",
+          "tooltip": "Teleport to Pylons from anywhere",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "PylonTeleNoNPC",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:TeleportationPylonHallow] NPC-less Pylon Teleportation",
+          "tooltip": "Teleport to pylons even if there's no town NPC beside",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "PylonTeleNoDanger",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:TeleportationPylonJungle] Danger-independent Pylon Teleportation",
+          "tooltip": "Teleport to pylons even when a boss is alive",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "PylonTeleNoBiome",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:TeleportationPylonMushroom] Biome-independent Pylon Teleportation",
+          "tooltip": "'Because I said so!'",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "PortableCraftingStation",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "ItemEffect"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:WorkBench] Portable Crafting Stations",
+          "tooltip": "Crafting stations in your inventory and personal storages will function as if they are placed\nE.g., if you have a Furnace in your inventory, you'll be able to craft ores into bars anywhere\nWater Bucket is considered as a source of water, same for Lava and Honey Buckets",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[centeritem/h4:RedPotion] Item Effects"
+        },
+        {
+          "name": "NoPlace_BUFFTile",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:3198] Portable Buff Stations",
+          "tooltip": "Vanilla buff stations in any of your inventories provide you with their buffs",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "NoPlace_BUFFTile_Banner",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:2901] Portable Banners",
+          "tooltip": "Any enemy banners in any of your inventories provide you with their buffs",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "NoConsume_Potion",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:227] Infinite Potions",
+          "tooltip": "Potions in your inventory or personal storages (Piggy Bank, Safe, etc.)\nin a stack of a set number or more than it are no longer consumed and will grant you infinite buffs\nRequirement is in the next config",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "NoConsume_PotionRequirement",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DisplayConditionAttribute",
+              "fullName": "ImproveGame.UI.ModernConfig.DisplayConditionAttribute",
+              "ctorArgs": [
+                "ImproveConfigs",
+                "NoConsume_Potion"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                30
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                10,
+                300
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:TeleportationPotion] Infinite Potion Requirement",
+          "tooltip": "Only potion stacks of this number or more than it will grant you infinite buff\nRange: 10~999",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "InfiniteRedPotion",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:RedPotion] Red Potion Extension",
+          "tooltip": "If in a \"Get fixed boi\" or \"For the worthy\" world,\nyou may use all potion ingredients to craft the Red Potion.\nInifite Red Potion will provide all its buffs.\nHowever, it cannot be put into the Potion Bag.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "RedPotionEverywhere",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DisplayConditionAttribute",
+              "fullName": "ImproveGame.UI.ModernConfig.DisplayConditionAttribute",
+              "ctorArgs": [
+                "ImproveConfigs",
+                "InfiniteRedPotion"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:RedPotion] Unlimited Red Potion Extension",
+          "tooltip": "Unlocks the Red Potion Extension for all kinds of worlds\ninstead of only \"Get fixed boi\" and \"For the worthy\".",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "RedPotionRequirement",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                30
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                10,
+                300
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DisplayConditionAttribute",
+              "fullName": "ImproveGame.UI.ModernConfig.DisplayConditionAttribute",
+              "ctorArgs": [
+                "ImproveConfigs",
+                "InfiniteRedPotion"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:RedPotion] Infinite Red Potion Requirement",
+          "tooltip": "Requires the Red Potion Extension to be enabled.\nSets the stack requirement of Infinite Potion specifically for the Red Potion.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "TownNPCHome",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "NPC"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:MusicBoxTownDay] Teleport NPCs Home",
+          "tooltip": "Right-clicking the \"Housing\" button will teleport all town NPCs home.\nOnce a town NPC's home is changed, it will be teleported to it immediately.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[centeritem:4382] NPC Config"
+        },
+        {
+          "name": "TownNPCGetTFIntoHouse",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:MusicBoxTownDay] Town NPC Spawn Mechanics Improvement",
+          "tooltip": "When the spawn conditions of unsaved Goblin Tinkerer, Tavernkeep, Wizard, Mechanic or Tax Collector are met,\nthey don't need to be saved, and will be able to spawn if there are valid houses. They will be considered as saved once they spawn\nStylist will be able to spawn if any vanilla pre-hardmode boss is downed\nTown NPCs will spawn at nighttime",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "NPCLiveInEvil",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:MusicBoxTownNight] Town NPCs Can Live in Evil Biomes",
+          "tooltip": "Town NPCs can live in the Corruption and the Crimson",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "TownNPCSpawnSpeed",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:4910] Town NPC Spawn Rate Multiplier",
+          "tooltip": "Disable this modification by setting the value to 1",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "NoCD_FishermanQuest",
+          "kind": "field",
+          "clrType": "ImproveGame.Common.GlobalNPCs.FishQuestResetType",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "ImproveGame.Common.GlobalNPCs.FishQuestResetType",
+                  "name": "NotResetFish",
+                  "value": 1
+                }
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Disabled",
+              "value": 0
+            },
+            {
+              "name": "NotResetFish",
+              "value": 1
+            },
+            {
+              "name": "ResetFish",
+              "value": 2
+            }
+          ],
+          "enumAsString": false,
+          "label": "[centeritem:4608] Instant Refresh Angler's Quests",
+          "tooltip": "Refresh quests immediately when you turn in quest fish. You can choose whether to reset the quest fish as well",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "NPCCoinDropRate",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                25
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:73] Enemy Money Drop Multiplier",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ModifyNPCHappiness",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:LifeCrystal] Fixed NPC Happiness",
+          "tooltip": "Fix NPC Price Modifier ('happiness') to a set value",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "NPCHappiness",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DisplayConditionAttribute",
+              "fullName": "ImproveGame.UI.ModernConfig.DisplayConditionAttribute",
+              "ctorArgs": [
+                "ImproveConfigs",
+                "ModifyNPCHappiness"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                75
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                75,
+                150
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:LifeCrystal] NPC Price Modifier (%)",
+          "tooltip": "The smaller the value set, the 'happier' NPCs are, the cheaper it is to buy items from NPCs, and the higher the price of items sold to NPCs.\nNPCs always sell pylon when the value is at or below 90",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SlimeExDrop",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:11] Guaranteed Slime Item Drops",
+          "tooltip": "Slimes are guaranteed to contain a random item\nFollows vanilla drop rate if the config is off",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "LavalessLavaSlime",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:LavaSlimeBanner] 熔岩史莱姆/地狱蝙蝠不生成熔岩",
+          "tooltip": "Killing Lava Slime no longer spawns lava in Expert or Master modes\n在GFB种子里，地狱蝙蝠和熔岩蝙蝠被击杀时不再会生成熔岩",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "TravellingMerchantStay",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:2222] The Travelling Merchant Doesn't Depart",
+          "tooltip": "The Travelling Merchant will not depart unless he has been killed",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "TravellingMerchantRefresh",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:PeddlersSatchel] Refreshable Travelling Merchant's Shop",
+          "tooltip": "Adds a Refresh button for the Travelling Merchant which lets you manually refresh the goods",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "QuickNurse",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:AdhesiveBandage] Emergency Treatment",
+          "tooltip": "The Nurse will heal you once you right click to talk to her\nMoney cost will be displayed above the player",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BestiaryQuickUnlock",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:DontHurtCrittersBook] Lesson Learned",
+          "tooltip": "As long as a creature's bestiary is unlocked, its bestiary will be completely unlocked regardless of the kill count",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BannerRequirement",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0.1,
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.05
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "ImproveGame.Common.Configs.Round4FloatElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:2990] Number of Kills to Obtain a Banner",
+          "tooltip": "Adjusts number of kills to obtain a banner. The smaller the multiplier, the fewer kills you need to get a banner\nFor example, when the multiplier is set to 0.1(10%), killing 5 Blue Slimes will give you a Blue Slime Banner instead of 50\nLikewise, when the multiplier is set to 10(1000%), killing 500 Blue Slimes will gives you a Blue Slime Banner instead of 50",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ExtraPlayerBuffSlots",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "GameMechanics"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                99
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                99
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                11
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:3000] Extra Buff Slots",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[centeritem:1344] Game Mechanics"
+        },
+        {
+          "name": "AlchemyGrassGrowsFaster",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:313] Accelerate Herb Growth",
+          "tooltip": "Makes all the herbs grow faster",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "AlchemyGrassAlwaysBlooms",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:316] Herbs Can Bloom in Any Condition",
+          "tooltip": "Makes all the herbs able to bloom and to drop seeds in any condition",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "PumpkinGrowsFaster",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:1725] Accelerate Pumpkin Growth",
+          "tooltip": "Makes all the pumpkins grow faster",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "LifeFruitGrowsFaster",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:1291] Accelerate Life Fruit Growth",
+          "tooltip": "Makes all the Life Fruit grow faster",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "LifeFruitLimit",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                -1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                60
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:1291] Life Fruit Limit Adjustment",
+          "tooltip": "Adjusts the range of Life Fruit to detect nearby fruit\nSet this to -1 to use vanilla values（one every 60（Classic）/ 50（Expert）tiles）\nPlease do mind that Expert Mode and above will use the set value -10",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "StaffOfRegenerationAutomaticPlanting",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:213] Staff/Axe of Regrowth Auto-Plant",
+          "tooltip": "Automatically plants the gathered herb when using the Staff/Axe of Regrowth",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "NoBiomeSpread",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:Sunflower] Stop The Evil Biomes and The Hallow Biome From Spreading",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "RespawnWithFullHP",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:LifeCrystal] Respawn With Full HP",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DontDeleteBuff",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:FlaskofNanites] Keep Buffs After Death",
+          "tooltip": "Make all the buffs stay active after death",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "JourneyResearch",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:GoldBunny] Auto Research",
+          "tooltip": "In Journey mode, items in sufficient stack number and marked as favorite will be automatically researched\nThis function will not consume the items",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BanDamageVar",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:6] Disable Damage Spread",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "NoLakeSizePenalty",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:FishingPotion] No Pool Size Penalty",
+          "tooltip": "All fishing pools will be deemed as full.\nThis disables fishing power reduction due to pool size for fishing in small pools \nYou can even fish with 2 blocks of water.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ResurrectionTimeShortened",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:3232] Faster Respawn",
+          "tooltip": "Example: 25 means reduces respawn time by 25%",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BOSSBattleResurrectionTimeShortened",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:3232] Faster Respawn in Boss Fights",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BanTombstone",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:3230] Disable Tombstone Spawns",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "LongerExpertDebuff",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:DemonHeart] Expert Debuff Duration",
+          "tooltip": "Toggles longer debuff duration in Expert/Master mode.\nClassic mode duration will be used if this is off.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "LightNotBlocked",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:UltrabrightTorch] Tiles Not Blocking Lights",
+          "tooltip": "Whether lights ignore tiles\nFollows vanilla behavior when off",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BombsNotDamage",
+          "kind": "field",
+          "clrType": "ImproveGame.Common.GlobalProjectiles.BombsNotDamageType",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "ImproveGame.Common.GlobalProjectiles.BombsNotDamageType",
+                  "name": "Disabled",
+                  "value": 0
+                }
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Disabled",
+              "value": 0
+            },
+            {
+              "name": "Item",
+              "value": 1
+            },
+            {
+              "name": "ItemAndRocket",
+              "value": 2
+            }
+          ],
+          "enumAsString": false,
+          "label": "[centeritem:TNTBarrel] Non-Damaging Explosives",
+          "tooltip": "Disables tile-breaking items' damage\nOnly affects explosives that break tiles. Grenades, rockets that don't break tiles, etc. are not affected",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DisableNonPlayerBombsExplosions",
+          "kind": "field",
+          "clrType": "ImproveGame.Common.GlobalProjectiles.DisableNonPlayerBombsExplosionsType",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "ImproveGame.Common.GlobalProjectiles.DisableNonPlayerBombsExplosionsType",
+                  "name": "Disabled",
+                  "value": 0
+                }
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Disabled",
+              "value": 0
+            },
+            {
+              "name": "FTW",
+              "value": 1
+            },
+            {
+              "name": "FTWAndExplosives",
+              "value": 2
+            }
+          ],
+          "enumAsString": false,
+          "label": "[centeritem:TNTBarrel] Non-player Explosives Don't Destroy Tiles",
+          "tooltip": "Prevent various occasions of accidental tile destruction",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "AmmoChain",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/AmmoChainItem] Ammo Chain",
+          "tooltip": "Let weapons pick ammos in a specific sequence\nOpens from the Control Panel",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SimpleVeinMining",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:IronPickaxe] Simple Vein Mining",
+          "tooltip": "Basic vein mining function. Simply mine with a pickaxe to use.\nDoes not have blacklist/whitelist functions and does not support further adjustments.\nIf you have such needs, it is recommended to use Ore Excavator or Basic Automated Mining.\nIf one of the above two mods is loaded, this function will take no effect.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DisableVeinMiningPopup",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DisplayConditionAttribute",
+              "fullName": "ImproveGame.UI.ModernConfig.DisplayConditionAttribute",
+              "ctorArgs": [
+                "ImproveConfigs",
+                "SimpleVeinMining"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:IronPickaxe] Disable Vein Mining Popup",
+          "tooltip": "Disable the annoying popup for good",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "TreeGrowFaster",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Tree"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:1182] Trees Grow Rapidly & Ignore Layer Conditions",
+          "tooltip": "Trees growing speed is multiplied by 5\nGem trees can grow on the surface, and regular trees can grow underground\nWill not affect the natural generation speed of Jungle Trees or Giant Glowing Mushrooms",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[centeritem/h4:27] Tree Config"
+        },
+        {
+          "name": "ShakeTreeFruit",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:4009] Guaranteed Fruit Drop From Tree Shake",
+          "tooltip": "Greatly increases drop rate of fruit (drop rates of other items are not affected)\nIf it seems doing nothing, please check Terraria Wiki for the conditions",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "GemTreeAlwaysDropGem",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:3649] Gem Trees Always Drop Gems",
+          "tooltip": "Every part of a gem tree will drop gems or gemcorns",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MostTreeMin",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                80
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                5
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:9] Minimum Regular Tree Height",
+          "tooltip": "Default: 7",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MostTreeMax",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                80
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                16
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:9] Maximum Regular Tree Height",
+          "tooltip": "Default: 12",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "PalmTreeMin",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                80
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                10
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:2504] Minimum Palm Tree Height",
+          "tooltip": "Default: 10",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "PalmTreeMax",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                80
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                20
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:2504] Maximum Palm Tree Height",
+          "tooltip": "Default: 20",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "GemTreeMin",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                80
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                7
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:4856] Minimum Gem Tree Height",
+          "tooltip": "Default: 7",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "GemTreeMax",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                80
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                12
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:4856] Maximum Gem Tree Height",
+          "tooltip": "Default: 12",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ShareCraftingStation",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Together"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:WorkBench] Shared Portable Crafting Stations",
+          "tooltip": "Players in the same team will share their portable crafting stations\nE.g., if a player on your team has a Workbench, you will not need to have a Workbench to craft a Chair\nRequires 'Portable Crafting Stations' to be on\nMay cause lagging if there are too many players (>100)",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[centeritem/h2:GolfCupFlagRed] Better Together"
+        },
+        {
+          "name": "ShareInfBuffs",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:227] Shared Infinite Buffs",
+          "tooltip": "Players in the same team will share their infinite buffs, including banner buffs\nE.g., if a player on your team has a Slice of Cake, you will be granted the Sugar Rush buff without having to take one\nRequires at least one infinite buffs configuration to be on\nMay cause lagging if there are too many players (>100)",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ShareRange",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                -1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                -1,
+                2000
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:WorldGlobe] Range of Shared Effects (in tiles)",
+          "tooltip": "Only teammates within this range will share the shared effects\n-1 by default, which means infinite range",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "TeamAutoJoin",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:TeamBlockRed] Automatically Join Red Team",
+          "tooltip": "Newly joined players will automatically join the red team in multiplayer mode",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BedOnlyOne",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:Bed] One Sleeps For All",
+          "tooltip": "One sleeping player is enough to accelerate time in multiplayer.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "NoConditionTP",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:WormholePotion] Unconditional Team Teleportation",
+          "tooltip": "Players can teleport to teammates without the need of a Wormhole Potion, even if it's in inventory",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "OnlyHost",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Server"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:2203] Only The Host Can Change The Mod Configs (does not work with port forwarding)",
+          "tooltip": "Does nothing in singleplayer mode\nAfter enabled, only the host (IP: 127.0.0.1) can change the mod configs\nOnly the host can toggle this on/off\nIf the server runs with port forwarding, please use the function below",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[centeritem:ImproveGame/CreateWand] Mod Config"
+        },
+        {
+          "name": "OnlyHostByPassword",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:2203] Only The Verified Player(s) Can Change The Mod Configs",
+          "tooltip": "Does nothing in singleplayer mode, reloading is required. After enabled, only the verified player(s) can change the mod configs\nWhile starting the server, a random 8-digit password will be sent in the server console. The server console can query the password by typing qotpassword.\nPlayers can type /qotpassword <password> to verify themselves. If the password is correct, the player will be able to change mod configs\nEffective to servers with port forwarding, as the IP verification does not work",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SpawnRateMaxValue",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                50
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                4,
+                100
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:2649] Max Enemy Spawn Rate Multiplier",
+          "tooltip": "Allows players to adjust the maximum spawn rate of enemies\nNotification:\nThis panel only appears when you have the infinite buff stations/potions combination of\n[Sun Flower][Peace Candle][Calm Potion][Water Candle] and [Battle Potion]\nIf you don't want players in a server to raise the enemy spawn rate too high, you may use this function",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SpawnRateMinValue",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "ImproveGame.Common.Configs.Round4FloatElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:2649] Min Enemy Spawn Rate Multiplier",
+          "tooltip": "Allows players to adjust the minimum spawn rate of enemies\nNotification:\nThis panel only appears when you have the infinite buff stations/potions combination of\n[Sun Flower][Peace Candle][Calm Potion][Water Candle] and [Battle Potion]\nIf you don't want players in a server to raise the enemy spawn rate too low, you may use this function",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "EmptyAutofisher",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/Autofisher] Bait Insufficient Warning",
+          "tooltip": "If a Fishing Machine runs out of bait, a message will be displayed: \n“\\\"The Fishing Machine at [horizontal position, depth] has no bait\\\"",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ExStorageSearchDistance",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                11
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                5,
+                60
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/ExtremeStorage] Storage Manager Chest Detection Range",
+          "tooltip": "Changes how far the Storage Manager searches for chests.\nIn multiplayer, the more chests managed, the higher network load is.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ICanSeeForeverAllBag",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:GoodieBag] Grab Bag Details Show Hidden Drop Rules",
+          "tooltip": "When disabled, the drop rule code determines whether to hide.\nWhen enabled, hidden rules are always displayed.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "WorldFeaturePanel",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:WorldGlobe] World Feature Panel",
+          "tooltip": "Opens from the Control Panel\nToggles holiday and secret seed features",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "WeatherControl",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/WeatherBook] Weather Control",
+          "tooltip": "Alters wind direction, moon phase, rain,\nas well as time after defeating Wall of Flesh\nUnlocks via Book of Weather, opens from the Control Panel\nAvailability changes per world",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "QuickShimmer",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/ShellShipInBottle_Shimmered] Quick Shimmer",
+          "tooltip": "Allow you to use shimmer transmutations in inventory\nUnlocks via Shimmer ship in bottle, opens from the Control Panel\nAvailability changes per world",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MinimapMark",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:WorldGlobe] Structure Markers",
+          "tooltip": "Allows the use of 'Locators' to mark following structures on map:\nThe Aether, Dungeon, Jungle Temple, Floating Islands, Pyramid, Plantera's Bulb and Enchanted Sword Shrines.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "WandMaterialNoConsume",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/SpaceWand] Infinite Wand Placeables",
+          "tooltip": "Tiles and walls in stack over 999 will not be consumed if placed by Wand of Space/Technology/Construction.\nWorkbenches, tables, beds, etc. will not be consumed in stack over 99.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DummyCustomAIStyleAllowed",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/Dummy] Allow Custom Dummy Mimic NPC Behavior In Multiplayer",
+          "tooltip": "When enabled, in multiplayer, anyone can customize Dummy to mimic NPC behavior.\nGiven the potential for dummies to become server-crashing or cheating tools, please consider this option carefully.",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "type": "UIConfigs",
+      "fullName": "ImproveGame.Common.Configs.UIConfigs",
+      "scope": "ClientSide",
+      "fileName": "ImproveGame_UIConfigs.json",
+      "displayName": "Personal Config",
+      "members": [
+        {
+          "name": "OpenConfig",
+          "kind": "field",
+          "clrType": "System.Object",
+          "attributes": [
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "ImproveGame.Common.Configs.Elements.OpenUIConfigElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Open Configuration File",
+          "tooltip": "Any config will only appear in the file after being modified.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ResetUIPositionsButton",
+          "kind": "field",
+          "clrType": "System.Object",
+          "attributes": [
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "ImproveGame.Common.Configs.Elements.ResetUIPositionsButton"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Reset UI Position",
+          "tooltip": "Restore all UI positions to default, especially useful when you can't find your Big Backpack UI",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SuicideButton",
+          "kind": "field",
+          "clrType": "System.Object",
+          "attributes": [
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "ImproveGame.Common.Configs.Elements.SuicideButtonElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Kill The Player",
+          "tooltip": "Your character will die after hitting this button, [c/FF4444:think twice before pressing it].",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ThemeType",
+          "kind": "field",
+          "clrType": "ImproveGame.UIFramework.Common.ThemeType",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "UIHeader"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "ImproveGame.Common.Configs.Elements.ThemeColorElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Blue",
+              "value": 0
+            },
+            {
+              "name": "Stormdark",
+              "value": 1
+            }
+          ],
+          "enumAsString": false,
+          "label": "[qotglyph:12] UI Color Scheme",
+          "tooltip": "Quality of Terraria's UI color scheme.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[centeritem:EchoMonolith] UI Settings"
+        },
+        {
+          "name": "GlobeEffect",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:WorldGlobe] Locator Effect",
+          "tooltip": "Turn it off if you don't like it",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ResetNativeUI",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:1544] Reset to Vanilla UI",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "GeneralFontOffsetY",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                7
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "ImproveGame.Common.Configs.FontOffsetPreview"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:1543] UI Normal Font Y Offset",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BigFontOffsetY",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                16
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                20
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "ImproveGame.Common.Configs.BigFontOffsetPreview"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:1543] UI Large Font Y Offset",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "EnableBlur",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:MulticoloredStainedGlass] UI Blur",
+          "tooltip": "Provides a blur effect to QoT UI\nNot under Retro lighting\nTip: Larger \"scale denominator\" works better on high-resolution screens,\nwhich is set by another config option",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SingleBlur",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DisplayConditionAttribute",
+              "fullName": "ImproveGame.UI.ModernConfig.DisplayConditionAttribute",
+              "ctorArgs": [
+                "UIConfigs",
+                "EnableBlur"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:MulticoloredStainedGlass] Individual UI Blur (performance-heavy)",
+          "tooltip": "Individually blurs each UI window, which is prettier, but might pose compatibility issues（如：滤镜消失、发送消息头顶文本偏移等）",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BlurZoomMultiplierDenominator",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                2
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                8
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DisplayConditionAttribute",
+              "fullName": "ImproveGame.UI.ModernConfig.DisplayConditionAttribute",
+              "ctorArgs": [
+                "UIConfigs",
+                "EnableBlur"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:MulticoloredStainedGlass] Blur Scale (higher means lighter performance)",
+          "tooltip": "The higher this value is, the less computing power is required\nIf blur is causing lag, try increasing this value\nThe suggested values are:\n- normal GPU, 4K resolution: 4\n- high-end GPU: 1\n1 means the blurring is based on the original resolution\nIncreasing this value affects the scope of the blur\nYou may want to adjust options below accordingly",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BlurIterationCount",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                2
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DisplayConditionAttribute",
+              "fullName": "ImproveGame.UI.ModernConfig.DisplayConditionAttribute",
+              "ctorArgs": [
+                "UIConfigs",
+                "EnableBlur"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:MulticoloredStainedGlass] Iterations (higher means heavier performance)",
+          "tooltip": "The higher the value is, the more blurred the background is\nIf blur is causing lag, try decreasing this value",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BlurIterationOffsetMultiplier",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                2
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DisplayConditionAttribute",
+              "fullName": "ImproveGame.UI.ModernConfig.DisplayConditionAttribute",
+              "ctorArgs": [
+                "UIConfigs",
+                "EnableBlur"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:MulticoloredStainedGlass] Sampling Offset Coefficient (no performance impact)",
+          "tooltip": "The higher the value is, the more blurred the background is, but stripes might show",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BlurMixingNumber",
+          "kind": "field",
+          "clrType": "ImproveGame.UIFramework.BlurMixingNumber",
+          "attributes": [
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "ImproveGame.UIFramework.BlurMixingNumber",
+                  "name": "Three",
+                  "value": 2
+                }
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DisplayConditionAttribute",
+              "fullName": "ImproveGame.UI.ModernConfig.DisplayConditionAttribute",
+              "ctorArgs": [
+                "UIConfigs",
+                "EnableBlur"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "One",
+              "value": 0
+            },
+            {
+              "name": "Two",
+              "value": 1
+            },
+            {
+              "name": "Three",
+              "value": 2
+            },
+            {
+              "name": "Four",
+              "value": 3
+            },
+            {
+              "name": "Five",
+              "value": 4
+            }
+          ],
+          "enumAsString": false,
+          "label": "[centeritem:MulticoloredStainedGlass] Color Sampling (higher means heavier performance)",
+          "tooltip": "The higher the value is, the more colors are sampled for blurring",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ShowMoreData",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "GameHeader"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:1344] Display Debug Data",
+          "tooltip": "Developer options, not for players\nEnabling will display debugging information",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[centeritem:JimsDrone] Game Settings"
+        },
+        {
+          "name": "ShowShimmerInfo",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:BottomlessShimmerBucket] Show Shimmer Info",
+          "tooltip": "Show what items an item can be shimmered into in the tooltip.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ShowAmmoInfo",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:1302] 显示使用弹药类型",
+          "tooltip": "显示某个物品的所使用或所属弹药类型（如果有）",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ShowModName",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/LiquidWand] Display Which Mod The Items Are From",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "PlyInfo",
+          "kind": "field",
+          "clrType": "ImproveGame.Common.Configs.UIConfigs+PAPDisplayMode",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "ImproveGame.Common.Configs.UIConfigs+PAPDisplayMode",
+                  "name": "AlwaysDisplayed",
+                  "value": 0
+                }
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "AlwaysDisplayed",
+              "value": 0
+            },
+            {
+              "name": "WhenOpeningBackpack",
+              "value": 1
+            },
+            {
+              "name": "NotDisplayed",
+              "value": 2
+            }
+          ],
+          "enumAsString": false,
+          "label": "[centeritem:3124] Player Stats",
+          "tooltip": "A four-leaf clover appears next to the achievement icon",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "QoLAutoTrash",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:348] Auto Trash",
+          "tooltip": "An automatic trash bin.\nItems will be moved to this bin if their type is inside.\nReserves the last 6 trashed items.\nShift+Ctrl+Left-click an item to move it to bin.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "RecipeSearch",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/SearchIcon] Recipe Search",
+          "tooltip": "Shows a search bar when recipe menu is extend",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "KeepFocus",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:TVHeadMask] Keep Game Running When Focus Is Lost",
+          "tooltip": "The game will continue to run even if focus is lost (aka. in background)\ninstead of being paused in single player.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ExplosionEffect",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:TNTBarrel] Wand Explosion Effects",
+          "tooltip": "Toggles the explosion effects of this mod's wands.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "HideNoConsumeBuffs",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:297] Hide Buff Icons of Infinite Potions",
+          "tooltip": "Hide buff icons of infinite potions\nThe effects are still provided by their original buffs, but are not displayed",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "InfernoTransparency",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.3
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.05
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "ImproveGame.Common.Configs.Round4FloatElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:InfernoPotion] Inferno Ring Alpha",
+          "tooltip": "Alpha of Inferno rings in your perspective, 1 is solid and 0 is transparent.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "InvisibleTransparency",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.3
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.05
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "ImproveGame.Common.Configs.Round4FloatElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:InvisibilityPotion] Invisibility Alpha",
+          "tooltip": "Alpha of your character in your perspective while invisible, 1 is solid and 0 is transparent.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MagicMirrorInstantTp",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:MagicMirror] Instant Home-Returning Items",
+          "tooltip": "Home-returning items such as Magic Mirror are instant, delay before teleportation is removed.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "AutoSummon",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:SlimeStaff] Auto Resummoning",
+          "tooltip": "Summons last used minion after respawn\nDisabled if the mod \"Summoners' Association\" is loaded\nSummoners' Association powers finer summon control!",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "RemoveGraveyardVisual",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:RichGravestone2] Remove Graveyard Visual",
+          "tooltip": "Removes the graveyard visual effect. Its functionality as a biome will not be affected",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "RemoveGraveyardMist",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DisplayConditionAttribute",
+              "fullName": "ImproveGame.UI.ModernConfig.DisplayConditionAttribute",
+              "ctorArgs": [
+                "UIConfigs",
+                "RemoveGraveyardVisual"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:RichGravestone2] Remove Graveyard Mist",
+          "tooltip": "Removes the graveyard mist effect. The mist effect can tell if you are in the biome",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "RemoveGraveyardMusic",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DisplayConditionAttribute",
+              "fullName": "ImproveGame.UI.ModernConfig.DisplayConditionAttribute",
+              "ctorArgs": [
+                "UIConfigs",
+                "RemoveGraveyardVisual"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:RichGravestone2] Remove Graveyard Music",
+          "tooltip": "Removes the graveyard background music",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SpelunkerColor",
+          "kind": "field",
+          "clrType": "Microsoft.Xna.Framework.Color",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                "Microsoft.Xna.Framework.Color",
+                "0, 0, 0, 0"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:296] 调整洞穴探险药水高亮",
+          "tooltip": "可以随意调节被高亮矿物的颜色",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "FckKeybindPopup",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Block Keybind Popup",
+          "tooltip": "Stop telling me I have to bind a key I don't want it.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MarkDungeon",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "MinimapHeader"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                1.5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DisplayConditionAttribute",
+              "fullName": "ImproveGame.UI.ModernConfig.DisplayConditionAttribute",
+              "ctorArgs": [
+                "ImproveConfigs",
+                "MinimapMark"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "ImproveGame.Common.Configs.Round4FloatElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/DungeonGlobe] Dungeon Icon Size",
+          "tooltip": "Size of map icons of marked Dungeon, set to 0 to hide",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "[centeritem:WorldGlobe] Map Marker Settings"
+        },
+        {
+          "name": "MarkTemple",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                1.5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DisplayConditionAttribute",
+              "fullName": "ImproveGame.UI.ModernConfig.DisplayConditionAttribute",
+              "ctorArgs": [
+                "ImproveConfigs",
+                "MinimapMark"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "ImproveGame.Common.Configs.Round4FloatElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/TempleGlobe] Jungle Temple Icon Size",
+          "tooltip": "Size of map icons of marked Jungle Temple, set to 0 to hide",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MarkAether",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                1.5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DisplayConditionAttribute",
+              "fullName": "ImproveGame.UI.ModernConfig.DisplayConditionAttribute",
+              "ctorArgs": [
+                "ImproveConfigs",
+                "MinimapMark"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "ImproveGame.Common.Configs.Round4FloatElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/AetherGlobe] Aether Icon Size",
+          "tooltip": "Size of map icons of marked Aether, set to 0 to hide",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MarkFloatingIsland",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.9
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                1.5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DisplayConditionAttribute",
+              "fullName": "ImproveGame.UI.ModernConfig.DisplayConditionAttribute",
+              "ctorArgs": [
+                "ImproveConfigs",
+                "MinimapMark"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "ImproveGame.Common.Configs.Round4FloatElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/FloatingIslandGlobe] Floating Islands Icon Size",
+          "tooltip": "Size of map icons of marked Floating Islands, set to 0 to hide",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MarkPyramid",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                1.5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DisplayConditionAttribute",
+              "fullName": "ImproveGame.UI.ModernConfig.DisplayConditionAttribute",
+              "ctorArgs": [
+                "ImproveConfigs",
+                "MinimapMark"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "ImproveGame.Common.Configs.Round4FloatElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/PyramidGlobe] Pyramid Icon Size",
+          "tooltip": "Size of map icons of marked Pyramids, set to 0 to hide",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MarkPlantera",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.8
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                1.5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DisplayConditionAttribute",
+              "fullName": "ImproveGame.UI.ModernConfig.DisplayConditionAttribute",
+              "ctorArgs": [
+                "ImproveConfigs",
+                "MinimapMark"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "ImproveGame.Common.Configs.Round4FloatElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/PlanteraGlobe] Plantera's Bulb Icon Size",
+          "tooltip": "Size of map icons of marked {$MapObject.PlanterasBulb}, set to 0 to hide",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MarkEnchantedSword",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.8
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                1.5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DisplayConditionAttribute",
+              "fullName": "ImproveGame.UI.ModernConfig.DisplayConditionAttribute",
+              "ctorArgs": [
+                "ImproveConfigs",
+                "MinimapMark"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "ImproveGame.Common.Configs.Round4FloatElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/EnchantedSwordGlobe] Enchanted Sword Icon Size",
+          "tooltip": "Size of map icons of marked {$ItemName.EnchantedSword}, set to 0 to hide",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MarkMarbleCave",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.8
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                1.5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DisplayConditionAttribute",
+              "fullName": "ImproveGame.UI.ModernConfig.DisplayConditionAttribute",
+              "ctorArgs": [
+                "ImproveConfigs",
+                "MinimapMark"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "ImproveGame.Common.Configs.Round4FloatElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/MarbleCaveGlobe] Marble Cave Icon Size",
+          "tooltip": "Size of map icons of marked Marble Caves, set to 0 to hide",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MarkGraniteCave",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.8
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                1.5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DisplayConditionAttribute",
+              "fullName": "ImproveGame.UI.ModernConfig.DisplayConditionAttribute",
+              "ctorArgs": [
+                "ImproveConfigs",
+                "MinimapMark"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "ImproveGame.Common.Configs.Round4FloatElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/GraniteCaveGlobe] Granite Cave Icon Size",
+          "tooltip": "Size of map icons of marked Granite Caves, set to 0 to hide",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MarkHive",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.8
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                1.5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DisplayConditionAttribute",
+              "fullName": "ImproveGame.UI.ModernConfig.DisplayConditionAttribute",
+              "ctorArgs": [
+                "ImproveConfigs",
+                "MinimapMark"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "ImproveGame.Common.Configs.Round4FloatElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/HiveGlobe] 蜂巢图标大小",
+          "tooltip": "在地图上显示的已标记的蜂巢的图标的大小，设为0以隐藏图标",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MarkEmptyAutofisher",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.8
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                1.5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DisplayConditionAttribute",
+              "fullName": "ImproveGame.UI.ModernConfig.DisplayConditionAttribute",
+              "ctorArgs": [
+                "ImproveConfigs",
+                "MinimapMark"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "ImproveGame.Common.Configs.Round4FloatElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[centeritem:ImproveGame/Autofisher] Bait-Lacking Fishing Machine Icon Size",
+          "tooltip": "Size of map icons of bait-lacking Fishing Machines, set to 0 to hide",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "type": "FavoritedConfigs",
+      "fullName": "ImproveGame.Common.Configs.FavoritedSystem.FavoritedConfigs",
+      "scope": "ServerSide",
+      "fileName": "ImproveGame_FavoritedConfigs.json",
+      "displayName": "Favorite Configs",
+      "members": [
+        {
+          "name": "FavoriteIntroduction",
+          "kind": "field",
+          "clrType": "System.Object",
+          "attributes": [
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "ImproveGame.Common.Configs.Elements.LargerPanelElement"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "A page for managing frequently used configs",
+          "tooltip": "<right> any Quality of Terraria config to favorite it\nFavorited configs will be shown in this page for quick access\nBesides, the page shows newly added configs after updates",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

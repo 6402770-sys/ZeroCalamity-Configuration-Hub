@@ -1,0 +1,30 @@
+{
+  "mod": "ShopExpander",
+  "version": "1.8.1",
+  "tmlVersion": "2025.2.3.2",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2828370879\\2025.2\\ShopExpander.tmod",
+  "configs": [
+    {
+      "type": "ShopExpanderConfig",
+      "fullName": "ShopExpander.ShopExpanderConfig",
+      "scope": "ClientSide",
+      "fileName": "ShopExpander_ShopExpanderConfig.json",
+      "displayName": "Shop Expander Config",
+      "members": [
+        {
+          "name": "DisableShopPagingForNPCs",
+          "kind": "field",
+          "clrType": "System.Collections.Generic.List`1[[Terraria.ModLoader.Config.NPCDefinition, tModLoader, Version=1.4.4.9, Culture=neutral, PublicKeyToken=null]]",
+          "attributes": [],
+          "label": "Disable Shop Paging For NPCs",
+          "tooltip": "Add NPCs to this list to disable shop paging for them",
+          "initializer": {
+            "kind": "complex"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

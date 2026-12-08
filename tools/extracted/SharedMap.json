@@ -1,0 +1,328 @@
+{
+  "mod": "SharedMap",
+  "version": "0.1.5.2",
+  "tmlVersion": "2022.9.48.1",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2815010161\\2022.9\\SharedMap.tmod",
+  "configs": [
+    {
+      "type": "ClientConfig",
+      "fullName": "SharedMap.ClientConfig",
+      "scope": "ClientSide",
+      "fileName": "SharedMap_ClientConfig.json",
+      "displayName": null,
+      "members": [
+        {
+          "name": "displaynotifs",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Display Notifications"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Does not silence warnings or errors"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": null,
+          "tooltip": null,
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "type": "ServerConfig",
+      "fullName": "SharedMap.Configs.ServerConfig",
+      "scope": "ServerSide",
+      "fileName": "SharedMap_ServerConfig.json",
+      "displayName": null,
+      "members": [
+        {
+          "name": "autosharesettings",
+          "kind": "field",
+          "clrType": "SharedMap.Configs.ServerConfig+AutoShare",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Autoshare settings"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SeparatePageAttribute",
+              "fullName": "Terraria.ModLoader.Config.SeparatePageAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": null,
+          "tooltip": null,
+          "initializer": {
+            "kind": "complex"
+          },
+          "children": [
+            {
+              "name": "enable",
+              "kind": "field",
+              "clrType": "System.Boolean",
+              "attributes": [
+                {
+                  "type": "LabelAttribute",
+                  "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+                  "ctorArgs": [
+                    "Enable"
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DefaultValueAttribute",
+                  "fullName": "System.ComponentModel.DefaultValueAttribute",
+                  "ctorArgs": [
+                    false
+                  ],
+                  "namedArgs": {}
+                }
+              ],
+              "label": null,
+              "tooltip": null,
+              "initializer": {
+                "kind": "none"
+              }
+            },
+            {
+              "name": "interval",
+              "kind": "field",
+              "clrType": "System.Int32",
+              "attributes": [
+                {
+                  "type": "LabelAttribute",
+                  "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+                  "ctorArgs": [
+                    "Interval"
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "TooltipAttribute",
+                  "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+                  "ctorArgs": [
+                    "The interval (in minutes) that the server will sync all player map data"
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "RangeAttribute",
+                  "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+                  "ctorArgs": [
+                    5,
+                    60
+                  ],
+                  "namedArgs": {}
+                },
+                {
+                  "type": "DefaultValueAttribute",
+                  "fullName": "System.ComponentModel.DefaultValueAttribute",
+                  "ctorArgs": [
+                    15
+                  ],
+                  "namedArgs": {}
+                }
+              ],
+              "label": null,
+              "tooltip": null,
+              "initializer": {
+                "kind": "none"
+              }
+            }
+          ],
+          "objectType": "AutoShare"
+        },
+        {
+          "name": "allowsend",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Allow manual sending"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "If enabled, users will be able to freely share their map data (cooldown permitting)"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": null,
+          "tooltip": null,
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "allowrequest",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Allow manual requesting"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "If enabled, users will be able to freely request map data from others (cooldown permitting)"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": null,
+          "tooltip": null,
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "sharecooldown",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Share cooldown"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "The interval (in minutes) that clients can share their map data"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                60
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": null,
+          "tooltip": null,
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "requestcooldown",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Request cooldown"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "The interval (in minutes) that clients can request map data from others"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                60
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": null,
+          "tooltip": null,
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

@@ -1,0 +1,233 @@
+{
+  "mod": "ParticleLibrary",
+  "version": "3.2.1.0",
+  "tmlVersion": "2026.6.3.6",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2760520795\\2026.6\\ParticleLibrary.tmod",
+  "configs": [
+    {
+      "type": "ParticleLibraryConfig",
+      "fullName": "ParticleLibrary.ParticleLibraryConfig",
+      "scope": "ClientSide",
+      "fileName": "ParticleLibrary_ParticleLibraryConfig.json",
+      "displayName": "Particle Library Config",
+      "members": [
+        {
+          "name": "MaxParticles",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Particles"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                15000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                50000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                1000
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Max Particles",
+          "tooltip": "Maximum normal particles allowed at once.\nNote: Performance is tested with 15,000 as default max.\nNormal particles are typically much less efficient than Quad particles, but they have more overall fidelity.\nGood performance cannot be entirely guaranteed with values above the default amount.\nA value of 0 will disable the system.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Particles"
+        },
+        {
+          "name": "MaxQuadParticles",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                50000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                250000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                1000
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Max Quad Particles",
+          "tooltip": "[c/ff0000:Currently Not Functional]\nMaximum Quad particles allowed at once.\nNote: Performance is tested with 50,000 as default max.\nQuad particles are much more efficient than normal particles, but they have less overall fidelity.\nGood performance cannot be entirely guaranteed with values above the default amount.\nA value of 0 will disable the system.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MaxPointParticles",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                100000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                500000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                1000
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Max Point Particles",
+          "tooltip": "[c/ff0000:Currently Not Functional]\nMaximum Point particles allowed at once.\nNote: Performance is tested with 100,000 as default max.\nPoint particles are much more efficient than normal particles, and more than Quad particles, but they have less overall fidelity.\nGood performance cannot be entirely guaranteed with values above the default amount.\nA value of 0 will disable the system.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ParticleLimit",
+          "kind": "field",
+          "clrType": "ParticleLibrary.ParticleLimit",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "ParticleLibrary.ParticleLimit",
+                  "name": "High",
+                  "value": 3
+                }
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "None",
+              "value": 0
+            },
+            {
+              "name": "Low",
+              "value": 1
+            },
+            {
+              "name": "Medium",
+              "value": 2
+            },
+            {
+              "name": "High",
+              "value": 3
+            },
+            {
+              "name": "Unlimited",
+              "value": 4
+            }
+          ],
+          "enumAsString": false,
+          "label": "Particle Limit",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DebugUI",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Debug"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Debug UI",
+          "tooltip": "[c/ff0000:Currently Not Functional]\nWhether the Debug UI is enabled.\nEmitter debugging is not fully functional.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Debug"
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

@@ -1,0 +1,175 @@
+{
+  "mod": "ExpandedInventory",
+  "version": "0.4.1",
+  "tmlVersion": "2023.9.3.0",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2925134686\\2023.9\\ExpandedInventory.tmod",
+  "configs": [
+    {
+      "type": "EIClientConfig",
+      "fullName": "ExpandedInventory.EIClientConfig",
+      "scope": "ClientSide",
+      "fileName": "ExpandedInventory_EIClientConfig.json",
+      "displayName": "E I Client Config",
+      "members": [
+        {
+          "name": "PositionX",
+          "kind": "property",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                12
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "X position",
+          "tooltip": "X position in percent of screen width.",
+          "initializer": {
+            "kind": "constant",
+            "value": 12
+          }
+        },
+        {
+          "name": "PositionY",
+          "kind": "property",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                28
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Y position",
+          "tooltip": "Y position in percent of screen height.",
+          "initializer": {
+            "kind": "constant",
+            "value": 28
+          }
+        },
+        {
+          "name": "PositionXWithChest",
+          "kind": "property",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                12
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "X position with chest",
+          "tooltip": "X position in percent of screen width. Use this to change the position when a chest is opened.",
+          "initializer": {
+            "kind": "constant",
+            "value": 12
+          }
+        },
+        {
+          "name": "PositionYWithChest",
+          "kind": "property",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                46
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Y position with chest",
+          "tooltip": "Y position in percent of screen height. Use this to change the position when a chest is opened.",
+          "initializer": {
+            "kind": "constant",
+            "value": 46
+          }
+        }
+      ]
+    },
+    {
+      "type": "EIConfig",
+      "fullName": "ExpandedInventory.EIConfig",
+      "scope": "ServerSide",
+      "fileName": "ExpandedInventory_EIConfig.json",
+      "displayName": "E I Config",
+      "members": [
+        {
+          "name": "NumberOfPages",
+          "kind": "property",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                2
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Number of Pages",
+          "tooltip": "",
+          "initializer": {
+            "kind": "constant",
+            "value": 2
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

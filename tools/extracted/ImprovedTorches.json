@@ -1,0 +1,92 @@
+{
+  "mod": "ImprovedTorches",
+  "version": "1.4.7",
+  "tmlVersion": "2025.2.3.3",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2817496179\\2025.2\\ImprovedTorches.tmod",
+  "configs": [
+    {
+      "type": "ImprovedTorchesConfigClient",
+      "fullName": "ImprovedTorches.ImprovedTorchesConfigClient",
+      "scope": "ClientSide",
+      "fileName": "ImprovedTorches_ImprovedTorchesConfigClient.json",
+      "displayName": "Client Config",
+      "members": [
+        {
+          "name": "brightnessOffset",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "[i:8] Brightness Scale"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0.0037,
+                0.005
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.0001
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0.0045
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:8] Brightness Scale",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DisableTorchFlickering",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "[i:966] Disable Torch Flickering"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:966] Disable Torch Flickering",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

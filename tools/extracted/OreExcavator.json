@@ -1,0 +1,1715 @@
+{
+  "mod": "OreExcavator",
+  "version": "0.8.9",
+  "tmlVersion": "2024.6.3.1",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2565639705\\2024.6\\OreExcavator.tmod",
+  "configs": [
+    {
+      "type": "OreExcavatorConfig_Server",
+      "fullName": "OreExcavator.OreExcavatorConfig_Server",
+      "scope": "ServerSide",
+      "fileName": "OreExcavator_OreExcavatorConfig_Server.json",
+      "displayName": "World Settings",
+      "members": [
+        {
+          "name": "showWelcome",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.Headers.Properties"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.ShowWelcome.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.ShowWelcome.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:4792] : Show Startup Message - Server Override",
+          "tooltip": "When disabled, welcome messages will \n be forcibly hidden for all server clients \n\n New versions will NOT re-enable this feature.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "World Settings - Properties"
+        },
+        {
+          "name": "recursionLimit",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.RecursionLimit.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.RecursionLimit.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                -2147483648,
+                2147483647
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                10000
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:18] : Block Modification Limit",
+          "tooltip": "Determines the maximum number of tiles \n alterable per excavation for ALL clients! \n The smallest limit between the client and server will be used per client. \n Set to 0 to disable the mod, or max to let players decide their own limits. \n\n Extreme values can NEGATIVELY affect performance!",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "allowDiagonals",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.AllowDiagonals.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.AllowDiagonals.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:2799] : Allow Diagonal Searching",
+          "tooltip": "When enabled, players will be allowed to also \n check for matches diagonal of the source when searching. \n\n Disabling this may improve performance!",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "chainPlacing",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.ChainPlacing.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.ChainPlacing.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:2340] : Allow Chain Placing",
+          "tooltip": "When enabled, players will be allowed to chain-place large lines. \n Consumes items as normal. \n Works for items like ropes, rails, planters, platforms, etc. \n\n Slightly affects performance when enabled!",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "chainSeeding",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.ChainSeeding.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.ChainSeeding.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:62] : Allow Chain Seeding",
+          "tooltip": "When enabled, players will be allowed to chain-plant seeds. \n Does NOT work with saplings (yet!), only grasses.\n\n Slightly affects performance when enabled!",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "chainPainting",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.ChainPainting.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.ChainPainting.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:1071] : Allow Chain Painting",
+          "tooltip": "When enabled, players will be allowed to chain-paint large areas. \n Consumes paints as normal - ignores paint sprayer. \n\n Slightly affects performance when enabled!",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "allowQuickWhitelisting",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.AllowQuickWhitelisting.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.AllowQuickWhitelisting.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:3186] : Allow Quick Whitelist Keys",
+          "tooltip": "When enabled, using the whitelist keybinds will \n add/remove hovered tiles/walls/items to/from their own whitelist. \n\n Does NOT affect performance.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "manaConsumption",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.ManaConsumption.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.ManaConsumption.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                6
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:109] : Excavation Mana Multiplier",
+          "tooltip": "With values above 0, excavation actions will consume mana \n proportional to the action performed. (amount, toughness). \n 1 is normal balancing, 0.5 makes basic actions free. \n\n Does NOT affect performance.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "oreMultiplier",
+          "kind": "field",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.OreMultiplier.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.OreMultiplier.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:11] : Ore Multiplier",
+          "tooltip": "Multiplies the amount of ores recieved from mining. This only applies to mod ores specified as Ores. \n Modded ores should work fine if defined properly. Regular tiles are unaffected. \n\n Disabling this may improve performance.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "teleportLoot",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.TeleportLoot.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.TeleportLoot.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:5010] : Teleport Loot to Player",
+          "tooltip": "When enabled, excavated drops will be warped to \n the player that commanded the excavation(s). \n\n NOT ADVISED ON MULTIPLAYER SERVERS!! \n\n Disabling this may improve performance!",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "safeItems",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.SafeItems.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.SafeItems.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:193] : Make Loot Invulnerable",
+          "tooltip": "When enabled, item drops will be immune to hazards, \n this includes things like lava. \n\n Enabling this may improve performance, \n but it may also be considered cheating... \n\n WORK IN PROGRESS!!",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "creativeMode",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.CreativeMode.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.CreativeMode.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:36] : Creative Mode",
+          "tooltip": "When enabled, items won't drop, items won't \n be consumed, and mining power will be ignored. \n\n Enabling this may improve performance, \n but it may also be considered cheating... \n\n WORK IN PROGRESS!!",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "aggressiveModCompatibility",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.AggressiveModCompatibility.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.AggressiveModCompatibility.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:3000] : Use Aggressive Mod Compatibility",
+          "tooltip": "When enabled, extra checks will be enforced in attempt \n to properly bind modded tiles, tools, walls, and items \n\n Enabling this may improve performance, but at the cost of instabilities! \n\n WORK IN PROGRESS!!",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "allowPickaxing",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.Headers.Tiles"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.AllowPickaxing.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.AllowPickaxing.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:3509] : Allow Pickaxe Excavations",
+          "tooltip": "When enabled, the excavation algorithm will \n be allowed for blocks when using a sufficient pickaxe. \n\n Does NOT affect performance.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "World Settings - Tiles"
+        },
+        {
+          "name": "tileBlacklistToggled",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.TileBlacklistToggled.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.TileBlacklistToggled.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:3497] : Enable Tile Blacklist",
+          "tooltip": "When enabled, the world will enforce the Tile blacklist on its players \n Disable this to give players free whitelist controls over Tiles \n\n Does NOT affect performance.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "tileBlacklist",
+          "kind": "field",
+          "clrType": "System.Collections.Generic.HashSet`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.TileBlacklist.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.TileBlacklist.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultListValueAttribute",
+              "fullName": "Terraria.ModLoader.Config.DefaultListValueAttribute",
+              "ctorArgs": [
+                "Terraria:"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:2697] : Tile Blacklist",
+          "tooltip": "Configure this list to manually set what Tiles CANNOT be chain-excavated \n Prefixed by the mod that owns them. Players' whitelists are overruled. \n\n Does NOT affect performance.",
+          "initializer": {
+            "kind": "complex"
+          }
+        },
+        {
+          "name": "allowHammering",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.Headers.Walls"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.AllowHammering.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.AllowHammering.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:196] : Allow Hammer Excavations",
+          "tooltip": "When enabled, the excavation algorithm will \n be allowed for walls when using a sufficient hammer. \n\n Does NOT affect performance.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "World Settings - Walls"
+        },
+        {
+          "name": "wallBlacklistToggled",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.WallBlacklistToggled.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.WallBlacklistToggled.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:654] : Enable Wall Blacklist",
+          "tooltip": "When enabled, the world will enforce the Wall blacklist on its players \n Disable this to give players free whitelist controls over Walls. \n\n Does NOT affect performance.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "wallBlacklist",
+          "kind": "field",
+          "clrType": "System.Collections.Generic.HashSet`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.WallBlacklist.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.WallBlacklist.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultListValueAttribute",
+              "fullName": "Terraria.ModLoader.Config.DefaultListValueAttribute",
+              "ctorArgs": [
+                "Terraria:"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:2698] : Wall Blacklist",
+          "tooltip": "Configure this list to manually set what Walls CANNOT be chain-excavated \n Prefixed by the mod that owns them. Players' whitelists are overruled. \n\n Does NOT affect performance.",
+          "initializer": {
+            "kind": "complex"
+          }
+        },
+        {
+          "name": "allowReplace",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.Headers.Items"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.AllowReplace.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.AllowReplace.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:9] : Allow Blockswap Excavations",
+          "tooltip": "When enabled, the excavation algorithm will \n be allowed for blockswaps when replacing a tile/wall. \n\n Does NOT affect performance.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "World Settings - {$Mods.OreExcavator.Swapping}"
+        },
+        {
+          "name": "itemBlacklistToggled",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.ItemBlacklistToggled.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.ItemBlacklistToggled.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:619] : Enable Item Blacklist",
+          "tooltip": "When enabled, the server will enforce the Item blacklist on its players \n Disable this to give players free whitelist controls over Items. \n\n Does NOT affect performance.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "itemBlacklist",
+          "kind": "field",
+          "clrType": "System.Collections.Generic.HashSet`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.ItemBlacklist.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Server.ItemBlacklist.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultListValueAttribute",
+              "fullName": "Terraria.ModLoader.Config.DefaultListValueAttribute",
+              "ctorArgs": [
+                "Terraria:"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:236] : Item Blacklist",
+          "tooltip": "If you don't know what this is, you probably shouldn't touch it... \n This controls what items are forbidden by players for whitelisting. \n\n Does NOT affect performance.",
+          "initializer": {
+            "kind": "complex"
+          }
+        }
+      ]
+    },
+    {
+      "type": "OreExcavatorConfig_Client",
+      "fullName": "OreExcavator.OreExcavatorConfig_Client",
+      "scope": "ClientSide",
+      "fileName": "OreExcavator_OreExcavatorConfig_Client.json",
+      "displayName": "Player Config",
+      "members": [
+        {
+          "name": "showWelcome080",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.Headers.UI"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.ShowWelcome.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.ShowWelcome.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:4792] : Show Startup Message",
+          "tooltip": "When disabled, welcome messages will \n be hidden for this version of the mod. \n\n New versions will re-enable this feature.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Player Settings - UI"
+        },
+        {
+          "name": "showCursorTooltips",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.ShowCursorTooltips.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.ShowCursorTooltips.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:5075] : Show Excavation Tooltip",
+          "tooltip": "When disabled, holding the excavation  \n key will no longer provide a contextual tooltip. \n\n Please enable this before reporting bugs!",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "showItemTooltips",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.ShowItemTooltips.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.ShowItemTooltips.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:267] : Show Item Tooltips",
+          "tooltip": "When disabled, items, walls, and tiles the \n  will no longer provide a contextual tooltip. \n\n Please enable this before reporting bugs!",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "reducedEffects",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.ReducedEffects.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.ReducedEffects.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:150] : Reduced Effects",
+          "tooltip": "Lagging? When disabled, the mod will attempt to run in a \n  reduced state, providing better performance graphically. \n\n Will not change anything functionally outside of cosmetic differences.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "refillMana",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.RefillMana.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.RefillMana.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:555] : Auto-use Mana Potions for Excavations",
+          "tooltip": "When enabled and the world has mana requirements turned on, \n should the mod attempt to refill your mana if you run out? \n\n Does NOT affect performance.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "doDebugStuff",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.DoDebugStuff.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.DoDebugStuff.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:37] : Show Debug Logs",
+          "tooltip": "When disabled, debug logs will be hidden. \n Enable this if you're having issues understanding the mod. \n\n Please enable this before reporting bugs!",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "recursionLimit",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.Headers.Core"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.RecursionLimit.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.RecursionLimit.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                -2147483648,
+                2147483647
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                600
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:18] : Block Modification Limit",
+          "tooltip": "Determines the maximum number of tiles \n alterable per excavation \n\n Larger numbers WILL negatively affect performance!",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Player Settings - Core"
+        },
+        {
+          "name": "doDiagonals",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.DoDiagonals.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.DoDiagonals.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:2799] : Do Diagonal Searching",
+          "tooltip": "When enabled, the excavation algorithm will \n also check for matches directly diagonal of themselves. Disabling this WILL improve performance!",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "recursionDelay",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.RecursionDelay.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.RecursionDelay.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                10
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:3099] : Block Breaking Delay",
+          "tooltip": "The ms delay between block breaks. \n\n Higher values may improve performance!",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "inititalChecks",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.InititalChecks.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.InititalChecks.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:321] : Do Initial Whitelist Checks",
+          "tooltip": "When enabled, the algorithm checks the whitelists & blacklists BEFORE \n attempting an excavation, when bound to a right mouse. \n\n Slightly affects performance when enabled, but \n might produce more stable behaviour!",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "toggleExcavations",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.Headers.Controls"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.ToggleExcavations.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.ToggleExcavations.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:513] : Keybind Toggles Excavations",
+          "tooltip": "When enabled, tapping the keybind will toggle the \n active state of initiating excavations. \n\n Does NOT affect performance!",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Player Settings - Controls"
+        },
+        {
+          "name": "releaseCancelsExcavations",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.ReleaseCancelsExcavations.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.ReleaseCancelsExcavations.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:166] : Cancel Excavations on Keybind Release",
+          "tooltip": "When enabled, letting go of the Excavation \n control key will cease all excavation operations. \n\n NOT ADVISED ON MULTIPLAYER SERVERS!! \n\n Does NOT affect performance.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "doSpecials",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.DoSpecials.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.DoSpecials.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:3230] : Enable Alternative Features",
+          "tooltip": "When enabled, the client will allow for special non-veinmine actions \n Disable this if you don't plan on using these features, or are binding excavations to Mouse1 \n\n Moderately impacts performance!",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "tileWhitelistAll",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.Headers.Tiles"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.TileWhitelistAll.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.TileWhitelistAll.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:3509] : Whitelist all tiles",
+          "tooltip": "When enabled, all tiles will be whitelisted by default. \n\n Enabling this may improve performance!",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Player Settings - Tiles"
+        },
+        {
+          "name": "tileWhitelist",
+          "kind": "field",
+          "clrType": "System.Collections.Generic.HashSet`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.TileWhitelist.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.TileWhitelist.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultListValueAttribute",
+              "fullName": "Terraria.ModLoader.Config.DefaultListValueAttribute",
+              "ctorArgs": [
+                "Terraria:"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:2695] : Tile Whitelist",
+          "tooltip": "Configure this list to manually set what Tiles can be chain-excavated \n Prefixed by the mod that owns them. Also yields to the host's blacklist. \n\n Does NOT affect performance.",
+          "initializer": {
+            "kind": "complex"
+          }
+        },
+        {
+          "name": "wallWhitelistAll",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.Headers.Walls"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.WallWhitelistAll.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.WallWhitelistAll.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:196] : Whitelist all walls",
+          "tooltip": "When enabled, all walls will be whitelisted by default. \n\n Enabling this may improve performance!",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Player Settings - Walls"
+        },
+        {
+          "name": "wallWhitelist",
+          "kind": "field",
+          "clrType": "System.Collections.Generic.HashSet`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.WallWhitelist.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.WallWhitelist.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultListValueAttribute",
+              "fullName": "Terraria.ModLoader.Config.DefaultListValueAttribute",
+              "ctorArgs": [
+                "Terraria:"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:2696] : Wall Whitelist",
+          "tooltip": "Configure this list to manually set what Walls can be chain-excavated \n Prefixed by the mod that owns them. Also yields to the hosts's blacklist. \n\n Does NOT affect performance.",
+          "initializer": {
+            "kind": "complex"
+          }
+        },
+        {
+          "name": "itemWhitelistAll",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.Headers.Items"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.ItemWhitelistAll.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.ItemWhitelistAll.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:9] : Whitelist all items",
+          "tooltip": "When enabled, all items will be whitelisted by default. \n\n Enabling this may improve performance!",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Player Settings - Swapping"
+        },
+        {
+          "name": "itemWhitelist",
+          "kind": "field",
+          "clrType": "System.Collections.Generic.HashSet`1[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.ItemWhitelist.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.ItemWhitelist.Description"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultListValueAttribute",
+              "fullName": "Terraria.ModLoader.Config.DefaultListValueAttribute",
+              "ctorArgs": [
+                "Terraria:"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i/p0:38] : Item Whitelist",
+          "tooltip": "Configure this list to manually set what Items can be chain-replaced \n Prefixed by the mod that owns them. Also yields to the host's blacklist. \n\n Does NOT affect performance.",
+          "initializer": {
+            "kind": "complex"
+          }
+        },
+        {
+          "name": "modVersions",
+          "kind": "field",
+          "clrType": "System.Collections.Generic.Dictionary`2[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Version, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+          "attributes": [
+            {
+              "type": "ReadOnlyAttribute",
+              "fullName": "System.ComponentModel.ReadOnlyAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.ModVersions.Label"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "$Mods.OreExcavator.Config.Client.ModVersions.Description"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "mod Versions",
+          "tooltip": "",
+          "initializer": {
+            "kind": "complex"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

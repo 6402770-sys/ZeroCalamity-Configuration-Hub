@@ -1,0 +1,1167 @@
+{
+  "mod": "BetterBossBarPlus",
+  "version": "0.9.2.4",
+  "tmlVersion": "2025.2.3.3",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\3018447913\\2025.2\\BetterBossBarPlus.tmod",
+  "configs": [
+    {
+      "type": "Config",
+      "fullName": "BetterBossBarPlus.Config",
+      "scope": "ClientSide",
+      "fileName": "BetterBossBarPlus_Config.json",
+      "displayName": "Boss Health Bar Settings",
+      "members": [
+        {
+          "name": "bossName",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Boss Name",
+          "tooltip": "Shows the name of the boss",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "bossHealthInt",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Boss Health (integer)",
+          "tooltip": "Shows the boss' health in integers",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "bossHealthPercent",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Boss Health (percentage)",
+          "tooltip": "Shows the boss' health in percentage",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "bossInvincibleWarning",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Boss Invincibility Warning",
+          "tooltip": "Gives you a warning if the boss is invincible, may not work properly with segmented bosses",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "hideBossBarOnInvinc",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Hide boss bar when boss is invincible",
+          "tooltip": "Boss health bar is hidden when the boss is invincible, boss invincibility warning must be enabled for this setting to work",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "bossIconFlashing",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Boss icon flash effect",
+          "tooltip": "Boss icon flashes red when it takes damage",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "barX",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                -65536,
+                65536
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Boss Bar Offset (X)",
+          "tooltip": "Boss bar offset (in pixels). Affects positioning of font text, defense text, attack text, knockback text, and target text",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "barY",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                -65536,
+                65536
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Boss Bar Offset (Y)",
+          "tooltip": "Boss bar offset (in pixels). Affects positioning of font text, defense text, attack text, knockback text, and target text",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "fontColorRed",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                255
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Font Color [c/FF0000:(Red)]",
+          "tooltip": "Color of the health bar text",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "fontColorGreen",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                255
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Font Color [c/00FF00:(Green)]",
+          "tooltip": "Color of the health bar text",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "fontColorBlue",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                255
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Font Color [c/0000FF:(Blue)]",
+          "tooltip": "Color of the health bar text",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "fontOffsetX",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                -65536,
+                65536
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Font Offset (X)",
+          "tooltip": "Position of the displayed text (in pixels)",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "fontOffsetY",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                -65536,
+                65536
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                42
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Font Offset (Y)",
+          "tooltip": "Position of the displayed text (in pixels)",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "showBossDefense",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Boss Defense",
+          "tooltip": "Displays boss defense",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "defenseStatRed",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                145
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Defense Text Color [c/FF0000:(Red)]",
+          "tooltip": "Color of the defense stat text",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "defenseStatGreen",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                145
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Defense Text Color [c/00FF00:(Green)]",
+          "tooltip": "Color of the defense stat text",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "defenseStatBlue",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                145
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Defense Text Color [c/0000FF:(Blue)]",
+          "tooltip": "Color of the defense stat text",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "defenseStatX",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                -65536,
+                65536
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                -164
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Defense Text Offset (X)",
+          "tooltip": "Position of the displayed text (in pixels)",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "defenseStatY",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                -65536,
+                65536
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                -26
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Defense Text Offset (Y)",
+          "tooltip": "Position of the displayed text (in pixels)",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "showBossDamageResist",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Boss Damage Resistance",
+          "tooltip": "Displays boss damage resistance\n[c/FF0000:(Calamity Mod must be enabled for this to work)]",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "damageResistStatRed",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                145
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Damage Reduction Stat Color [c/FF0000:(Red)]",
+          "tooltip": "Color of the damage reduction stat text\n[c/FF0000:(Calamity Mod must be enabled for this to work)]",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "damageResistStatGreen",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                145
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Damage Reduction Stat Color [c/00FF00:(Green)]",
+          "tooltip": "Color of the damage reduction stat text\n[c/FF0000:(Calamity Mod must be enabled for this to work)]",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "damageResistStatBlue",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                145
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Damage Reduction Stat Color [c/0000FF:(Blue)]",
+          "tooltip": "Color of the damage reduction stat text\n[c/FF0000:(Calamity Mod must be enabled for this to work)]",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "damageResistStatX",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                -65536,
+                65536
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                -64
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Damage Reduction Stat Offset (X)",
+          "tooltip": "Position of the displayed text (in pixels)\n[c/FF0000:(Calamity Mod must be enabled for this to work)]",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "damageResistStatY",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                -65536,
+                65536
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                -26
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Damage Reduction Stat Offset (Y)",
+          "tooltip": "Position of the displayed text (in pixels)\n[c/FF0000:(Calamity Mod must be enabled for this to work)]",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "showBossKBResist",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Boss Resilience",
+          "tooltip": "Displays boss knockback resistance",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "KBResistRed",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                45
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Resilience Text Color [c/FF0000:(Red)]",
+          "tooltip": "Color of the knockback resistance stat text",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "KBResistGreen",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                173
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Resilience Text Color [c/00FF00:(Green)]",
+          "tooltip": "Color of the knockback resistance stat text",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "KBResistBlue",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                133
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Resilience Text Color [c/0000FF:(Blue)]",
+          "tooltip": "Color of the knockback resistance stat text",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "KBResistX",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                -65536,
+                65536
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Resilience Text Offset (X)",
+          "tooltip": "Position of the displayed text (in pixels)\n[c/FF0000:(The internal offset will change if Calamity Mod is enabled. This value itself won't change automatically however)]",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "KBResistY",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                -65536,
+                65536
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                -26
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Resilience Text Offset (Y)",
+          "tooltip": "Position of the displayed text (in pixels)",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "showBossAtkDmg",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Boss Attack Damage",
+          "tooltip": "Displays boss attack damage",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "atkDmgRed",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                255
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Attack Damage Text Color [c/FF0000:(Red)]",
+          "tooltip": "Color of the attack damage stat text",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "atkDmgGreen",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                17
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Attack Damage Text Color [c/00FF00:(Green)]",
+          "tooltip": "Color of the attack damage stat text",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "atkDmgBlue",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                17
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Attack Damage Text Color [c/0000FF:(Blue)]",
+          "tooltip": "Color of the attack damage stat text",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "atkDmgX",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                -65536,
+                65536
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                160
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Attack Damage Text Offset (X)",
+          "tooltip": "Position of the displayed text (in pixels)",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "atkDmgY",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                -65536,
+                65536
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                -26
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Attack Damage Text Offset (Y)",
+          "tooltip": "Position of the displayed text (in pixels)",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "showBossTarget",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Boss Target",
+          "tooltip": "Displays the name of the boss' target",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "targetRed",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                255
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Target Text Color [c/FF0000:(Red)]",
+          "tooltip": "Color of the target text",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "targetGreen",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                17
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Target Text Color [c/00FF00:(Green)]",
+          "tooltip": "Color of the target text",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "targetBlue",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                255
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                17
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Target Text Color [c/0000FF:(Blue)]",
+          "tooltip": "Color of the target text",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "targetX",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                -65536,
+                65536
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                -164
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Target Text Offset (X)",
+          "tooltip": "Position of the displayed text (in pixels)",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "targetY",
+          "kind": "field",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                -65536,
+                65536
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                24
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Target Text Offset (Y)",
+          "tooltip": "Position of the displayed text (in pixels)",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

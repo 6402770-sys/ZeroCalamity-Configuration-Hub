@@ -1,0 +1,121 @@
+{
+  "mod": "HelpfulHotkeys",
+  "version": "1.9.3",
+  "tmlVersion": "2025.9.3.0",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2645058109\\2025.9\\HelpfulHotkeys.tmod",
+  "configs": [
+    {
+      "type": "HelpfulHotkeysClientConfig",
+      "fullName": "HelpfulHotkeys.HelpfulHotkeysClientConfig",
+      "scope": "ClientSide",
+      "fileName": "HelpfulHotkeys_HelpfulHotkeysClientConfig.json",
+      "displayName": "Config",
+      "members": [
+        {
+          "name": "EnableQuickUseItems11to19",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "ReloadRequiredAttribute",
+              "fullName": "Terraria.ModLoader.Config.ReloadRequiredAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Quick Use Item 11-19 Hotkeys",
+          "tooltip": "Enable to allow these hotkeys. Keep disabled to keep keybinding menu clean.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ShowSmartQuickStackToChests",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Show Smart Stack To Nearby Chests Button",
+          "tooltip": "Toggles displaying the \"Smart Stack To Nearby Chests\" button next to the \"Sort Inventory\" button",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SwapArmorInventorySlots",
+          "kind": "field",
+          "clrType": "System.Collections.Generic.List`1[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+          "attributes": [],
+          "label": "Swap Armor with Inventory Slots",
+          "tooltip": "Customize the Swap Armor with Inventory slots here\nCount from 0. Use value from 0 to 49.\nDefault values correspond to lower right slots in the inventory.",
+          "initializer": {
+            "kind": "complex"
+          }
+        },
+        {
+          "name": "DashHotkeyDisablesDoubleTap",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [],
+          "label": "Disable Double Tap Dash Behavior",
+          "tooltip": "Enable this to prevent the game from recognizing double taps for dashing.\nUse this if you intend to only use the dash hotkey.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DashHotkeyDisabledWhileInChest",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [],
+          "label": "Disable Dash Hotkey While Using Chest",
+          "tooltip": "Enable this to prevent the dash hotkey from working while in a chest.\nUse this if your dash hotkey would conflict with chest operations, like shift, alt, or ctrl.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "QuickUseConfigItem",
+          "kind": "property",
+          "clrType": "Terraria.ModLoader.Config.ItemDefinition",
+          "attributes": [],
+          "label": "Quick Use Config Item",
+          "tooltip": "Customize the Quick Use Config Item here\nThe specified item can be quickly used from your inventory by pressing the hotkey",
+          "initializer": {
+            "kind": "complex"
+          }
+        },
+        {
+          "name": "ShowDeveloperInfoQueryModOrigin",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Show Developer Info",
+          "tooltip": "Enhances the Query Mod Origin hotkey to show internal names of Modded items.\nVanilla ID values will also be shown.",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

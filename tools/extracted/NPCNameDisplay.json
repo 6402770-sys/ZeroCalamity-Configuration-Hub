@@ -1,0 +1,55 @@
+{
+  "mod": "NPCNameDisplay",
+  "version": "1.4.4.9",
+  "tmlVersion": "2023.9.3.2",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2565611547\\2023.9\\NPCNameDisplay.tmod",
+  "configs": [
+    {
+      "type": "NPCNameDisplayConfig",
+      "fullName": "NPCNameDisplay.NPCNameDisplayConfig",
+      "scope": "ClientSide",
+      "fileName": "NPCNameDisplay_NPCNameDisplayConfig.json",
+      "displayName": "NPC Name Display Config",
+      "members": [
+        {
+          "name": "BrightDisplay",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Bright Display"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Will make NPC names bright regardless of light level"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Bright Display",
+          "tooltip": "Will make NPC names bright regardless of light level",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

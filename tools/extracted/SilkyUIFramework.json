@@ -1,0 +1,343 @@
+{
+  "mod": "SilkyUIFramework",
+  "version": "0.3.0",
+  "tmlVersion": "2026.3.3.0",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\3403460014\\2026.3\\SilkyUIFramework.tmod",
+  "configs": [
+    {
+      "type": "SilkyUIClientConfig",
+      "fullName": "SilkyUIFramework.Configs.SilkyUIClientConfig",
+      "scope": "ClientSide",
+      "fileName": "SilkyUIFramework_SilkyUIClientConfig.json",
+      "displayName": "Client Configuration",
+      "members": [
+        {
+          "name": "MouseTextOffset",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                5.5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.25
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "SilkyUIFramework.Configs.MouseTextOffsetPreview"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Mouse Text Offset",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DeathTextOffset",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                15.5
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                25
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.25
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "CustomModConfigItemAttribute",
+              "fullName": "Terraria.ModLoader.Config.CustomModConfigItemAttribute",
+              "ctorArgs": [
+                "SilkyUIFramework.Configs.DeathTextOffsetPreview"
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "DeathText Offset",
+          "tooltip": "",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "EnableBlur",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Enable Blur Effect (Not Effective in Retro Mode)",
+          "tooltip": "For high-resolution screens, it is recommended to increase the denominator of the zoom multiplier.  ",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SingleBlur",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Independent Window Blur",
+          "tooltip": "Each UI element blurs separately for better effects, but may have compatibility issues.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BlurZoomMultiplierDenominator",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                2
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                8
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                0.5
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Zoom Multiplier Denominator (Higher Values Reduce Consumption)",
+          "tooltip": "The larger the value, the smaller the processed image.  \nIf experiencing lag, try increasing this value.  \nFor standard GPUs with 4K resolution, a value of 4 is recommended.  \nHigh-end GPUs can be set directly to 1.  \nSetting it to 1 renders at the original resolution.  \nReducing this value affects the blur range, so adjustments may be needed below.  ",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BlurIterationCount",
+          "kind": "property",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                2
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Iteration Count (Higher Values Increase Consumption)",
+          "tooltip": "The larger the value, the more times the blur process is applied, resulting in stronger blurring.  \nIf experiencing lag, try reducing this value.  ",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "IterationOffsetMultiplier",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                2
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Sampling Offset Multiplier (Performance Independent)",
+          "tooltip": "Higher values result in stronger blurring but may cause streaking.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BlurMixingNumber",
+          "kind": "property",
+          "clrType": "SilkyUIFramework.Helper.BlurMixingNumber",
+          "attributes": [
+            {
+              "type": "SliderAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "SilkyUIFramework.Helper.BlurMixingNumber",
+                  "name": "Three",
+                  "value": 2
+                }
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "One",
+              "value": 0
+            },
+            {
+              "name": "Two",
+              "value": 1
+            },
+            {
+              "name": "Three",
+              "value": 2
+            },
+            {
+              "name": "Four",
+              "value": 3
+            },
+            {
+              "name": "Five",
+              "value": 4
+            }
+          ],
+          "enumAsString": false,
+          "label": "Color Mixing Number (Higher Values Increase Consumption)",
+          "tooltip": "Higher values increase color sampling.",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

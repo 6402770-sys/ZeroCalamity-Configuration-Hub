@@ -1,0 +1,2564 @@
+{
+  "mod": "CalamityMod",
+  "version": "2.2.4",
+  "tmlVersion": "2026.6.3.4",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2824688072\\2026.6\\CalamityMod.tmod",
+  "configs": [
+    {
+      "type": "CalamityClientConfig",
+      "fullName": "CalamityMod.CalamityClientConfig",
+      "scope": "ClientSide",
+      "fileName": "CalamityMod_CalamityClientConfig.json",
+      "displayName": "Client Config",
+      "members": [
+        {
+          "name": "DisableGravityScreenSwap",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Graphics"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:GravityGlobe] Disable Gravity Screen Flip",
+          "tooltip": "Disables vanilla's screen-flipping from changing gravity, flipping the player instead.\nEnable this if the screen-flipping is distracting or induces motion sickness.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Graphics Changes"
+        },
+        {
+          "name": "TextEffects",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:LeinforsAccessory] Extra Text Effects",
+          "tooltip": "When enabled, certain Calamity rarities will display extra visual effects within item names.\nDisable if reduced visual clutter is desired.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "Afterimages",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:SteampunkGoggles] Afterimages",
+          "tooltip": "Enables rendering afterimages for Calamity NPCs, projectiles, etc.\nDisable to improve performance.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "Photosensitivity",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:DiscoBall] Photosensitivity Mode",
+          "tooltip": "Reduces or disables the brightness and/or flashiness of certain visual effects.\nAlso disables all screenshake effects.\nHighly recommended if you are photosensitive.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BoCSpriteChange",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:BrainOfConfusion] Remove Potentially Disturbing Imagery",
+          "tooltip": "Replaces some boss sprites to remove potentially upsetting imagery that could trigger phobias.\nHighly recommended if you are uncomfortable with body horror or have trypophobia.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SunkenSeaBackgroundDistortion",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:CalamityMod/SeaRemains] Sunken Sea Background Distortion",
+          "tooltip": "Whether or not the Sunken Sea's custom backgrounds should have an additional distortion shader applied to them.\nThis will give the illusion of underwater distortion.\n[c/FF232C:Note that this will ONLY work if your \"Wave Quality\" setting is turned off.]",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "FancyBackgroundVisuals",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:CalamityMod/BlueDistortedMonolith] Toggle Fancy Background Visuals",
+          "tooltip": "Controls whether or not fancy background visuals will be displayed during certain parts of the game, such as boss fights.\nWhen disabled, a simplified version of the main visual will be displayed in certain cases.\nRecommended to have disabled if you struggle with visibility issues or low performance.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ParticleLimit",
+          "kind": "property",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                500,
+                10000
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                5000
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:FragmentStardust] Max Particle Limit",
+          "tooltip": "Sets the maximum of particle effects that can exist at once.\nParticles are separate from dust and gores.\nTurn down to improve performance.\n[c/F05A5A:Turning this below 1000 may cause some things to not display correctly.]",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ScreenshakePower",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:CalamityMod/WavePounder] Screenshake Power",
+          "tooltip": "How intense screen-shaking effects are.\nSet to zero to disable screen-shaking entirely.\n[c/FF232C:All screen-shake visuals are balanced around a value of 1.]\n[c/FF232C:Higher values may be nauseating or otherwise bad for some.]",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "StealthInvisibility",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:CalamityMod/StealthHairDye] Stealth Invisibility",
+          "tooltip": "Enables players gradually turning invisible as their Rogue Stealth increases.\nThis effect is visually similar to Shroomite armor's stealth.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "EnergyShieldOpacity",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:CalamityMod/TheSponge] Energy Shield Opacity",
+          "tooltip": "Set the opacity of energy shields rendered over the player.\nSetting this to 0 disables energy shield visuals entirely.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "TileTextureBlendingQuality",
+          "kind": "property",
+          "clrType": "CalamityMod.Systems.TileBlendingQuality",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "CalamityMod.Systems.TileBlendingQuality",
+                  "name": "Normal",
+                  "value": 1
+                }
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Disable",
+              "value": 0
+            },
+            {
+              "name": "Normal",
+              "value": 1
+            },
+            {
+              "name": "High",
+              "value": 2
+            }
+          ],
+          "enumAsString": false,
+          "label": "[i:GlowPaint] Tile Merge Soft Blending",
+          "tooltip": "Changes the quality of the soft-blending renderer used when different types of tiles merge together.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "WikiStatusMessage",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "UI"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:Book] Wiki Status Message",
+          "tooltip": "Enable or disable the status message promoting the Official Calamity Wiki that plays on world entry.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "UI Changes"
+        },
+        {
+          "name": "VCMMStatusMessage",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:MusicBoxMartians] VCMM Status Message",
+          "tooltip": "Enable or disable the status message promoting the Vanilla Calamity Music Mod that plays on world entry.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ShopNewAlert",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:GoldChest] New Shop Inventory Alerts",
+          "tooltip": "Adds an icon that appears over Town NPCs when they have new items in their shops.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BossHealthBarExtraInfo",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:CalamityMod/EncryptedSchematicPlanetoid] Boss Health Bar Extra Info",
+          "tooltip": "Adds extra info to Calamity's boss health bar.\nThis displays either the boss's exact health or number of remaining parts or segments.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DebuffDisplay",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:FlaskofIchor] Display Enemy Debuffs",
+          "tooltip": "Adds an array of debuff icons above all bosses and minibosses.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "CooldownDisplay",
+          "kind": "property",
+          "clrType": "CalamityMod.Enums.CooldownDisplayOptions",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "CalamityMod.Enums.CooldownDisplayOptions",
+                  "name": "Full",
+                  "value": 0
+                }
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "Full",
+              "value": 0
+            },
+            {
+              "name": "Compact",
+              "value": 1
+            },
+            {
+              "name": "Hidden",
+              "value": 2
+            }
+          ],
+          "enumAsString": false,
+          "label": "[i:CalamityMod/NebulousCore] Cooldown Rack Display Mode",
+          "tooltip": "Adds the Cooldown Rack which displays all important cooldowns right underneath buffs and debuffs.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "VanillaCooldownDisplay",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:HealingPotion] Display Vanilla Cooldowns",
+          "tooltip": "Adds the vanilla effects Potion Sickness, Chaos State, and Holy Protection to the Cooldown Rack.\nThe debuffs will still appear in the buffs array, but this may help make them more visible.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MeterPosLock",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:GemLockTopaz] Lock Meter Positions",
+          "tooltip": "Prevents clicking on Calamity's various Meters on the screen.\nThis stops them from being dragged around with the mouse.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "StealthMeter",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:CalamityMod/EclipseMirror] Display Stealth Meter",
+          "tooltip": "Enables the Stealth Meter UI, which shows the player's current stealth level.\nThe Stealth Meter is always hidden if not wearing Rogue armor.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ChargeMeter",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:CalamityMod/DraedonPowerCell] Display Charge Meter",
+          "tooltip": "Enables the Charge Meter UI, which displays the current charge of the player's held item.\nThe Charge Meter is always hidden if not holding an item which requires charge.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "RipperMeterShake",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                4
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                2
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:CalamityMod/RedLightningContainer] Rage and Adrenaline Meter Shake",
+          "tooltip": "How much the Rage and Adrenaline Meters shake while in use.\nSet to zero to disable the shaking entirely.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SpeedrunTimer",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:Stopwatch] Display Speedrun Timer",
+          "tooltip": "Enables an in-game speedrun timer which shows in-game time down to the millisecond.\nA second line displays the time of your most recent boss kill.\nThe time is tracked per player and only counts time while loaded into a world.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "FlightBar",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:AngelWings] Display Flight Bar",
+          "tooltip": "Enables the Flight Bar UI, which shows the player's remaining wing flight time.\nThis bar will also indicate if maximum flight time is decreased by a debuff.\nIt glows bright blue if the player's maximum flight time is currently unlimited.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "StealthMeterPosX",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "MeterPositions"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                50.104603
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:LaserRuler] Stealth Meter X Position",
+          "tooltip": "The X position of the Stealth Meter, measured as a % of your screen width.\nThe meter can be dragged with the mouse if Lock Meter Positions is disabled.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Meter Positions"
+        },
+        {
+          "name": "StealthMeterPosY",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                55.765408
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:LaserRuler] Stealth Meter Y Position",
+          "tooltip": "The Y position of the Stealth Meter, measured as a % of your screen height.\nThe meter can be dragged with the mouse if Lock Meter Positions is disabled.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SulphuricWaterMeterPosX",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                50.104603
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:LaserRuler] Sulphuric Water Poison Meter X Position",
+          "tooltip": "The X position of the Sulphuric Water Poison Meter, measured as a % of your screen width.\nThe meter can be dragged with the mouse if Lock Meter Positions is disabled.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SulphuricWaterMeterPosY",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                58.05169
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:LaserRuler] Sulphuric Water Poison Meter Y Position",
+          "tooltip": "The Y position of the Sulphuric Water Poison Meter, measured as a % of your screen height.\nThe meter can be dragged with the mouse if Lock Meter Positions is disabled.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ChargeMeterPosX",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                50.104603
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:LaserRuler] Charge Meter X Position",
+          "tooltip": "The X position of the Charge Meter, measured as a % of your screen width.\nThe meter can be dragged with the mouse if Lock Meter Positions is disabled.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ChargeMeterPosY",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                58.05169
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:LaserRuler] Charge Meter Y Position",
+          "tooltip": "The Y position of the Charge Meter, measured as a % of your screen height.\nThe meter can be dragged with the mouse if Lock Meter Positions is disabled.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "RageMeterPosX",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                35.77406
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:LaserRuler] Rage Meter X Position",
+          "tooltip": "The X position of the Rage Meter, measured as a % of your screen width.\nThe meter can be dragged with the mouse if Lock Meter Positions is disabled.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "RageMeterPosY",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                4.5761433
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:LaserRuler] Rage Meter Y Position",
+          "tooltip": "The Y position of the Rage Meter, measured as a % of your screen height.\nThe meter can be dragged with the mouse if Lock Meter Positions is disabled.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "AdrenalineMeterPosX",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                35.77406
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:LaserRuler] Adrenaline Meter X Position",
+          "tooltip": "The X position of the Adrenaline Meter, measured as a % of your screen width.\nThe meter can be dragged with the mouse if Lock Meter Positions is disabled.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "AdrenalineMeterPosY",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                8.846918
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:LaserRuler] Adrenaline Meter Y Position",
+          "tooltip": "The Y position of the Adrenaline Meter, measured as a % of your screen height.\nThe meter can be dragged with the mouse if Lock Meter Positions is disabled.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SpeedrunTimerPosX",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                46
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:LaserRuler] Speedrun Timer X Position",
+          "tooltip": "The X position of the Speedrun Timer, measured as a % of your screen width.\nThe meter can be dragged with the mouse if Lock Meter Positions is disabled.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "SpeedrunTimerPosY",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1.481
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:LaserRuler] Speedrun Timer Y Position",
+          "tooltip": "The Y position of the Speedrun Timer, measured as a % of your screen height.\nThe meter can be dragged with the mouse if Lock Meter Positions is disabled.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "FlightBarPosX",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                40.9375
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:LaserRuler] Flight Bar X Position",
+          "tooltip": "The X position of the Flight Bar, measured as a % of your screen height.\nThe meter can be dragged with the mouse if Lock Meter Positions is disabled.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "FlightBarPosY",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                100
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                7.2222223
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:LaserRuler] Flight Bar Y Position",
+          "tooltip": "The Y position of the Flight Bar, measured as a % of your screen height.\nThe meter can be dragged with the mouse if Lock Meter Positions is disabled.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "Interludes",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "AudioToggles"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:CalamityModMusic/Interlude1MusicBox] Interludes",
+          "tooltip": "Enables the playing of three interlude tracks in-game:\nPlays Calamity Mod OST - \"Silence before the storms\", after Calamitas Clone has been defeated.\nPlays Calamity Mod OST - \"Storms before the catastrophes\", after the Moon Lord has been defeated.\nPlays Calamity Mod OST - \"Catastrophes before the calamity\", after Yharon has been defeated.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Audio Toggles"
+        },
+        {
+          "name": "DevourerofGodsEulogy",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:CalamityModMusic/DevourerofGodsEulogyMusicBox] Eulogy for the Ego",
+          "tooltip": "Plays Calamity Mod OST - \"Scourge of the Universe (Eulogy for the Ego)\", after the Devourer of Gods has been defeated.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "AbyssLayer3Alt",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:CalamityModMusic/AbyssLayer3AltMusicBox] Abyss Layer 3 Alt",
+          "tooltip": "Plays Calamity Mod OST - \"R'lyehian Depths\", while in the Thermal Vents layer of the Abyss.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MisophoniaSupport",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:Megaphone] Disable Potentially Triggering Audio",
+          "tooltip": "Disables or alters multiple repetitive and potentially distressing sound effects.\nHighly recommended for those with misophonia.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "FasterFallHotkey",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Gameplay"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:CalamityMod/BallAndChain] Enable Fast Falling",
+          "tooltip": "When enabled, you can hold the {$Key.DOWN} key while in the air to accelerate downwards faster.\nThis config does not increase your maximum falling speed, just how quickly you accelerate to it.\nCalamity is balanced around this setting being enabled.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "General Gameplay Changes"
+        },
+        {
+          "name": "SetBonusDoubleTap",
+          "kind": "property",
+          "clrType": "CalamityMod.Enums.SetBonusDoubleTapOptions",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                {
+                  "enum": "CalamityMod.Enums.SetBonusDoubleTapOptions",
+                  "name": "Auto",
+                  "value": 1
+                }
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "enumValues": [
+            {
+              "name": "On",
+              "value": 0
+            },
+            {
+              "name": "Auto",
+              "value": 1
+            },
+            {
+              "name": "Off",
+              "value": 2
+            }
+          ],
+          "enumAsString": false,
+          "label": "[i:VortexHelmet] Allow Double Tap for Armor Set Bonuses",
+          "tooltip": "Allows all armor set bonuses to be triggered by the vanilla double-tap {$Key.DOWN} hotkey (or {$Key.UP} depending on your settings).",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "StutterFix",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:TrifoldMap] Enable Stutter Fix",
+          "tooltip": "When enabled, upon entering a world, the entire world will be loaded at once.\nThis config causes Terraria to stop responding while the world is being loaded, do NOT close the game while this is occurring.\nOnce the game starts responding again, you will enter the world and be able to play without random stutters.\nThis config option is only recommended for players who can't stand random stutters while playing.",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    },
+    {
+      "type": "CalamityServerConfig",
+      "fullName": "CalamityMod.CalamityServerConfig",
+      "scope": "ServerSide",
+      "fileName": "CalamityMod_CalamityServerConfig.json",
+      "displayName": "Server Config",
+      "members": [
+        {
+          "name": "RemoveReforgeRNG",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "Gameplay"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:TinHammer] Remove Reforge RNG",
+          "tooltip": "Removes randomness from the Goblin Tinkerer's reforges for both weapons and accessories.\nDisable this if using mods that change reforging on their own to prevent conflicts.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "General Gameplay Changes"
+        },
+        {
+          "name": "EarlyHardmodeProgressionRework",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:Pwnhammer] Early Hardmode Progression Rework",
+          "tooltip": "Demon Altars no longer spawn ores when broken.\nWall of Flesh spawns Cobalt and Palladium ore on first kill.\nThe first mech boss you fight has 20% (10% in Expert and Master) less HP and damage and spawns Mythril and Orichalcum ore on first kill.\nThe second mech boss you fight has 10% (5% in Expert and Master) less HP and damage and spawns Adamantite and Titanium ore on first kill.\nThe third mech boss spawns Hallowed Ore on first kill.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BossZen",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:CalamityMod/ZenPotion] Bosses Drastically Reduce Spawn Rates",
+          "tooltip": "All living bosses will drastically reduce the spawn rates of regular enemies.\nThis also prevents Slime Rain from occurring while a boss is alive.\nCalamity is balanced around this setting being enabled.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "TownNPCsSpawnAtNight",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:ClothierVoodooDoll] Town NPCs Spawn at Night",
+          "tooltip": "When enabled, town NPCs can spawn and respawn at night.\nThis includes the Old Man.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "TownNPCSpawnRateMultiplier",
+          "kind": "property",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                1,
+                10
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:GuideVoodooDoll] Town NPC Spawn Rate Multiplier",
+          "tooltip": "Directly multiply the rate at which town NPCs spawn and respawn.\nThis reduces waiting times if a boss or event wipes your whole town.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "PlayerRespawnTime_BossAlive",
+          "kind": "property",
+          "clrType": "System.Int32",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                15,
+                60
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                1
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                15
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:Stopwatch] Boss Fight Player Respawn Time",
+          "tooltip": "Sets the respawn time for players when a boss is alive, in seconds. This applies equally in single player and multiplayer.\nWhen no boss is alive, players will respawn in 3 seconds in both single player and multiplayer.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BossHealthBoost",
+          "kind": "property",
+          "clrType": "System.Single",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "SliderColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.SliderColorAttribute",
+              "ctorArgs": [
+                224,
+                165,
+                56,
+                128
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "RangeAttribute",
+              "fullName": "Terraria.ModLoader.Config.RangeAttribute",
+              "ctorArgs": [
+                0,
+                900
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "IncrementAttribute",
+              "fullName": "Terraria.ModLoader.Config.IncrementAttribute",
+              "ctorArgs": [
+                25
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DrawTicksAttribute",
+              "fullName": "Terraria.ModLoader.Config.DrawTicksAttribute",
+              "ctorArgs": [],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                0
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:LifeCrystal] Boss Health Boost Percentage",
+          "tooltip": "Globally boosts the health of all bosses by the specified percentage.\nThis stacks with multiplayer boss health boosts.\nDoes not affect bosses that are already spawned.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "BossesStopWeather",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:CalamityMod/TorrentialTear] Bosses Stop Weather",
+          "tooltip": "When enabled, many late game bosses will stop all rain and related weather when spawned.\nEnable if you have performance issues during late game boss fights.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DefaultDashEnabled",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "BaseBoosts"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:Tabi] Default Dash",
+          "tooltip": "Gives the player a very weak dash by default that requires no equipment or items to use.\nThis dash will be replaced by any other available dash, including those from other mods.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Base Stat Boosts"
+        },
+        {
+          "name": "FasterBaseSpeed",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:HermesBoots] Increase Base Movement Speed",
+          "tooltip": "Increases the player's base movement speed substantially by always giving them +50% movement speed.\nThis setting does nothing if the mod Terraria Overhaul is loaded.\nCalamity is balanced around this setting being enabled.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "FasterRopeClimbSpeed",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:Rope] Increase Rope Climb Speed",
+          "tooltip": "Increases the player's rope climb speed substantially by increasing acceleration and deceleration while on a rope.\nCalamity is balanced around this setting being enabled.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "FasterJumpSpeed",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:FrogLeg] Increase Base Jump Speed",
+          "tooltip": "Slightly increases the player's base jump speed.\nCalamity is balanced around this setting being enabled.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "FasterTilePlacement",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:ArchitectGizmoPack] Increase Base Building Speed",
+          "tooltip": "Substantially increases how rapidly the player can place tiles and walls.\nThis config stacks with the Brick Layer, Portable Cement Mixer and other accessories.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "NerfExpertDebuffs",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "HeaderAttribute",
+              "fullName": "Terraria.ModLoader.Config.HeaderAttribute",
+              "ctorArgs": [
+                "ExpertMaster"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:AnkhCharm] Remove Increased Debuff Duration",
+          "tooltip": "Disables Expert Mode doubling (and Master Mode tripling) the duration of debuffs on the player.\nCalamity is balanced around this setting being enabled.",
+          "initializer": {
+            "kind": "none"
+          },
+          "header": "Expert and Master Mode Changes"
+        },
+        {
+          "name": "ChilledWaterRework",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:ArcticDivingGear] Chilled Water Rework",
+          "tooltip": "When enabled, water in the Snow and Ice biomes will rapidly drain the player's breath instead of inflicting Chilled.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "RemoveLavaDropsFromLavaSlimes",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:LavaWaders] Remove Lava Drops From Lava Slimes",
+          "tooltip": "When enabled, Lava Slimes will be prevented from dropping lava in Expert Mode.",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "ForceTownSafety",
+          "kind": "property",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "BackgroundColorAttribute",
+              "fullName": "Terraria.ModLoader.Config.BackgroundColorAttribute",
+              "ctorArgs": [
+                192,
+                54,
+                64,
+                192
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "[i:Sunflower] Force Town Safety",
+          "tooltip": "Counteracts Expert and Master Mode allowing enemies to spawn near towns by vastly decreasing spawn rates.\nThis can have unintended side effects such as making critters difficult to find.",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

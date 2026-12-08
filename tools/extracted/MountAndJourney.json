@@ -1,0 +1,127 @@
+{
+  "mod": "MountAndJourney",
+  "version": "0.96.4",
+  "tmlVersion": "2025.4.3.0",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2816205775\\2025.4\\MountAndJourney.tmod",
+  "configs": [
+    {
+      "type": "MountAndJourneyConfig",
+      "fullName": "MountAndJourney.Common.Configs.MountAndJourneyConfig",
+      "scope": "ClientSide",
+      "fileName": "MountAndJourney_MountAndJourneyConfig.json",
+      "displayName": "Mount And Journey Config",
+      "members": [
+        {
+          "name": "UseAlternateTextures",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Use Alternate Textures"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Changes certain mounts to use their original textures, useful if you are playing with a resource pack. \nNote that this will disable some animations"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Use Alternate Textures",
+          "tooltip": "Changes certain mounts to use their original textures, useful if you are playing with a resource pack. \nNote that this will disable some animations",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "UsePillarMountGlyphs",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Pillar mount glyph visuals"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Enables/disables the glowing glyph displayed behind the pillar mounts"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                true
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Pillar mount glyph visuals",
+          "tooltip": "Enables/disables the glowing glyph displayed behind the pillar mounts",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "MountDashKeybindOnly",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "LabelAttribute",
+              "fullName": "Terraria.ModLoader.Config.LabelAttribute",
+              "ctorArgs": [
+                "Disable mount dashing with double tap"
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "TooltipAttribute",
+              "fullName": "Terraria.ModLoader.Config.TooltipAttribute",
+              "ctorArgs": [
+                "Mounts will only dash with the Mount Dash keybind."
+              ],
+              "namedArgs": {}
+            },
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Disable mount dashing with double tap",
+          "tooltip": "Mounts will only dash with the Mount Dash keybind.",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

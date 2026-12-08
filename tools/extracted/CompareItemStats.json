@@ -1,0 +1,59 @@
+{
+  "mod": "CompareItemStats",
+  "version": "0.2.1.1",
+  "tmlVersion": "2024.10.3.0",
+  "tmodPath": "c:\\program files (x86)\\steam\\steamapps\\workshop\\content\\1281930\\2576847291\\2024.10\\CompareItemStats.tmod",
+  "configs": [
+    {
+      "type": "CISClientConfig",
+      "fullName": "CompareItemStats.CISClientConfig",
+      "scope": "ClientSide",
+      "fileName": "CompareItemStats_CISClientConfig.json",
+      "displayName": "Client Config",
+      "members": [
+        {
+          "name": "AlwaysShowComparison",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Always Show Comparison",
+          "tooltip": "If on, always displays comparison if it exists. Use the 'Auto Select' key to toggle it otherwise (usually <LeftShift>)",
+          "initializer": {
+            "kind": "none"
+          }
+        },
+        {
+          "name": "DontShowHintTooltip",
+          "kind": "field",
+          "clrType": "System.Boolean",
+          "attributes": [
+            {
+              "type": "DefaultValueAttribute",
+              "fullName": "System.ComponentModel.DefaultValueAttribute",
+              "ctorArgs": [
+                false
+              ],
+              "namedArgs": {}
+            }
+          ],
+          "label": "Don't Show Hint Tooltip",
+          "tooltip": "If on, won't show the tooltip that tells you to how to show the comparison",
+          "initializer": {
+            "kind": "none"
+          }
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "errors": []
+}

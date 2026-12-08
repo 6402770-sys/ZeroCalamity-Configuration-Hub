@@ -1,0 +1,133 @@
+# ZERO Configuration Manager — Spec
+
+Standalone Windows 11 x64 desktop app that manages **client-side** tModLoader mod configs for the
+**ZERO: CALAMITY CO-OP** modpack only. Not a universal mod manager. Offline, no telemetry, no admin rights.
+
+## 1. Facts established from the real environment (2026-12-08)
+
+- tModLoader save dir: `<Documents>\My Games\Terraria\tModLoader` (Documents may be OneDrive-redirected;
+  resolve with `Environment.GetFolderPath(SpecialFolder.MyDocuments)`). Variants: `tModLoader-preview`, `tModLoader-dev`.
+- Config dir: `<save dir>\ModConfigs\<ModInternalName>_<ConfigClassName>.json` (e.g. `FancyLighting_LightingConfig.json`).
+- **tModLoader only writes non-default values** to these files, and a file only exists once the user saved that config.
+  Missing property = default value. Missing file = all defaults. Creating a file / adding a property is valid.
+- Enums are written as **integers** unless the field carries `[JsonConverter(typeof(StringEnumConverter))]`.
+- Floats are written as JSON numbers (e.g. `1.1999999`).
+- Some configs are `.nbt` (e.g. `MagicStorage_Options.nbt`): never touched.
+- Enabled mods: `<save dir>\Mods\enabled.json` (JSON string array of internal names, 90 entries).
+- Last loaded versions: `<save dir>\LastLaunchedMods.txt` (lines `<InternalName> <version>`).
+- Installed mod files: Steam workshop `steamapps\workshop\content\1281930\<workshopId>\<tmlVersion>\<Mod>.tmod`
+  (several tML-version folders per mod; tML uses the newest folder not newer than itself), plus optional local
+  `<save dir>\Mods\*.tmod`.
+- Install dir: `<SteamLibrary>\steamapps\common\tModLoader` (contains `tModLoader.dll`, bundled `dotnet\`).
+  Steam path from `HKCU\Software\Valve\Steam\SteamPath`; extra libraries from `steamapps\libraryfolders.vdf`;
+  tModLoader appid **1281930**.
+- Running game = a process whose main module lives under the tModLoader install dir (bundled `dotnet\dotnet.exe`),
+  or any `dotnet`/`tModLoader` process whose main window title starts with `tModLoader` / `Terraria`.
+- Mod list differs from the original brief: e.g. Fancy Lighting, Lights, Better Blending, Loot Beams,
+  Terraria Ambience, Boss Checklist, Recipe Browser, High FPS Support, Cooler Item Visual Effect, Improved Torches,
+  Fancy Whips, Better Zoom are installed; Atmospheric Torches/Lava, Rain Plus Plus, Realistic Sky, Improved Movement
+  Visuals, Fancy Hooks and Flails, Beefier Weapon Sounds, Stormdark UI, Nuka's Inventory Tweaks, Better Tooltips are
+  **not** installed. The installed collection is the source of truth.
+
+## 2. Goals / non-goals
+
+Goals: dashboard, 5 official performance presets + CUSTOM, category pages (Graphics & Lighting, Audio & Ambience,
+Interface & HUD, Accessibility, Advanced), personal profiles with import/export, automatic backups and restore,
+safe transactional writes, running-game detection with deferred apply.
+
+Non-goals: gameplay/balance/server-side configs, world files, mod files, Terraria `config.json`, `.nbt` configs,
+installing/updating mods, other modpacks or games, network features, FPS estimates.
+
+## 3. Stack
+
+C# 14 / .NET 10 (`net10.0`, `net10.0-windows` for WPF), built with the installed .NET SDK 11. WPF + MVVM
+(CommunityToolkit.Mvvm), System.Text.Json (`JsonNode` for documents), Microsoft.Extensions.DependencyInjection,
+Microsoft.Extensions.Logging (own small file logger), xUnit. Extractor tool: System.Reflection.MetadataLoadContext.
+
+## 4. Architecture
+
+```
+src/Zero.ConfigManager.Core      net10.0 class library, no UI types
+  Discovery/   SteamLocator, TmlInstallLocator, TmlSaveDirResolver, TmlEnvironment, InstalledModScanner (enabled.json, LastLaunchedMods, .tmod headers)
+  Registry/    CompatibilityRegistry model + loader (embedded Data/registry.json)
+  Configs/     ModConfigDocument (JsonNode, preserves unknown props), SettingValidator, ConfigStore,
+               ConfigWatcher (external changes)
+  Transactions/ ConfigTransaction: validate → backup → temp write → atomic replace → verify → rollback
+  Backups/     BackupService (timestamped sets + manifest, retention never removes last valid set)
+  Presets/     PresetEngine (embedded Data/presets.json), preview + apply via transaction, active-preset detection
+  Profiles/    ProfileService (versioned JSON), import validation + preview
+  Process/     GameProcessMonitor (polling, IProcessProbe abstraction for tests)
+  Changes/     PendingChangeSet (staged edits, apply-after-game-closes)
+  AppData/     AppPaths (%LOCALAPPDATA%\ZeroConfigManager\{Backups,Profiles,Logs,settings.json}), AppSettings
+src/Zero.ConfigManager.App       net10.0-windows WPF exe (MVVM, DI composition root, ZERO theme)
+tools/Zero.ConfigManager.Extractor  console: reads .tmod files, dumps ModConfig metadata → JSON (dev-time)
+tests/Zero.ConfigManager.Tests   xUnit, temp dirs + fixture configs only
+```
+
+### Registry (`Core/Data/registry.json`) — generated, never hand-edited
+Generated by `Extractor build-registry` from `tools/extracted/*.json` + `tools/registry-curation.json`.
+```json
+{ "schemaVersion": 1, "modpackId": "zero-calamity-coop", "modpackName": "ZERO: CALAMITY CO-OP",
+  "generatedUtc": "2026-12-08T00:00:00Z",
+  "mods": [ { "internalName": "FancyLighting", "displayName": "Fancy Lighting", "testedVersion": "1.2.11",
+    "configs": [ { "className": "LightingConfig", "fileName": "FancyLighting_LightingConfig.json",
+      "displayName": "Quality Settings", "scope": "ClientSide",
+      "settings": [ { "key": "QualityPreset", "label": "Quality Preset", "description": "tooltip text or empty",
+        "header": "optional section header or null",
+        "category": "Graphics|Audio|Interface|Accessibility|Advanced", "alsoIn": ["Accessibility"],
+        "type": "bool|int|float|enum|string", "clrType": "FancyLighting.Config.Enums.SettingsPreset",
+        "default": 50, "defaultKnown": true,
+        "min": null, "max": null, "step": null, "slider": false,
+        "options": [ { "value": 50, "label": "Medium Preset" } ], "enumAsString": false,
+        "reloadRequired": false } ] } ] } ] }
+```
+- `type` mapping: Boolean→bool; Int32/Int64/Byte/SByte/Int16/UInt16→int (Byte implies min 0 max 255 when no Range);
+  Single/Double→float; enum→enum (`options` from enum members, `value` = integer, or member name when
+  `enumAsString`); String→string (`options` from `[OptionStrings]`, values are the strings; no options = free text).
+  Every other CLR type (Color, Vector2, lists, dictionaries, definitions, arrays, objects) is unsupported and skipped.
+- `default`: `[DefaultValue]` value; else constant initializer read from constructor IL; else CLR default when the
+  constructor never assigns the member; otherwise `null` with `defaultKnown: false`.
+- `min`/`max` from `[Range]` (or curation `set`), `step` from `[Increment]`, `slider` from `[Slider]`.
+- Validation accepts `default` even when it lies outside `min..max` (e.g. FancyLighting `ThreadCount` default -1).
+- Keys are JSON property names; nested paths use `.` (e.g. `distortConfigs.Available`).
+- Only `ClientSide` configs. Curation decides inclusion/category; gameplay-affecting settings are excluded.
+
+### Presets (`Core/Data/presets.json`)
+`[ { "id": "potato|low|medium|high|ultra", "name", "description", "hardware", "visualSummary", "tradeoffs",
+     "overrides": [ { "mod": "FancyLighting", "config": "LightingConfig", "key": "QualityPreset", "value": 0 } ] } ]`
+Every override must reference a registry setting; the engine rejects anything else. Uncovered settings keep
+their current value. Active preset = the preset whose overrides all match current effective values
+(effective = file value, else registry default); none matches → CUSTOM.
+
+### Profiles (`%LOCALAPPDATA%\ZeroConfigManager\Profiles\*.zcprofile.json`)
+```json
+{ "format": "zero-config-profile", "formatVersion": 1, "configSchemaVersion": 1,
+  "modpackId": "zero-calamity-coop", "name": "", "description": "", "type": "personal",
+  "createdUtc": "", "appVersion": "", "modVersions": { "FancyLighting": "1.2.11" },
+  "coverage": [ "FancyLighting/LightingConfig" ],
+  "settings": { "FancyLighting/LightingConfig": { "QualityPreset": 60 } } }
+```
+Only registry settings. Import: validate format/modpackId/types/ranges, drop unknown settings with warnings,
+warn on missing mods and version mismatches, show preview, backup, apply transactionally.
+Official profiles (POTATO…ULTRA) are the presets, read-only.
+
+### Write safety
+All writes go through `ConfigTransaction`: refuse when the game is running; validate every value; create one backup
+set of every affected file (recording files that did not exist); write `*.tmp` next to target; `File.Replace`/move;
+re-read and verify JSON parses and values match; on any failure restore all files of the transaction from the
+backup set. Only property-level edits on the parsed document: never rebuild a file from scratch, preserve unknown
+properties and order. Writing a value equal to the default is allowed (tML accepts it).
+
+## 5. UX
+
+Dark ZERO theme with centralized tokens (`Themes/Tokens.xaml`): bg #101216, bg2 #191D24, surface #202630,
+accent #3D8BFF, text #F3F5F8, text2 #929CAB, success #43C98B, warning #E9B44C, error #EF6464.
+Left nav rail: Dashboard, Performance, Graphics & Lighting, Audio & Ambience, Interface & HUD, Accessibility,
+Advanced, Profiles, Backups, Settings. Top bar: search box (filters settings across categories), game-running
+banner, pending-changes bar (Apply / Discard / "Apply when game closes"). Settings rendered by type-driven
+templates (toggle, slider+value, dropdown, text) inside reusable SettingCard with description tooltip,
+"modified" dot, per-setting reset. Toasts for results, confirm dialogs for destructive actions.
+
+## 6. MVP definition of done
+See the user brief's definition of done; all items apply. Settings not mappable are listed in
+`docs/CONFIGURATION_SUPPORT.md` as "pending discovery" instead of being invented.
