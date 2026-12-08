@@ -217,7 +217,7 @@ public class ServerViewModelTests
         Assert.Equal(expected.ChangeCount, rows.Count);
         Assert.All(rows, r => Assert.True(r.HasReason, r.Path));
         Assert.Equal("200", rows.Single(r => r.Path == "NoConsume_PotionRequirement").DesiredText);
-        Assert.Contains("default (3", vm.LivesNoteText);
+        Assert.Contains("Vanilla", vm.LivesNoteText); // CHALLENGE keeps Vanilla lives: limited lives would add difficulty
         Assert.True(vm.CanApply);
         Assert.All(ServerFiles.Where(f => f != TestData.ImproveServerFile), f => Assert.False(File.Exists(sandbox.ConfigPath(f))));
 
@@ -258,7 +258,7 @@ public class ServerViewModelTests
         Assert.Equal("challenge", vm.ActivePresetId);
         Assert.Equal(["CHALLENGE"], vm.Cards.Where(c => c.IsActive).Select(c => c.Name));
         Assert.Equal(200, (int)sandbox.ReadConfig(TestData.ImproveServerFile)["NoConsume_PotionRequirement"]!);
-        Assert.False(sandbox.ReadConfig("DefinitiveMultiplayer_ServerConfig.json").ContainsKey("BossFightLives")); // lives back to the mod's 3
+        Assert.Equal(6, (int)sandbox.ReadConfig("DefinitiveMultiplayer_ServerConfig.json")["BossFightLives"]!); // Vanilla in every preset
     }
 
     [Fact]

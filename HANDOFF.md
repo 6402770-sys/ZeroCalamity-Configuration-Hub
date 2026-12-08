@@ -2,21 +2,18 @@
 
 Read first: `CLAUDE.md`, `docs/PLAN.md`, `docs/SPEC.md`, `docs/UI.md`, `filemap.md`.
 Commits on main: 80bd3a2 (app), c7e7fb7 (sandbox/tests/fixes), 9f85b82 (server-config tool + applied ZERO server
-settings), 0205654 (Server page in the app). Talk to the user in Spanish; code/docs in English (server-config docs and
-`_reasons` in Spanish).
+settings), 0205654 (Server page in the app), d6cfaa7 (server presets). Talk to the user in Spanish; code/docs in English
+(server-config docs and `_reasons` in Spanish).
 
-## IN PROGRESS (2026-12-08): server-side PRESETS — worker was running, NOT committed
-User asked for server presets: RELAXED (more comfort) / STANDARD (= current desired state, unchanged) / CHALLENGE (fewer
-conveniences). Hard rules for all: no boss/enemy stats, AI, loot probabilities, difficulty/Revengeance, world gen,
-progression; UsefulNPCs martian/oldChampion off, ImproveGame WorldFeaturePanel off and NoBiomeSpread false everywhere;
-CHALLENGE only removes conveniences (never buffs enemies). Planned layout: `server-config/presets/{relaxed,standard,challenge}.json`
-embedded in Core; `server-config ... --preset <id>`; `ServerConfigService.Plan/ApplyAsync(presetId)` + `DetectActive()`;
-Server page with 3 preset cards (Performance-card style, ACTIVE chip, "Custom" when none matches); Spanish comparison
-table in `docs/CONFIGURACION_SERVIDOR.md`; screenshots to `%TEMP%\claude\s\145532742178\scratchpad\serverpresets\`.
-If the session was cut: check `git status` / those files; finish or re-delegate; then review RELAXED/CHALLENGE values
-against the hard rules, run `dotnet test ZeroConfigManager.slnx`, `server-config plan --preset standard` on the REAL save
-dir must report 0 changes (read-only), republish exe, ask the user before committing.
-The real ModConfigs currently hold STANDARD (applied 13:04, backup `%LOCALAPPDATA%\ZeroConfigManager\ServerConfigBackups\20261208-130450`).
+## Current state (2026-12-08): server presets DONE and committed (d6cfaa7)
+- Re-verified after the session cut: `dotnet test` green (Core 186, App 89, Extractor 35); `server-config plan --preset standard`
+  on the REAL save dir = 0 changes (read-only). Release exe (13:46) matches HEAD source.
+- The real ModConfigs hold STANDARD (applied 13:04, backup `%LOCALAPPDATA%\ZeroConfigManager\ServerConfigBackups\20261208-130450`).
+- Orchestrator review of RELAXED/CHALLENGE vs the hard rules: OK. User decision (2026-12-08): CHALLENGE also uses
+  DefinitiveMultiplayer `BossFightLives` = 6 (Vanilla) — a lives cap would add difficulty. Done (not committed): challenge.json
+  value + reason + intent, doc (row moved to "Iguales en los tres"), ServerViewModelTests, hard-rule guard in ServerPresetTests
+  (BossFightLives 6 in every preset). 21 keys now differ between presets. Tests green, STANDARD on real dir = 0 changes, exe republished 13:55.
+- Pending for the user: `/spread` once per world; group review of RELAXED/CHALLENGE; dedicated-server copy stays manual.
 
 ## State (2026-12-08): all PLAN tasks done + follow-up round done
 - Registry: 52 mods, 60 configs, 529 client-side settings (generated: `Extractor build-registry`). Presets: 5 x 39 overrides.
@@ -76,7 +73,7 @@ The real ModConfigs currently hold STANDARD (applied 13:04, backup `%LOCALAPPDAT
 ## Server presets (2026-12-08, not committed)
 - Three presets, one JSON each in `server-config/presets/`: **RELAXED** (comfort 3), **STANDARD** (= the previously applied desired state, values and reasons unchanged; moved from
   `server-config/zero-server-config.json` + `_meta` id/name/description/intent/comfort/order), **CHALLENGE** (comfort 1). Same declarative semantics; every preset manages the same
-  set of configs (all ServerSide). 22 keys differ between presets: table + reasoning + rejected keys in `docs/CONFIGURACION_SERVIDOR.md` ("Presets de servidor").
+  set of configs (all ServerSide). 21 keys differ between presets (22 before CHALLENGE lives moved to Vanilla): table + reasoning + rejected keys in `docs/CONFIGURACION_SERVIDOR.md` ("Presets de servidor").
 - Core: `ServerPreset` (new), `ServerConfigDefinition.Presets/DefaultPreset/FindPreset/Errors` (no more `Desired`/`Validation`), `ServerConfigService.Presets/Plan(id)/PlanAll()/ApplyAsync(id)/DetectActive()`;
   backup reason "Server preset <NAME>" (was "Server config ZERO"; old sets still restore). `ServerConfigPlanner` now writes a changed file in a deterministic order (unmanaged props first,
   in their order, then the preset's props in preset order) so RELAXED -> CHALLENGE -> STANDARD is byte-identical to STANDARD directly (existing Extractor planner test updated for this).

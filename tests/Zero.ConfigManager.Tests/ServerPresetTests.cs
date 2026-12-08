@@ -299,6 +299,7 @@ public class ServerPresetTests
             Assert.Equal("false", preset.ValueFor("UsefulNPCs/UsefulConfig", "oldChampion")?.ToJsonString());
             Assert.Equal("false", preset.ValueFor("ImproveGame/ImproveConfigs", "WorldFeaturePanel")?.ToJsonString()); // secret-seed panel
             Assert.Equal("false", preset.ValueFor("ImproveGame/ImproveConfigs", "NoBiomeSpread")?.ToJsonString());   // evil spread allowed
+            Assert.Equal("6", preset.ValueFor("DefinitiveMultiplayer/ServerConfig", "BossFightLives")?.ToJsonString()); // Vanilla lives: a lives cap adds difficulty
             Assert.Equal("\"Disabled\"", preset.ValueFor("miningcracks_take_on_luiafk/LuiAFKConfig", "harvesterAvailability")?.ToJsonString()); // no AFK loot
             Assert.Equal("false", preset.ValueFor("miningcracks_take_on_luiafk/LuiAFKConfig", "manaEnable")?.ToJsonString());
             Assert.Equal("\"Disabled\"", preset.ValueFor("miningcracks_take_on_luiafk/LuiAFKConfig", "vanillaPotionsEnable")?.ToJsonString());

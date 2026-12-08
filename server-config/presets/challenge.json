@@ -7,7 +7,7 @@
     "order": 3,
     "comfort": 1,
     "description": "Terraria con comodidades, pero te lo ganas: sin atajos de consumibles ni recolectores.",
-    "intent": "Quitar comodidades, nunca añadir dificultad: pociones infinitas con 200 unidades, munición infinita solo en Hardmode con 3996, menos alcance y velocidad de herramientas, cultivos y mercader sin ayudas, tiendas de suministros desactivadas, Ore Excavator corto y vidas de jefe del mod (3). Conserva el almacenamiento y las funciones cooperativas.",
+    "intent": "Quitar comodidades, nunca añadir dificultad: pociones infinitas con 200 unidades, munición infinita solo en Hardmode con 3996, menos alcance y velocidad de herramientas, cultivos y mercader sin ayudas, tiendas de suministros desactivadas, Ore Excavator corto y vidas de jefe en Vanilla (el límite de 3 vidas sería dificultad añadida). Conserva el almacenamiento y las funciones cooperativas.",
     "date": "2026-12-08",
     "semantics": "Declarativo: para cada config ServerSide gestionada, las claves listadas toman el valor indicado y cualquier otro miembro conocido vuelve a su valor por defecto (se elimina del archivo). Las propiedades desconocidas se conservan. Ver docs/CONFIGURACION_SERVIDOR.md.",
     "metadataSource": "tools/extracted (extraído 2026-12-08)",
@@ -52,7 +52,7 @@
       "meleeModifyLevel": "Overhaul cambia hitbox y ritmo del cuerpo a cuerpo; VisualOnly deja solo los efectos visuales."
     },
     "DefinitiveMultiplayer/ServerConfig": {
-      "BossFightLives": "Vidas de combate de jefe del mod (3 por jugador): valor por defecto de Definitive Multiplayer, sin tocar la vida ni el daño de los jefes."
+      "BossFightLives": "Vidas de combate de jefe en Vanilla (sin límite): el límite de 3 vidas por jugador del mod sería dificultad añadida, y CHALLENGE solo quita comodidades."
     },
     "FancyWhips/FancyWhipsConfig": {
       "DefaultHitboxes": "Hitboxes vanilla de los látigos."
@@ -116,6 +116,9 @@
   },
   "CoolerItemVisualEffect/ServerConfig": {
     "meleeModifyLevel": "VisualOnly"
+  },
+  "DefinitiveMultiplayer/ServerConfig": {
+    "BossFightLives": 6
   },
   "FancyWhips/FancyWhipsConfig": {
     "DefaultHitboxes": true

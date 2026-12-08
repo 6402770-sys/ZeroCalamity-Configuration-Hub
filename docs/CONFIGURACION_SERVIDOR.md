@@ -206,7 +206,6 @@ Tampoco se tocan configs de cliente ni se inventan claves (todo se valida contra
 
 | Mod / clave | Defecto | RELAXED | STANDARD | CHALLENGE | Por qué |
 |---|---|---|---|---|---|
-| DefinitiveMultiplayer `BossFightLives` | 3 | 6 (Vanilla) | 6 (Vanilla) | (defecto) 3 | Vidas por jugador y combate de jefe: Vanilla = sin límite. CHALLENGE usa el valor del mod; no se toca la vida ni el daño de los jefes. |
 | Fargowiltas `UnlimitedPotionBuffsOn120` | true | (defecto) true | false | false | Pociones y cebo infinitos de Fargo solo en RELAXED; en los otros, QoT es el único sistema de pociones infinitas. |
 | Quality of Terraria `NoConsume_PotionRequirement` | 30 | (defecto) 30 | 100 | 200 | Unidades que hay que tener para que una poción de buff sea infinita: RELAXED = mod; STANDARD = 100; CHALLENGE = el doble de coste de elaboración. |
 | Quality of Terraria `GrabDistance` | 0 | 10 | 5 | 2 | Alcance de recogida (casillas): menos paseos a cambio de nada. |
@@ -229,7 +228,8 @@ Tampoco se tocan configs de cliente ni se inventan claves (todo se valida contra
 | Useful NPCs `hephaestus` | true | (defecto) true | (defecto) true | false | CHALLENGE: menas y tesoros de cofre se consiguen explorando. |
 | Useful NPCs `alchemist` | true | (defecto) true | (defecto) true | false | CHALLENGE: las pociones se elaboran, no se compran a 50 de plata. |
 
-Iguales en los tres presets (no por defecto): CoolerItemVisualEffect `meleeModifyLevel` VisualOnly, FancyWhips `DefaultHitboxes`,
+Iguales en los tres presets (no por defecto): CoolerItemVisualEffect `meleeModifyLevel` VisualOnly, DefinitiveMultiplayer
+`BossFightLives` 6 (Vanilla; en CHALLENGE también, porque el límite de 3 vidas sería dificultad añadida), FancyWhips `DefaultHitboxes`,
 QoT `SuperVault`/`SuperVoidVault`/`SmartVoidVault` (almacenamiento), `ModifyPlayerPlaceSpeed`, `NoConsume_Ammo` y
 `NoConsume_Projectile` false, `NoCD_FishermanQuest` ResetFish, `LavalessLavaSlime`, `StaffOfRegenerationAutomaticPlanting`,
 `NoBiomeSpread` false, `BombsNotDamage` Item, `DisableNonPlayerBombsExplosions` FTW, `WorldFeaturePanel` false, LuiAFK
@@ -261,7 +261,7 @@ QoT) y las funciones cooperativas (mapa compartido, pings, espectador, teletrans
 - **App**: página **Server** → tres tarjetas (nombre, descripción, medidor de comodidad de 3 segmentos, chip ACTIVE en la detectada).
   Elegir una tarjeta muestra sus diferencias con tus archivos; **Apply <NOMBRE>** (confirmación con el nombre del preset) la aplica.
   Copia de seguridad con motivo `Server preset <NOMBRE>`, restaurable desde Backups. Si ningún preset cuadra, aparece la nota "Custom".
-  La nota del grupo sobre `BossFightLives` cambia con el preset (Vanilla en RELAXED/STANDARD; 3 en CHALLENGE).
+  La nota del grupo sobre `BossFightLives` (Vanilla en los tres presets) sigue visible: confirmar con el grupo.
 - **Herramienta**: `server-config plan --preset challenge` (solo lectura) / `apply --preset relaxed`. Sin `--preset`: `standard`.
 - **Servidor dedicado**: igual que antes (§1): aplicar en una carpeta de prueba o con `--save-dir` y copiar los archivos con el servidor detenido.
 
