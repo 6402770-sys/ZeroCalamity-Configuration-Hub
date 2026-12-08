@@ -12,6 +12,12 @@ public interface IGameProcessMonitor
 
     /// <summary>Probes now (synchronously) and updates <see cref="IsGameRunning"/>.</summary>
     void RefreshNow();
+
+    /// <summary>Starts background polling. Monitors that need no polling (fakes) keep the default no-op.</summary>
+    void Start() { }
+
+    /// <summary>Stops background polling.</summary>
+    void Stop() { }
 }
 
 /// <summary>Detection rules, separated so they are trivially testable.</summary>

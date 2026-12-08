@@ -23,11 +23,12 @@ public sealed class AppController : IDisposable
     private readonly ModAvailability _availability;
     private readonly ConfigStore _store;
     private readonly CompatibilityRegistry _registry;
-    private readonly GameProcessMonitor _monitor;
+    private readonly IGameProcessMonitor _monitor;
     private readonly ConfigWatcher _watcher;
     private readonly DeferredApplyCoordinator _deferred;
     private readonly ConfigTransactionService _transaction;
     private readonly PendingChangeSet _pending;
+    private readonly PendingChangePersistence _persistence;
     private readonly BackupService _backups;
     private readonly AppState _state;
     private readonly IToastService _toasts;
@@ -38,8 +39,9 @@ public sealed class AppController : IDisposable
     private bool _disposed;
 
     public AppController(AppSettingsStore settings, DiscoveryService discovery, TmlEnvironment environment, ModAvailability availability,
-        ConfigStore store, CompatibilityRegistry registry, GameProcessMonitor monitor, ConfigWatcher watcher,
-        DeferredApplyCoordinator deferred, ConfigTransactionService transaction, PendingChangeSet pending, BackupService backups,
+        ConfigStore store, CompatibilityRegistry registry, IGameProcessMonitor monitor, ConfigWatcher watcher,
+        DeferredApplyCoordinator deferred, ConfigTransactionService transaction, PendingChangeSet pending, PendingChangePersistence persistence,
+        BackupService backups,
         AppState state, IToastService toasts, IUiDispatcher ui, ILogger<AppController> logger)
     {
         _settings = settings;
@@ -53,6 +55,7 @@ public sealed class AppController : IDisposable
         _deferred = deferred;
         _transaction = transaction;
         _pending = pending;
+        _persistence = persistence;
         _backups = backups;
         _state = state;
         _toasts = toasts;
@@ -70,10 +73,13 @@ public sealed class AppController : IDisposable
         {
             await _settings.LoadAsync();
             await DiscoverAndLoadAsync();
+            var restored = await _persistence.RestoreAsync();
             WireEvents();
             _monitor.Start();
             _state.SetGameRunning(_monitor.IsGameRunning);
             _state.SyncPending();
+            if (restored > 0)
+                _toasts.Info($"Restored {restored} pending change{(restored == 1 ? "" : "s")} from your last session.", "Pending changes");
             await EnsureFirstRunSnapshotAsync();
             await _state.RefreshAsync();
         }

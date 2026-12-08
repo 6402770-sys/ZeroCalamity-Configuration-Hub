@@ -18,13 +18,17 @@ public sealed class TmlInstallLocator(ILogger<TmlInstallLocator> logger)
         var manual = SteamLocator.NormalizePath(manualInstallDir);
         if (manual is not null)
         {
-            if (IsValidInstallDir(manual)) return new TmlInstallLocation(manual, LibraryOf(manual), true);
+            if (IsValidInstallDir(manual))
+            {
+                var cased = PathCasing.GetOnDiskPath(manual);
+                return new TmlInstallLocation(cased, LibraryOf(cased), true);
+            }
             logger.LogWarning("Manual tModLoader folder {Dir} does not contain {Dll}; falling back to detection", manual, DllName);
         }
         foreach (var lib in libraries)
         {
             var dir = Path.Combine(lib, "steamapps", "common", "tModLoader");
-            if (IsValidInstallDir(dir)) return new TmlInstallLocation(dir, lib, false);
+            if (IsValidInstallDir(dir)) return new TmlInstallLocation(PathCasing.GetOnDiskPath(dir), lib, false);
         }
         return null;
     }

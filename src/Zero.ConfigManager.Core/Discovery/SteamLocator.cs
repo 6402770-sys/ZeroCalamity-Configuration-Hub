@@ -18,7 +18,7 @@ public sealed class SteamLocator(IRegistryReader registry, ILogger<SteamLocator>
         foreach (var c in candidates)
         {
             var path = NormalizePath(c);
-            if (path is not null && Directory.Exists(path)) return path;
+            if (path is not null && Directory.Exists(path)) return PathCasing.GetOnDiskPath(path);
         }
         logger.LogInformation("Steam installation not found in the registry");
         return null;
@@ -32,7 +32,9 @@ public sealed class SteamLocator(IRegistryReader registry, ILogger<SteamLocator>
         void Add(string? p)
         {
             var path = NormalizePath(p);
-            if (path is not null && Directory.Exists(path) && seen.Add(path)) result.Add(path);
+            if (path is null || !Directory.Exists(path)) return;
+            path = PathCasing.GetOnDiskPath(path);
+            if (seen.Add(path)) result.Add(path);
         }
 
         var root = FindSteamRoot();

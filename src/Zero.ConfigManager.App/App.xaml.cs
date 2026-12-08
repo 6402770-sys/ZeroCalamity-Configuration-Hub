@@ -6,22 +6,15 @@ using Zero.ConfigManager.App.Infrastructure;
 using Zero.ConfigManager.App.Services;
 using Zero.ConfigManager.App.ViewModels;
 using Zero.ConfigManager.Core.AppData;
-using Zero.ConfigManager.Core.Backups;
-using Zero.ConfigManager.Core.Changes;
-using Zero.ConfigManager.Core.Configs;
-using Zero.ConfigManager.Core.Discovery;
 using Zero.ConfigManager.Core.Presets;
-using Zero.ConfigManager.Core.Process;
-using Zero.ConfigManager.Core.Profiles;
 using Zero.ConfigManager.Core.Registry;
-using Zero.ConfigManager.Core.Transactions;
 
 namespace Zero.ConfigManager.App;
 
 /// <summary>Composition root: single instance, logging, fatal-error handling, DI container, startup.</summary>
 public partial class App : Application
 {
-    private const string MutexName = @"Local\ZeroConfigManager.SingleInstance";
+    private const string MutexBaseName = @"Local\ZeroConfigManager.SingleInstance";
     private const string AppTitle = "ZERO Configuration Manager";
 
     private Mutex? _singleInstance;
@@ -33,7 +26,18 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
-        _singleInstance = new Mutex(true, MutexName, out var createdNew);
+        var overrides = StartupOptions.Parse(e.Args, out var optionError);
+        if (overrides is null)
+        {
+            MessageBox.Show($"{optionError}\n\n{StartupOptions.Usage}", AppTitle, MessageBoxButton.OK, MessageBoxImage.Warning);
+            Shutdown(2);
+            return;
+        }
+
+        // A sandbox (own data root) may run next to the real app, so its instance lock is per data root.
+        var mutexName = overrides.DataRoot is null ? MutexBaseName : MutexBaseName + "." + Convert.ToHexString(
+            System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(overrides.DataRoot.ToUpperInvariant())))[..16];
+        _singleInstance = new Mutex(true, mutexName, out var createdNew);
         if (!createdNew)
         {
             _singleInstance.Dispose();
@@ -47,7 +51,7 @@ public partial class App : Application
         AppPaths paths;
         try
         {
-            paths = AppPaths.CreateDefault();
+            paths = overrides.DataRoot is { } root ? new AppPaths(root) : AppPaths.CreateDefault();
             paths.EnsureCreated();
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -59,6 +63,8 @@ public partial class App : Application
 
         _fileLog = new FileLoggerProvider(paths.Logs, keepFiles: 7);
         _log = _fileLog.CreateLogger("App");
+        if (overrides.IsSandbox)
+            _log.LogInformation("Sandbox mode: data root {DataRoot}, save folder {SaveDir}", paths.Root, overrides.SaveDir ?? "(automatic)");
         InstallGlobalHandlers();
 
         CompatibilityRegistry registry;
@@ -80,7 +86,7 @@ public partial class App : Application
 
         try
         {
-            _services = BuildServices(paths, registry, presets);
+            _services = BuildServices(paths, registry, presets, overrides);
             var window = new MainWindow(_services.GetRequiredService<MainViewModel>());
             MainWindow = window;
             window.Show();
@@ -100,7 +106,7 @@ public partial class App : Application
         catch (Exception ex) { ReportUnhandled(ex, "startup"); }
     }
 
-    private ServiceProvider BuildServices(AppPaths paths, CompatibilityRegistry registry, IReadOnlyList<PerformancePreset> presets)
+    private ServiceProvider BuildServices(AppPaths paths, CompatibilityRegistry registry, IReadOnlyList<PerformancePreset> presets, RuntimeOverrides overrides)
     {
         var s = new ServiceCollection();
 
@@ -111,61 +117,7 @@ public partial class App : Application
             b.AddProvider(_fileLog!);
             b.AddProvider(new DebugLoggerProvider());
         });
-
-        // Core
-        s.AddSingleton(paths);
-        s.AddSingleton(registry);
-        s.AddSingleton(presets);
-        s.AddSingleton<AppSettingsStore>();
-        s.AddSingleton<IAppSettingsProvider>(sp => sp.GetRequiredService<AppSettingsStore>());
-        s.AddSingleton<TmlEnvironment>();
-        s.AddSingleton<ModAvailability>();
-        s.AddSingleton<PendingChangeSet>();
-        s.AddSingleton<IRegistryReader, WindowsRegistryReader>();
-        s.AddSingleton<SteamLocator>();
-        s.AddSingleton<TmlInstallLocator>();
-        s.AddSingleton<IUserFolders, EnvironmentUserFolders>();
-        s.AddSingleton<TmlSaveDirResolver>();
-        s.AddSingleton<InstalledModScanner>();
-        s.AddSingleton<DiscoveryService>();
-        s.AddSingleton<ConfigStore>();
-        s.AddSingleton<ConfigWatcher>();
-        s.AddSingleton<IConfigWriteNotifier>(sp => sp.GetRequiredService<ConfigWatcher>());
-        s.AddSingleton<BackupStore>();
-        s.AddSingleton<BackupService>();
-        s.AddSingleton<IProcessProbe, SystemProcessProbe>();
-        s.AddSingleton<GameProcessMonitor>();
-        s.AddSingleton<IGameProcessMonitor>(sp => sp.GetRequiredService<GameProcessMonitor>());
-        s.AddSingleton<ConfigTransactionService>();
-        s.AddSingleton<IConfigTransaction>(sp => sp.GetRequiredService<ConfigTransactionService>());
-        s.AddSingleton<DeferredApplyCoordinator>();
-        s.AddSingleton<PresetEngine>();
-        s.AddSingleton<ProfileService>();
-        s.AddSingleton<DefaultsService>();
-
-        // App services
-        s.AddSingleton<IUiDispatcher, WpfUiDispatcher>();
-        s.AddSingleton<ToastService>();
-        s.AddSingleton<IToastService>(sp => sp.GetRequiredService<ToastService>());
-        s.AddSingleton<DialogService>();
-        s.AddSingleton<IDialogService>(sp => sp.GetRequiredService<DialogService>());
-        s.AddSingleton<IShellService, ShellService>();
-        s.AddSingleton<IPageFactory, PageFactory>();
-        s.AddSingleton<INavigationService, NavigationService>();
-        s.AddSingleton<AppState>();
-        s.AddSingleton<AppController>();
-        s.AddSingleton<SettingsViewModelFactory>();
-        s.AddSingleton<ApplyFlow>();
-
-        // View models
-        s.AddSingleton<PendingBarViewModel>();
-        s.AddSingleton<MainViewModel>();
-        s.AddTransient<DashboardViewModel>();
-        s.AddTransient<PerformanceViewModel>();
-        s.AddTransient<ProfilesViewModel>();
-        s.AddTransient<BackupsViewModel>();
-        s.AddTransient<SettingsPageViewModel>();
-        s.AddTransient<SearchViewModel>();
+        s.AddZeroServices(paths, registry, presets, overrides);
 
         return s.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true, ValidateOnBuild = false });
     }

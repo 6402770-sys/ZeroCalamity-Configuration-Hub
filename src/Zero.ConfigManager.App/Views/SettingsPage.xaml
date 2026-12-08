@@ -56,7 +56,7 @@
                 <StackPanel>
                     <TextBlock Text="ModConfigs folder" Style="{StaticResource BodyStrongText}" />
                     <TextBlock Text="{Binding ModConfigsDirText}" Style="{StaticResource FolderPath}" ToolTip="{Binding ModConfigsDirText}" />
-                    <TextBlock Text="Always the ModConfigs folder inside the save folder." Style="{StaticResource CaptionText}" Margin="0,2,0,0" />
+                    <TextBlock Text="Cannot be changed on its own: tModLoader always reads ModConfigs from inside the save folder, so it follows the save folder above." Style="{StaticResource CaptionText}" Margin="0,2,0,0" />
                 </StackPanel>
             </StackPanel>
         </Border>

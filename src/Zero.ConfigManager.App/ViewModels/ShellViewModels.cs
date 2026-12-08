@@ -59,10 +59,12 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     /// <summary>Delay between the last keystroke and running the search.</summary>
     public static readonly TimeSpan SearchDebounce = TimeSpan.FromMilliseconds(200);
 
-    public MainViewModel(INavigationService navigation, AppState state, PendingBarViewModel pendingBar, ToastService toasts, DialogService dialogs, IUiDispatcher ui)
+    public MainViewModel(INavigationService navigation, AppState state, PendingBarViewModel pendingBar, ToastService toasts, DialogService dialogs, IUiDispatcher ui,
+        RuntimeOverrides? overrides = null)
     {
         _navigation = navigation;
         _ui = ui;
+        Overrides = overrides ?? RuntimeOverrides.None;
         State = state;
         PendingBar = pendingBar;
         Toasts = toasts;
@@ -79,6 +81,15 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     }
 
     public AppState State { get; }
+
+    public RuntimeOverrides Overrides { get; }
+
+    /// <summary>True when started with --data-root and/or --save-dir (a "Sandbox" chip is shown in the nav rail).</summary>
+    public bool IsSandbox => Overrides.IsSandbox;
+
+    public string SandboxTooltip => "Started with sandbox options."
+        + "\nData folder: " + (Overrides.DataRoot ?? "default")
+        + "\nSave folder: " + (Overrides.SaveDir ?? "automatic");
 
     public PendingBarViewModel PendingBar { get; }
 

@@ -19,6 +19,7 @@ public sealed partial class SettingsPageViewModel : PageViewModelBase
     private readonly AppController _controller;
     private readonly AppState _state;
     private readonly AppPaths _paths;
+    private readonly RuntimeOverrides _overrides;
     private readonly CompatibilityRegistry _registry;
     private readonly IDialogService _dialogs;
     private readonly IShellService _shell;
@@ -27,8 +28,10 @@ public sealed partial class SettingsPageViewModel : PageViewModelBase
     private bool _loading = true;
 
     public SettingsPageViewModel(AppSettingsStore settings, AppController controller, AppState state, AppPaths paths, CompatibilityRegistry registry,
-        IDialogService dialogs, IShellService shell, IToastService toasts, ILogger<SettingsPageViewModel> logger)
+        IDialogService dialogs, IShellService shell, IToastService toasts, ILogger<SettingsPageViewModel> logger,
+        RuntimeOverrides? overrides = null)
     {
+        _overrides = overrides ?? RuntimeOverrides.None;
         _settings = settings;
         _controller = controller;
         _state = state;
@@ -60,7 +63,9 @@ public sealed partial class SettingsPageViewModel : PageViewModelBase
 
     public string InstallSourceText => IsInstallManual ? "Set manually" : "Detected automatically";
 
-    public string SaveSourceText => IsSaveManual ? "Set manually" : "Detected automatically";
+    public string SaveSourceText => _overrides.SaveDir is not null
+        ? "Forced by --save-dir (sandbox, not remembered)"
+        : IsSaveManual ? "Set manually" : "Detected automatically";
 
     [ObservableProperty]
     private bool _applyWhenClosed;

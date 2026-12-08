@@ -139,8 +139,11 @@
                     <ItemsControl ItemsSource="{Binding NavGroups}" ItemTemplate="{StaticResource NavGroupTemplate}" Focusable="False" />
                 </ScrollViewer>
 
-                <!-- Game status pill -->
-                <Border Grid.Row="2" Margin="12,8,12,16" Padding="12,8" CornerRadius="{StaticResource RadiusPill}"
+                <!-- Sandbox chip (only in sandbox mode) + game status pill -->
+                <StackPanel Grid.Row="2">
+                <c:StatusChip Text="Sandbox" Kind="Warning" HorizontalAlignment="Center" Margin="12,0,12,0" ToolTip="{Binding SandboxTooltip}"
+                              Visibility="{Binding IsSandbox, Converter={StaticResource BoolToVisibility}}" />
+                <Border Margin="12,8,12,16" Padding="12,8" CornerRadius="{StaticResource RadiusPill}"
                         Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource StrokeBrush}" BorderThickness="1"
                         ToolTip="{Binding GameStatusText}">
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
@@ -150,6 +153,7 @@
                                    Visibility="{Binding IsNavCompact, Converter={StaticResource InvertedBoolToVisibility}}" />
                     </StackPanel>
                 </Border>
+                </StackPanel>
             </Grid>
         </Border>
 

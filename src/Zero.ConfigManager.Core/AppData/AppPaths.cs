@@ -16,6 +16,7 @@ public sealed class AppPaths
     public string Profiles => Path.Combine(Root, "Profiles");
     public string Logs => Path.Combine(Root, "Logs");
     public string SettingsFile => Path.Combine(Root, "settings.json");
+    public string PendingFile => Path.Combine(Root, "pending.json");
 
     /// <summary>Default root: %LOCALAPPDATA%\ZeroConfigManager (composition root only; computes a path, touches no disk).</summary>
     public static AppPaths CreateDefault()

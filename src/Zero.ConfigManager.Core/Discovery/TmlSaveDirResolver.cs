@@ -58,7 +58,11 @@ public sealed class TmlSaveDirResolver(IUserFolders folders, ILogger<TmlSaveDirR
         var manual = SteamLocator.NormalizePath(manualSaveDir);
         if (manual is not null)
         {
-            if (Directory.Exists(manual)) return new TmlSaveDirLocation(manual, true, HasData(manual));
+            if (Directory.Exists(manual))
+            {
+                manual = PathCasing.GetOnDiskPath(manual);
+                return new TmlSaveDirLocation(manual, true, HasData(manual));
+            }
             logger.LogWarning("Manual save folder {Dir} does not exist; falling back to detection", manual);
         }
 
@@ -66,10 +70,10 @@ public sealed class TmlSaveDirResolver(IUserFolders folders, ILogger<TmlSaveDirR
         foreach (var c in GetCandidates())
         {
             if (!Directory.Exists(c)) continue;
-            if (HasData(c)) return new TmlSaveDirLocation(c, false, true);
+            if (HasData(c)) return new TmlSaveDirLocation(PathCasing.GetOnDiskPath(c), false, true);
             firstExisting ??= c;
         }
-        return firstExisting is null ? null : new TmlSaveDirLocation(firstExisting, false, false);
+        return firstExisting is null ? null : new TmlSaveDirLocation(PathCasing.GetOnDiskPath(firstExisting), false, false);
     }
 
     private static bool HasData(string dir)

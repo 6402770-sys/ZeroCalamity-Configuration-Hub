@@ -7,6 +7,7 @@
     <Project Path="tools/Zero.ConfigManager.Extractor/Zero.ConfigManager.Extractor.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Zero.ConfigManager.App.Tests/Zero.ConfigManager.App.Tests.csproj" />
     <Project Path="tests/Zero.ConfigManager.Tests/Zero.ConfigManager.Tests.csproj" />
   </Folder>
 </Solution>

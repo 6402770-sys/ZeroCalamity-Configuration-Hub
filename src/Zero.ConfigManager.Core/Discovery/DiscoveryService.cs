@@ -14,7 +14,8 @@ public sealed class DiscoveryService(
     CompatibilityRegistry registry,
     IAppSettingsProvider settings,
     TmlEnvironment environment,
-    ILogger<DiscoveryService> logger)
+    ILogger<DiscoveryService> logger,
+    RuntimeOverrides? overrides = null)
 {
     /// <summary>Discovers everything and publishes the folders to the shared <see cref="TmlEnvironment"/>.</summary>
     public async Task<DiscoveryResult> DiscoverAsync(CancellationToken ct = default)
@@ -42,10 +43,13 @@ public sealed class DiscoveryService(
                 : "The tModLoader install folder was not found in your Steam libraries. Running-game detection is limited; you can set the folder in Settings."));
 
         // Save folder
-        var save = saveResolver.Resolve(s.ManualSaveDir);
-        if (!string.IsNullOrWhiteSpace(s.ManualSaveDir) && save is not { IsManual: true })
-            problems.Add(new(ProblemSeverity.Warning, "ManualSaveInvalid",
-                $"The save folder set in Settings ('{s.ManualSaveDir}') does not exist, so it was ignored."));
+        var forcedSave = overrides?.SaveDir;
+        var manualSave = !string.IsNullOrWhiteSpace(forcedSave) ? forcedSave : s.ManualSaveDir;
+        var save = saveResolver.Resolve(manualSave);
+        if (!string.IsNullOrWhiteSpace(manualSave) && save is not { IsManual: true })
+            problems.Add(new(ProblemSeverity.Warning, "ManualSaveInvalid", !string.IsNullOrWhiteSpace(forcedSave)
+                ? $"The save folder given with --save-dir ('{manualSave}') does not exist, so it was ignored."
+                : $"The save folder set in Settings ('{manualSave}') does not exist, so it was ignored."));
         string? configsDir = null;
         if (save is null)
         {
