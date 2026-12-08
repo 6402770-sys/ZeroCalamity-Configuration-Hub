@@ -5,6 +5,81 @@
              xmlns:vm="clr-namespace:Zero.ConfigManager.App.ViewModels"
              x:Name="Page">
     <UserControl.Resources>
+        <!-- Plain clickable host: all visuals live in the card template (same as the Performance page) -->
+        <Style x:Key="CardButton" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{StaticResource AccentFocusVisual}" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Stretch" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- One server preset card: name, ACTIVE chip, one-line description and the 3-segment comfort meter. -->
+        <DataTemplate x:Key="ServerPresetCardTemplate" DataType="{x:Type vm:ServerPresetCardViewModel}">
+            <Button Style="{StaticResource CardButton}" Command="{Binding DataContext.SelectCardCommand, ElementName=Page}" CommandParameter="{Binding}">
+                <Border Padding="16" BorderThickness="1" CornerRadius="{StaticResource RadiusCard}">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Background" Value="{StaticResource SurfaceBrush}" />
+                            <Setter Property="BorderBrush" Value="{StaticResource StrokeBrush}" />
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="{StaticResource SurfaceHoverBrush}" />
+                                </Trigger>
+                                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                    <Setter Property="Background" Value="{StaticResource SurfaceHoverBrush}" />
+                                    <Setter Property="BorderBrush" Value="{StaticResource StrokeStrongBrush}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                    <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <StackPanel>
+                        <Grid>
+                            <c:SpacedTextBlock SpacedText="{Binding Name}" Style="{StaticResource TitleText}" Spacing="1" IsUpperCase="True" VerticalAlignment="Center" />
+                            <c:StatusChip Text="ACTIVE" Kind="Success" HorizontalAlignment="Right"
+                                          Visibility="{Binding IsActive, Converter={StaticResource BoolToVisibility}}" />
+                        </Grid>
+                        <TextBlock Text="{Binding Description}" Style="{StaticResource CaptionText}" Margin="0,4,0,0" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"
+                                   LineHeight="16" LineStackingStrategy="BlockLineHeight" MaxHeight="48" ToolTip="{Binding Description}" />
+                        <TextBlock Text="Comfort" Style="{StaticResource CaptionText}" Margin="0,12,0,4" />
+                        <ItemsControl ItemsSource="{Binding Segments}" Margin="0,0,0,2">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Rows="1" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Height="6" CornerRadius="3" Margin="0,0,3,0">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Background" Value="{StaticResource StrokeStrongBrush}" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding}" Value="True">
+                                                        <Setter Property="Background" Value="{StaticResource AccentBrush}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </Button>
+        </DataTemplate>
+
         <!-- One config card: optional sub-header, then one row per property. -->
         <DataTemplate x:Key="ConfigGroupTemplate" DataType="{x:Type vm:ServerConfigGroupViewModel}">
             <Border Style="{StaticResource CardBorder}" Padding="16,12" Margin="0,0,0,8">
@@ -72,21 +147,43 @@
             <StackPanel>
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="ZERO server configuration" Style="{StaticResource TitleText}" VerticalAlignment="Center" />
-                    <c:StatusChip Text="{Binding StatusText}" Kind="{Binding StatusKind}" Margin="16,0,0,0" />
                 </StackPanel>
                 <TextBlock Style="{StaticResource BodyText}" Foreground="{StaticResource Text2Brush}" TextWrapping="Wrap" Margin="0,12,0,0"
                            Text="These settings only take effect for whoever hosts: singleplayer, host-and-play, or a dedicated server (copy the files to its ModConfigs)." />
                 <TextBlock Style="{StaticResource BodyText}" Foreground="{StaticResource Text2Brush}" TextWrapping="Wrap" Margin="0,4,0,0"
                            Text="The host's values are synced to every client when they join, so friends do not need to change anything." />
+                <TextBlock Text="{Binding SkippedText}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,12,0,0"
+                           Visibility="{Binding HasSkipped, Converter={StaticResource BoolToVisibility}}" />
+                <Button Content="Open ModConfigs folder" HorizontalAlignment="Left" Margin="0,16,0,0" Command="{Binding OpenFolderCommand}" />
+            </StackPanel>
+        </Border>
+
+        <!-- Presets -->
+        <c:SpacedTextBlock SpacedText="Server presets" Style="{StaticResource OverlineText}" Margin="0,28,0,10" />
+        <ItemsControl ItemsSource="{Binding Cards}" ItemTemplate="{StaticResource ServerPresetCardTemplate}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <c:ResponsivePanel MinItemWidth="220" MaxColumns="3" Spacing="12" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+        </ItemsControl>
+        <TextBlock Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="2,10,0,0"
+                   Visibility="{Binding IsCustom, Converter={StaticResource BoolToVisibility}}"
+                   Text="Custom: your server config files match none of the presets. Pick one and apply it to replace them." />
+
+        <!-- Selected preset -->
+        <Border Style="{StaticResource CardBorder}" Padding="24,20" Margin="0,12,0,0">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <c:SpacedTextBlock SpacedText="{Binding SelectedName}" Style="{StaticResource TitleText}" Spacing="1" IsUpperCase="True" VerticalAlignment="Center" />
+                    <c:StatusChip Text="{Binding StatusText}" Kind="{Binding StatusKind}" Margin="16,0,0,0" />
+                </StackPanel>
+                <TextBlock Text="{Binding SelectedIntent}" Style="{StaticResource BodyText}" Foreground="{StaticResource Text2Brush}"
+                           TextWrapping="Wrap" Margin="0,12,0,0" />
                 <TextBlock Text="{Binding SummaryText}" Style="{StaticResource CaptionText}" Margin="0,12,0,0"
                            Visibility="{Binding HasDifferences, Converter={StaticResource BoolToVisibility}}" />
-                <TextBlock Text="{Binding SkippedText}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,6,0,0"
-                           Visibility="{Binding HasSkipped, Converter={StaticResource BoolToVisibility}}" />
-                <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
-                    <Button Content="Apply ZERO server config" Style="{StaticResource AccentButton}" Command="{Binding ApplyCommand}"
-                            ToolTip="{Binding ApplyTooltip}" ToolTipService.ShowOnDisabled="True" />
-                    <Button Content="Open ModConfigs folder" Margin="8,0,0,0" Command="{Binding OpenFolderCommand}" />
-                </StackPanel>
+                <Button Content="{Binding ApplyText}" Style="{StaticResource AccentButton}" HorizontalAlignment="Left" Margin="0,16,0,0"
+                        Command="{Binding ApplyCommand}" ToolTip="{Binding ApplyTooltip}" ToolTipService.ShowOnDisabled="True" />
             </StackPanel>
         </Border>
 
@@ -107,7 +204,7 @@
         <Border Style="{StaticResource CardBorder}" Padding="20" Visibility="{Binding IsApplied, Converter={StaticResource BoolToVisibility}}">
             <StackPanel>
                 <TextBlock Text="Everything matches" Style="{StaticResource SubtitleText}" />
-                <TextBlock Text="Your server config files already have the ZERO values. Nothing to change." Style="{StaticResource CaptionText}"
+                <TextBlock Text="Your server config files already have the values of this preset. Nothing to change." Style="{StaticResource CaptionText}"
                            TextWrapping="Wrap" Margin="0,4,0,0" />
             </StackPanel>
         </Border>
@@ -143,7 +240,7 @@
                     <TextBlock Text="Group decision" Style="{StaticResource BodyStrongText}" />
                 </StackPanel>
                 <TextBlock Style="{StaticResource BodyText}" Foreground="{StaticResource Text2Brush}" TextWrapping="Wrap" Margin="0,6,0,0"
-                           Text="Definitive Multiplayer boss-fight lives are set to Vanilla (unlimited). Confirm this with the group before playing." />
+                           Text="{Binding LivesNoteText}" />
             </StackPanel>
         </Border>
     </StackPanel>

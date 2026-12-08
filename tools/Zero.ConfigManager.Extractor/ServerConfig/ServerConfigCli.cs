@@ -14,14 +14,22 @@ public static class ServerConfigCli
 {
     private const string Usage = """
         Uso:
-          server-config validate [--file <json>] [--extracted <dir>]
-          server-config plan     [--file <json>] [--extracted <dir>] [--save-dir <dir>]
-          server-config apply    [--file <json>] [--extracted <dir>] [--save-dir <dir>] [--backup-root <dir>]
+          server-config validate [--preset <id> | --file <json>] [--extracted <dir>]
+          server-config plan     [--preset <id> | --file <json>] [--extracted <dir>] [--save-dir <dir>]
+          server-config apply    [--preset <id> | --file <json>] [--extracted <dir>] [--save-dir <dir>] [--backup-root <dir>]
           server-config restore  <carpetaCopia> [--save-dir <dir>] [--backup-root <dir>]
           server-config export-registry [--extracted <dir>] [--curation <json>] [--out <json>]
-        Por defecto: --file server-config/zero-server-config.json, --extracted tools/extracted,
-        --save-dir detectada automáticamente, --backup-root %LOCALAPPDATA%\ZeroConfigManager\ServerConfigBackups.
+        Presets (relaxed, standard, challenge): server-config/presets/<id>.json. plan y apply usan standard si no se indica
+        --preset; validate sin --preset ni --file valida todos. --file (un JSON propio) tiene prioridad sobre --preset.
+        Por defecto: --extracted tools/extracted, --save-dir detectada automáticamente,
+        --backup-root %LOCALAPPDATA%\ZeroConfigManager\ServerConfigBackups.
         """;
+
+    /// <summary>Carpeta (relativa a la raíz del repo) con los presets: <c>&lt;id&gt;.json</c>.</summary>
+    public static readonly string PresetsDir = Path.Combine("server-config", "presets");
+
+    /// <summary>El preset que usan plan/apply cuando no se indica ninguno.</summary>
+    public const string DefaultPreset = "standard";
 
     /// <summary>Punto de entrada; <paramref name="args"/> empieza tras "server-config".</summary>
     public static int Run(string[] args, TextWriter? output = null, IProcessProbe? probe = null)
@@ -52,6 +60,8 @@ public static class ServerConfigCli
 
     private static int Validate(Dictionary<string, string> opts, TextWriter o)
     {
+        if (!opts.ContainsKey("file") && !opts.ContainsKey("preset"))
+            return ValidateAll(opts, o);
         var (metadata, desired, validation) = LoadAndValidate(opts, o);
         o.WriteLine($"Metadatos: {metadata.ManagedServerConfigs.Count()} configs de servidor gestionadas " +
                     $"(excluidos: {string.Join(", ", ServerConfigRules.ExcludedMods)}).");
@@ -59,13 +69,41 @@ public static class ServerConfigCli
         return validation.IsValid ? 0 : 1;
     }
 
+    /// <summary>Valida cada <c>server-config/presets/*.json</c> contra los metadatos y que su id coincida con el nombre del archivo.</summary>
+    private static int ValidateAll(Dictionary<string, string> opts, TextWriter o)
+    {
+        if (!Directory.Exists(PresetsDir)) throw new ServerConfigException($"No existe la carpeta de presets: {PresetsDir}", 2);
+        var files = Directory.GetFiles(PresetsDir, "*.json").Order(StringComparer.Ordinal).ToList();
+        if (files.Count == 0) throw new ServerConfigException($"No hay presets en {PresetsDir}", 2);
+        var metadata = ServerMetadataLoader.Load(opts.GetValueOrDefault("extracted") ?? Path.Combine("tools", "extracted"));
+        var failed = 0;
+        foreach (var file in files)
+        {
+            o.WriteLine($"== {Path.GetFileName(file)}");
+            var desired = DesiredServerConfig.Load(Path.GetFullPath(file));
+            var validation = desired.Validate(metadata);
+            foreach (var w in validation.Warnings) o.WriteLine($"AVISO: {w}");
+            foreach (var e in validation.Errors) o.WriteLine($"ERROR: {e}");
+            var id = (desired.Meta["id"] as System.Text.Json.Nodes.JsonValue)?.GetValue<string>() ?? "";
+            var idOk = string.Equals(id, Path.GetFileNameWithoutExtension(file), StringComparison.OrdinalIgnoreCase);
+            if (!idOk) o.WriteLine($"ERROR: _meta.id '{id}' no coincide con el nombre del archivo.");
+            var ok = validation.IsValid && idOk;
+            if (!ok) failed++;
+            o.WriteLine(ok
+                ? $"Validación correcta ({validation.Resolved.Values.Sum(r => r.Count)} valores en {validation.Resolved.Count} configs)."
+                : $"Validación fallida: {validation.Errors.Count + (idOk ? 0 : 1)} error(es).");
+        }
+        o.WriteLine($"Presets validados: {files.Count - failed} de {files.Count}.");
+        return failed == 0 ? 0 : 1;
+    }
+
     private static int Plan(Dictionary<string, string> opts, TextWriter o)
     {
-        var (metadata, _, validation) = LoadAndValidate(opts, o);
+        var (metadata, desired, validation) = LoadAndValidate(opts, o);
         if (!validation.IsValid) return 1;
         var saveDir = ResolveSaveDir(opts);
         var modConfigs = Path.Combine(saveDir, "ModConfigs");
-        o.WriteLine($"Plan (solo lectura) para: {modConfigs}");
+        o.WriteLine($"Plan (solo lectura) del preset {PresetLabel(desired)} para: {modConfigs}");
         ReportSaveDirChecks(saveDir, metadata, validation, o);
         var plans = ServerConfigPlanner.Build(metadata, validation, modConfigs);
         PrintPlans(plans, o);
@@ -78,7 +116,7 @@ public static class ServerConfigCli
         if (!validation.IsValid) return 1;
         var saveDir = ResolveSaveDir(opts);
         var modConfigs = Path.Combine(saveDir, "ModConfigs");
-        o.WriteLine($"Aplicando en: {modConfigs}");
+        o.WriteLine($"Aplicando el preset {PresetLabel(desired)} en: {modConfigs}");
         ReportSaveDirChecks(saveDir, metadata, validation, o);
         var plans = ServerConfigPlanner.Build(metadata, validation, modConfigs);
         PrintPlans(plans, o);
@@ -124,7 +162,7 @@ public static class ServerConfigCli
     private static (ServerConfigMetadata, DesiredServerConfig, ServerConfigValidation) LoadAndValidate(Dictionary<string, string> opts, TextWriter o)
     {
         var extracted = opts.GetValueOrDefault("extracted") ?? Path.Combine("tools", "extracted");
-        var file = opts.GetValueOrDefault("file") ?? Path.Combine("server-config", "zero-server-config.json");
+        var file = ResolveDesiredFile(opts);
         if (!File.Exists(file)) throw new ServerConfigException($"No existe el archivo deseado: {file}", 2);
         var metadata = ServerMetadataLoader.Load(extracted);
         var desired = DesiredServerConfig.Load(Path.GetFullPath(file));
@@ -135,6 +173,20 @@ public static class ServerConfigCli
             ? $"Validación correcta ({validation.Resolved.Values.Sum(r => r.Count)} valores en {validation.Resolved.Count} configs)."
             : $"Validación fallida: {validation.Errors.Count} error(es).");
         return (metadata, desired, validation);
+    }
+
+    private static string PresetLabel(DesiredServerConfig desired)
+        => (desired.Meta["name"] as System.Text.Json.Nodes.JsonValue)?.GetValue<string>() is { Length: > 0 } name ? name : "(sin nombre)";
+
+    /// <summary><c>--file</c> (JSON propio) manda; si no, <c>--preset &lt;id&gt;</c> (por defecto standard) = <c>server-config/presets/&lt;id&gt;.json</c>.</summary>
+    private static string ResolveDesiredFile(Dictionary<string, string> opts)
+    {
+        if (opts.GetValueOrDefault("file") is { Length: > 0 } file) return file;
+        var preset = opts.GetValueOrDefault("preset");
+        if (string.IsNullOrWhiteSpace(preset)) preset = DefaultPreset;
+        if (preset.Any(c => !(char.IsAsciiLetterOrDigit(c) || c == '-')))
+            throw new ServerConfigException($"Id de preset no válido: '{preset}'.", 2);
+        return Path.Combine(PresetsDir, preset.ToLowerInvariant() + ".json");
     }
 
     private static string ResolveSaveDir(Dictionary<string, string> opts)

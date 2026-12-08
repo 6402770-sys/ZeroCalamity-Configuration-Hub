@@ -38,7 +38,7 @@ public static class PageCatalog
         new(PageKey.Accessibility, "Accessibility", "Comfort and readability options", "", NavGroup.Settings),
         new(PageKey.Advanced, "Advanced", "Technical and rarely changed options", "", NavGroup.Settings),
         new(PageKey.Profiles, "Profiles", "Save, share and apply setting profiles", "", NavGroup.Manage),
-        new(PageKey.Server, "Server", "Apply the ZERO server-side configuration for hosting", "", NavGroup.Manage),
+        new(PageKey.Server, "Server", "Pick a ZERO server preset for hosting", "", NavGroup.Manage),
         new(PageKey.Backups, "Backups", "Restore earlier versions of your config files", "", NavGroup.Manage),
         new(PageKey.Settings, "Settings", "Folders, behaviour and about", "", NavGroup.Manage),
     ];

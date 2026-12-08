@@ -1,0 +1,172 @@
+{
+  "_meta": {
+    "modpack": "ZERO: CALAMITY CO-OP",
+    "modpackId": "zero-calamity-coop",
+    "id": "challenge",
+    "name": "CHALLENGE",
+    "order": 3,
+    "comfort": 1,
+    "description": "Terraria con comodidades, pero te lo ganas: sin atajos de consumibles ni recolectores.",
+    "intent": "Quitar comodidades, nunca añadir dificultad: pociones infinitas con 200 unidades, munición infinita solo en Hardmode con 3996, menos alcance y velocidad de herramientas, cultivos y mercader sin ayudas, tiendas de suministros desactivadas, Ore Excavator corto y vidas de jefe del mod (3). Conserva el almacenamiento y las funciones cooperativas.",
+    "date": "2026-12-08",
+    "semantics": "Declarativo: para cada config ServerSide gestionada, las claves listadas toman el valor indicado y cualquier otro miembro conocido vuelve a su valor por defecto (se elimina del archivo). Las propiedades desconocidas se conservan. Ver docs/CONFIGURACION_SERVIDOR.md.",
+    "metadataSource": "tools/extracted (extraído 2026-12-08)",
+    "excludedMods": [ "CalamityDecorativePotions", "NoxusBoss" ],
+    "modVersions": {
+      "AdvancedWorldGen": "3.1.7.10",
+      "AutoTrash": "0.8.1.1",
+      "BetterExtractinator": "1.2",
+      "BetterTaxes": "3.1.2",
+      "BlueMoon": "2.0.2.2",
+      "BuyableStrangeDyes": "1.2.1",
+      "CalamityMod": "2.2.4",
+      "CalamityRarities": "1.2.2",
+      "CalValEX": "11.4.2",
+      "CoolerItemVisualEffect": "0.1.20.4",
+      "DefinitiveMultiplayer": "0.1.9",
+      "ExpandedInventory": "0.4.1",
+      "FancyWhips": "1.1",
+      "Fargowiltas": "3.3.6.7",
+      "HighTrees": "1.1.1",
+      "ImproveGame": "1.8.3",
+      "MagicStorage": "0.7.0.11",
+      "MBStats": "0.4.10",
+      "miningcracks_take_on_luiafk": "1.2.5",
+      "MoreCritters": "0.5.4",
+      "NoFishingQuests": "3.2.0.5",
+      "NoMoreTombs": "2.1",
+      "OreExcavator": "0.8.9",
+      "PeacefulAether": "0.1.2",
+      "Pings": "0.3.0.4",
+      "PylonShield": "2.1.1",
+      "SharedMap": "0.1.5.2",
+      "ShimmerQoL": "1.1.5.5",
+      "SubworldLibrary": "2.3.0.1",
+      "UsefulNPCs": "3.0.4",
+      "WeaponDisplay": "1.20.1",
+      "WingSlotExtra": "1.4.9"
+    }
+  },
+  "_reasons": {
+    "CoolerItemVisualEffect/ServerConfig": {
+      "meleeModifyLevel": "Overhaul cambia hitbox y ritmo del cuerpo a cuerpo; VisualOnly deja solo los efectos visuales."
+    },
+    "DefinitiveMultiplayer/ServerConfig": {
+      "BossFightLives": "Vidas de combate de jefe del mod (3 por jugador): valor por defecto de Definitive Multiplayer, sin tocar la vida ni el daño de los jefes."
+    },
+    "FancyWhips/FancyWhipsConfig": {
+      "DefaultHitboxes": "Hitboxes vanilla de los látigos."
+    },
+    "Fargowiltas/FargoServerConfig": {
+      "UnlimitedPotionBuffsOn120": "Sin pociones ni cebo infinitos de Fargo: hay que reponer los consumibles."
+    },
+    "ImproveGame/ImproveConfigs": {
+      "SuperVault": "Almacenamiento: se conserva (no afecta a la dificultad).",
+      "SuperVoidVault": "Almacenamiento: recogida automática, se conserva.",
+      "SmartVoidVault": "Almacenamiento: recogida inteligente, se conserva.",
+      "GrabDistance": "Solo 2 casillas de alcance de recogida (el defecto es 0).",
+      "ExtraToolSpeed": "Herramientas algo más rápidas (0,25) en vez de 0,5.",
+      "ModifyPlayerPlaceSpeed": "Construcción rápida: comodidad de edificación que se conserva.",
+      "ModifyPlayerTileRange": "Alcance de colocación del mod (sin ampliar).",
+      "NoConsume_Ammo": "Sin munición infinita antes de Hardmode; la regla de Fargo (Hardmode + 3996) la sustituye.",
+      "NoConsume_Projectile": "Igual que la munición: armas arrojadizas sin infinito prematuro.",
+      "NoConsume_PotionRequirement": "Pociones infinitas con 200 unidades: el coste de elaboración es el doble que en STANDARD.",
+      "BedTimeRate": "Salto de noche más lento (40).",
+      "NoCD_FishermanQuest": "Misión nueva al instante (ResetFish): evita entregar decenas de misiones de golpe.",
+      "LavalessLavaSlime": "Redundante con Calamity; se mantiene.",
+      "AlchemyGrassGrowsFaster": "Las hierbas crecen a ritmo normal: hay que cultivarlas.",
+      "AlchemyGrassAlwaysBlooms": "Las hierbas florecen solo con sus condiciones normales.",
+      "PumpkinGrowsFaster": "Calabazas a ritmo normal.",
+      "StaffOfRegenerationAutomaticPlanting": "Comodidad de cultivo del propio objeto; se conserva.",
+      "NoBiomeSpread": "El mal y el Sagrado deben poder extenderse (ver Begone, Evil!).",
+      "BombsNotDamage": "Explosivos lanzados no rompen bloques: protege construcciones.",
+      "DisableNonPlayerBombsExplosions": "Solo actúa en mundos FTW.",
+      "BedOnlyOne": "En cooperativo el salto de tiempo requiere consenso (regla vanilla).",
+      "ICanSeeForeverAllBag": "Sin información extra de las bolsas (valor del mod).",
+      "ExStorageSearchDistance": "Rango del gestor de almacenamiento por defecto (11).",
+      "TravellingMerchantRefresh": "Sin re-tirar gratis la tienda del mercader: lo que ofrece es cuestión de suerte.",
+      "MinimapMark": "Sin localizadores de estructuras: hay que explorar.",
+      "WorldFeaturePanel": "El panel activa semillas secretas dentro del mundo, que cambian la dificultad."
+    },
+    "miningcracks_take_on_luiafk/LuiAFKConfig": {
+      "harvesterAvailability": "Los recolectores AFK dan botín raro de enemigos y cajas de pesca sin esfuerzo: desactivados.",
+      "potionsEnable": "QoT es el único sistema de pociones infinitas.",
+      "vanillaPotionsEnable": "Curación y maná infinitos cambian el combate; desactivado.",
+      "manaEnable": "El maná ilimitado elimina la gestión de recursos del mago.",
+      "rangerAmmo": "Sin munición infinita desde antes de Hardmode; queda solo la regla de Fargo.",
+      "thrownAmmo": "Sin arrojadizas infinitas con 999; queda solo la regla de Fargo."
+    },
+    "NoFishingQuests/Config": {
+      "useCustomCurrency": "Tienda del Pescador con Monedas de Pescador en vez de oro barato."
+    },
+    "OreExcavator/OreExcavatorConfig_Server": {
+      "recursionLimit": "Tope de 250 por excavación: vetas pequeñas, el resto a pico."
+    },
+    "UsefulNPCs/UsefulConfig": {
+      "dealer": "Sin Dealer: el stock del mercader viajero solo se consigue cuando visita.",
+      "hephaestus": "Sin Hephaestus: menas y tesoros de cofre se consiguen explorando.",
+      "alchemist": "Sin Alchemist: las pociones se elaboran, no se compran baratas.",
+      "martian": "Vendía monturas raras, llaves de bioma baratas y accesorios expertos.",
+      "oldChampion": "Duplica a Mutant/Deviantt de Fargo sin el requisito de haber matado a los enemigos."
+    },
+    "WeaponDisplay/ConfigurationServer": {
+      "UseHitbox": "Hitbox vanilla en lugar de la del barrido ampliado.",
+      "ItemAttackCD": "3 es casi vanilla; 4 daba más golpes por barrido."
+    }
+  },
+  "CoolerItemVisualEffect/ServerConfig": {
+    "meleeModifyLevel": "VisualOnly"
+  },
+  "FancyWhips/FancyWhipsConfig": {
+    "DefaultHitboxes": true
+  },
+  "Fargowiltas/FargoServerConfig": {
+    "UnlimitedPotionBuffsOn120": false
+  },
+  "ImproveGame/ImproveConfigs": {
+    "SuperVault": true,
+    "SuperVoidVault": true,
+    "SmartVoidVault": true,
+    "GrabDistance": 2,
+    "ExtraToolSpeed": 0.25,
+    "ModifyPlayerPlaceSpeed": true,
+    "NoConsume_Ammo": false,
+    "NoConsume_Projectile": false,
+    "NoConsume_PotionRequirement": 200,
+    "BedTimeRate": 40,
+    "NoCD_FishermanQuest": "ResetFish",
+    "LavalessLavaSlime": true,
+    "StaffOfRegenerationAutomaticPlanting": true,
+    "NoBiomeSpread": false,
+    "TravellingMerchantRefresh": false,
+    "MinimapMark": false,
+    "BombsNotDamage": "Item",
+    "DisableNonPlayerBombsExplosions": "FTW",
+    "WorldFeaturePanel": false
+  },
+  "miningcracks_take_on_luiafk/LuiAFKConfig": {
+    "harvesterAvailability": "Disabled",
+    "potionsEnable": false,
+    "vanillaPotionsEnable": "Disabled",
+    "manaEnable": false,
+    "rangerAmmo": 0,
+    "thrownAmmo": 0
+  },
+  "NoFishingQuests/Config": {
+    "useCustomCurrency": true
+  },
+  "OreExcavator/OreExcavatorConfig_Server": {
+    "recursionLimit": 250
+  },
+  "UsefulNPCs/UsefulConfig": {
+    "dealer": false,
+    "hephaestus": false,
+    "alchemist": false,
+    "martian": false,
+    "oldChampion": false
+  },
+  "WeaponDisplay/ConfigurationServer": {
+    "UseHitbox": false,
+    "ItemAttackCD": 3
+  }
+}

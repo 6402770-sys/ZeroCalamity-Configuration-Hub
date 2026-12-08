@@ -24,7 +24,7 @@ Package versions are central in `Directory.Packages.props`; shared properties (n
 | `Backups` | `BackupStore` (sets with manifest and SHA-256, retention pruning, never deletes the last valid set), `BackupService` (create, list, validate, delete, restore through the transaction). Kinds: Auto, Manual, Full. |
 | `Presets` | `PresetLoader`, `PresetEngine` (plan, apply, active-preset detection). |
 | `Profiles` | `ProfileService` (CRUD, export, import preview, apply), `DefaultsService` (reset to default), `ProfileDocument`. See [PROFILE_FORMAT.md](PROFILE_FORMAT.md). |
-| `ServerConfig` | `ServerConfigDefinition` (embedded `Data/server-registry.json` + `server-config/zero-server-config.json`), `DesiredServerConfig` (validation, `_reasons`), `ServerConfigPlanner` (declarative per-file plan), `ServerConfigService` (`Plan()` / `ApplyAsync()` through `WriteRawAsync`). Shared by the app and `Extractor server-config`. |
+| `ServerConfig` | `ServerConfigDefinition` (embedded `Data/server-registry.json` + the presets `server-config/presets/{relaxed,standard,challenge}.json`), `ServerPreset` (one preset: `_meta`, validated desired state), `DesiredServerConfig` (validation, `_reasons`), `ServerConfigPlanner` (declarative per-file plan, deterministic property order), `ServerConfigService` (`Presets`, `Plan(presetId)`, `ApplyAsync(presetId)`, `DetectActive()` through `WriteRawAsync`, backup reason "Server preset <NAME>"). Shared by the app and `Extractor server-config`. |
 | `Process` | `GameProcessMonitor` (polls every 2 s), `GameProcessDetector`, `IProcessProbe`/`SystemProcessProbe`. |
 
 ## Data flow

@@ -12,7 +12,7 @@ generated registry (52 mods, 60 configs, 529 settings; see [Configuration suppor
 - Per-setting reset to default and per-mod reset.
 - Personal profiles with export and import. See [Profile format](docs/PROFILE_FORMAT.md).
 - Automatic backups before every write, manual backups, full snapshots, restore of a whole set or of single files.
-- Server page: applies the ZERO server-side configuration (the host-side settings of the pack) with a per-key preview, reasons and the same backup/verify/rollback as every other write. See [Server config](docs/CONFIGURACION_SERVIDOR.md) (Spanish).
+- Server page: three server presets (RELAXED / STANDARD / CHALLENGE) for the host-side settings of the pack, with an ACTIVE marker, a per-key preview, reasons and the same backup/verify/rollback as every other write. See [Server config](docs/CONFIGURACION_SERVIDOR.md) (Spanish).
 - Running-game detection: edits are staged and can be applied automatically when tModLoader closes.
 - Dark ZERO theme.
 
@@ -22,7 +22,7 @@ generated registry (52 mods, 60 configs, 529 settings; see [Configuration suppor
 - Writes are atomic (temp file then replace), verified by re-reading, and rolled back from the backup set on any failure.
 - Only the properties being changed are edited on the parsed JSON; unknown properties and their order are preserved.
 - No writes while tModLoader is running (re-checked just before writing).
-- The app never touches gameplay configs, mod files, worlds, `.nbt` configs or Terraria executables. It writes the `ClientSide` configs of the registry and, only from the Server page, the `ServerSide` configs listed in `server-config/zero-server-config.json` (and never for a mod that is not installed).
+- The app never touches gameplay configs, mod files, worlds, `.nbt` configs or Terraria executables. It writes the `ClientSide` configs of the registry and, only from the Server page, the `ServerSide` configs of the chosen preset in `server-config/presets/` (and never for a mod that is not installed).
 - Offline, no telemetry, no administrator rights.
 
 ## Where app data lives

@@ -91,8 +91,34 @@ public static class ServerConfigPlanner
         }
 
         // Un archivo que no existe y no necesita valores no se crea (ausente = todo por defecto).
-        if (plan.HasChanges) plan.NewContent = doc.ToBytes();
+        if (plan.HasChanges)
+        {
+            // Orden determinista: así el resultado no depende del historial (RELAXED -> CHALLENGE -> STANDARD = STANDARD directo).
+            CanonicalizeOrder(doc.Root, desired);
+            plan.NewContent = doc.ToBytes();
+        }
         return plan;
+    }
+
+    /// <summary>
+    /// Las propiedades de primer nivel que no gestiona el estado deseado (desconocidas, objetos con restos) conservan su orden relativo
+    /// y van primero; después van las deseadas, en el orden del archivo deseado. Solo se reescribe un archivo que ya tiene cambios.
+    /// </summary>
+    private static void CanonicalizeOrder(JsonObject root, IReadOnlyList<(string Path, JsonNode Value)> desired)
+    {
+        var order = new List<string>();
+        foreach (var (path, _) in desired)
+        {
+            var top = path.Split('.')[0];
+            if (!order.Contains(top, StringComparer.Ordinal)) order.Add(top);
+        }
+        var managed = order.Where(root.ContainsKey).ToList();
+        foreach (var key in managed)
+        {
+            var node = root[key];
+            root.Remove(key);
+            root.Add(key, node);
+        }
     }
 
     /// <summary>Rutas (hoja) de miembros conocidos presentes en el JSON, en orden de aparición.</summary>

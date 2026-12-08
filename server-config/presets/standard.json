@@ -1,7 +1,13 @@
 {
   "_meta": {
     "modpack": "ZERO: CALAMITY CO-OP",
-    "id": "zero-calamity-coop",
+    "modpackId": "zero-calamity-coop",
+    "id": "standard",
+    "name": "STANDARD",
+    "order": 2,
+    "comfort": 2,
+    "description": "El equilibrio de ZERO: mucha comodidad y la progresión de Calamity intacta.",
+    "intent": "Quitar trabajo repetitivo y conservar la progresión con sentido: una sola fuente de pociones infinitas (100 unidades), munición infinita solo en Hardmode, recolectores AFK desactivados y vidas de jefe en Vanilla.",
     "date": "2026-12-08",
     "semantics": "Declarativo: para cada config ServerSide gestionada, las claves listadas toman el valor indicado y cualquier otro miembro conocido vuelve a su valor por defecto (se elimina del archivo). Las propiedades desconocidas se conservan. Ver docs/CONFIGURACION_SERVIDOR.md.",
     "metadataSource": "tools/extracted (extraído 2026-12-08)",

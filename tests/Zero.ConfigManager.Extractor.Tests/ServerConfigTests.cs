@@ -105,7 +105,8 @@ public class ServerConfigPlannerTests
         Assert.Contains(plan.Changes, c => c.Path == "Nested.Inner" && c.Kind == PropertyChangeKind.Reset);
 
         var result = (JsonObject)JsonNode.Parse(plan.NewContent!)!;
-        Assert.Equal(["Unknown", "Flag", "Nested", "Mode"], result.Select(kv => kv.Key).ToArray());
+        // Unmanaged properties keep their relative order and come first; the desired ones follow in the desired file's order.
+        Assert.Equal(["Unknown", "Nested", "Flag", "Mode"], result.Select(kv => kv.Key).ToArray());
         Assert.Equal(2L, result["Mode"]!.GetValue<long>());
         Assert.Equal(2, result["Nested"]!["Other"]!.GetValue<int>());
         Assert.Null(result["Nested"]!["Inner"]);
@@ -304,5 +305,42 @@ public class ServerConfigCliTests
         var running = new FakeProbe(new ProcessInfo("tModLoader", null, null));
         Assert.Equal(3, ServerConfigCli.Run(["apply", "--file", ok, "--extracted", fx.Extracted, "--save-dir", fx.SaveDir,
             "--backup-root", fx.BackupRoot], TextWriter.Null, running));
+    }
+
+    [Fact]
+    public void Cli_PresetOption_RejectsBadIds_AndFileWinsOverPreset()
+    {
+        using var fx = new ServerConfigFixture();
+        var ok = fx.WriteDesired("""
+            "ModB/OtherCfg": { "Enabled": false }
+            """);
+        var probe = new FakeProbe();
+        var output = new StringWriter();
+
+        Assert.Equal(2, ServerConfigCli.Run(["plan", "--preset", "..\\evil", "--extracted", fx.Extracted, "--save-dir", fx.SaveDir], output, probe));
+        Assert.Equal(2, ServerConfigCli.Run(["validate", "--preset", "no-such-preset", "--extracted", fx.Extracted], output, probe));
+        Assert.Contains("no-such-preset", output.ToString());
+        // --file (a custom JSON) takes precedence over --preset.
+        Assert.Equal(0, ServerConfigCli.Run(["validate", "--preset", "no-such-preset", "--file", ok, "--extracted", fx.Extracted], TextWriter.Null, probe));
+    }
+
+    [Fact]
+    public void RepoPresets_ValidateAgainstTheExtractedMetadata_AndTheirIdsMatchTheFileNames()
+    {
+        var root = AppContext.BaseDirectory;
+        while (root is not null && !Directory.Exists(Path.Combine(root, "server-config", "presets"))) root = Path.GetDirectoryName(root);
+        Assert.NotNull(root);
+        var metadata = ServerMetadataLoader.Load(Path.Combine(root, "tools", "extracted"));
+        var files = Directory.GetFiles(Path.Combine(root, "server-config", "presets"), "*.json");
+
+        Assert.Equal(["challenge", "relaxed", "standard"], files.Select(f => Path.GetFileNameWithoutExtension(f)).Order(StringComparer.Ordinal));
+        foreach (var file in files)
+        {
+            var desired = DesiredServerConfig.Load(file);
+            var validation = desired.Validate(metadata);
+            Assert.True(validation.IsValid, $"{Path.GetFileName(file)}: {string.Join("; ", validation.Errors)}");
+            Assert.Empty(validation.Warnings);
+            Assert.Equal(Path.GetFileNameWithoutExtension(file), (string?)desired.Meta["id"]);
+        }
     }
 }

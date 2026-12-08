@@ -1,8 +1,8 @@
 # Configuración de servidor — ZERO: CALAMITY CO-OP
 
-Estado: **aplicado** a la carpeta real el 2026-12-08 (copia previa en `%LOCALAPPDATA%\ZeroConfigManager\ServerConfigBackups\20261208-130450`); desde entonces también se puede aplicar desde la app (ver "Aplicar desde la app").
+Estado: el preset **STANDARD** (el estado decidido que describen §2–§8) está **aplicado** a la carpeta real desde el 2026-12-08 (copia previa en `%LOCALAPPDATA%\ZeroConfigManager\ServerConfigBackups\20261208-130450`). Desde entonces hay **tres presets** (RELAXED, STANDARD, CHALLENGE; ver "Presets de servidor") y todos se pueden aplicar desde la app (ver "Aplicar desde la app") o con la herramienta.
 Decidido contra los metadatos de `tools/extracted` (2026-12-08) y las versiones de `_meta.modVersions` en
-`server-config/zero-server-config.json`.
+`server-config/presets/standard.json` (antes `server-config/zero-server-config.json`).
 
 Filosofía: **quitar trabajo repetitivo, conservar la progresión con sentido.** Vanilla+ con mucha comodidad,
 Calamity (Revengeance) como columna vertebral, pensado para un grupo de amigos en cooperativo. Nunca se tocan vida/daño
@@ -139,19 +139,22 @@ progresión.
 Desde la raíz del repo (el juego **cerrado** para `apply`/`restore`):
 
 ```
-dotnet run --project tools/Zero.ConfigManager.Extractor -- server-config validate
-dotnet run --project tools/Zero.ConfigManager.Extractor -- server-config plan  [--save-dir <dir>]
-dotnet run --project tools/Zero.ConfigManager.Extractor -- server-config apply [--save-dir <dir>] [--backup-root <dir>]
+dotnet run --project tools/Zero.ConfigManager.Extractor -- server-config validate [--preset <id>]    # sin --preset valida los tres
+dotnet run --project tools/Zero.ConfigManager.Extractor -- server-config plan  [--preset <id>] [--save-dir <dir>]
+dotnet run --project tools/Zero.ConfigManager.Extractor -- server-config apply [--preset <id>] [--save-dir <dir>] [--backup-root <dir>]
 dotnet run --project tools/Zero.ConfigManager.Extractor -- server-config restore "<carpeta de copia>"
 dotnet run --project tools/Zero.ConfigManager.Extractor -- server-config export-registry   # regenera Core/Data/server-registry.json
 ```
 
-Opciones comunes: `--file` (por defecto `server-config/zero-server-config.json`), `--extracted` (por defecto
-`tools/extracted`). Sin `--save-dir` se detecta la carpeta de guardado (Documents / OneDrive).
+Opciones comunes: `--preset <id>` (`relaxed`, `standard`, `challenge` = `server-config/presets/<id>.json`; **por defecto
+`standard`** en `plan`/`apply`, de modo que las órdenes de siempre siguen haciendo lo mismo), `--file <json>` (un JSON propio;
+tiene prioridad sobre `--preset`), `--extracted` (por defecto `tools/extracted`). Sin `--save-dir` se detecta la carpeta de
+guardado (Documents / OneDrive).
 
 - **validate**: cada grupo existe y es `ServerSide` en los metadatos, el mod no está excluido
   (CalamityDecorativePotions, NoxusBoss), la clave existe, el tipo coincide, el valor está en `[Range]` / es una opción
   válida / es un valor del enum, y no es el valor por defecto. Avisa si `_meta.modVersions` no coincide con los metadatos.
+  Sin `--preset` ni `--file` valida los tres presets y comprueba que `_meta.id` coincide con el nombre del archivo.
 - **plan**: solo lectura. Muestra por archivo `actual -> nuevo`, `[CREAR]`/`[MODIFICAR]`, restablecimientos y
   `[recarga]` (ReloadRequired). Avisa si la carpeta tiene el mod deshabilitado o una versión distinta.
 - **apply**: se niega si tModLoader está en ejecución; copia cada archivo afectado (y registra los que no existían) en
@@ -171,17 +174,107 @@ con resultado **idéntico byte a byte**; `plan` de solo lectura sobre la carpeta
 servidor dedicado de tModLoader con `-tmlsavedirectory` apuntando a la copia cargó los 90 mods con estas configs hasta
 "Choose World" sin errores de configuración. **No se ha probado la sincronización multijugador con clientes.**
 
+## Presets de servidor
+
+Hay **tres presets**, uno por archivo en `server-config/presets/` (`relaxed.json`, `standard.json`, `challenge.json`); cada uno
+lleva `_meta` (`id`, `name`, `description`, `intent`, `comfort`, `order`), `_reasons` (motivo en español de cada clave) y los grupos
+`Mod/Clase` con las claves **no por defecto**. Se incrustan en el ensamblado Core (`Data/server-presets.<id>.json`) y son la
+fuente única: la herramienta (`--preset <id>`) y la página **Server** de la app usan los mismos archivos.
+
+- **RELAXED** — "respetar aún más nuestro tiempo": menos reposición y menos paseos, sin regalar progresión.
+- **STANDARD** — el estado decidido del modpack (§2–§8), **sin cambios** (mismos valores y mismos motivos que antes).
+- **CHALLENGE** — "Terraria con comodidades, pero te lo ganas": solo **quita comodidades**; nunca añade dificultad.
+
+Todos los presets son **declarativos sobre el mismo conjunto de configs** (todas las `ServerSide` del registro): las claves
+listadas toman su valor y cualquier otro miembro conocido vuelve al defecto. Así cambiar de preset es determinista:
+RELAXED → CHALLENGE → STANDARD deja los archivos **idénticos byte a byte** a aplicar STANDARD directamente (el planificador escribe
+primero las propiedades no gestionadas, en su orden, y después las del preset, en el orden del archivo del preset).
+El preset **activo** es el que tiene 0 diferencias en su plan completo; si ninguno cuadra, la app lo muestra como "Custom".
+
+### Reglas que ningún preset rompe
+
+Nunca se cambia: vida/daño de jefes y enemigos, IA de jefes, probabilidades de botín, dificultad del mundo, mecánicas de
+Revengeance/Expert, requisitos de progresión, generación de mundo (AdvancedWorldGen, HighTrees, alturas de árbol), multiplicadores
+de dinero, tiendas que se saltan jefes (Useful NPCs `martian` y `oldChampion` siguen **desactivados**), semillas secretas (panel de
+Quality of Terraria `WorldFeaturePanel` desactivado) ni el bloqueo global de la expansión del mal (`NoBiomeSpread` desactivado).
+Tampoco se tocan configs de cliente ni se inventan claves (todo se valida contra el registro). Lo comprueba una prueba
+(`ServerPresetTests`) con una lista de claves prohibidas compilada desde el registro.
+
+### Tabla comparativa (solo las claves que difieren entre presets)
+
+"Defecto" = valor del mod (propiedad ausente). Una celda "(defecto)" significa que ese preset no escribe la clave.
+
+| Mod / clave | Defecto | RELAXED | STANDARD | CHALLENGE | Por qué |
+|---|---|---|---|---|---|
+| DefinitiveMultiplayer `BossFightLives` | 3 | 6 (Vanilla) | 6 (Vanilla) | (defecto) 3 | Vidas por jugador y combate de jefe: Vanilla = sin límite. CHALLENGE usa el valor del mod; no se toca la vida ni el daño de los jefes. |
+| Fargowiltas `UnlimitedPotionBuffsOn120` | true | (defecto) true | false | false | Pociones y cebo infinitos de Fargo solo en RELAXED; en los otros, QoT es el único sistema de pociones infinitas. |
+| Quality of Terraria `NoConsume_PotionRequirement` | 30 | (defecto) 30 | 100 | 200 | Unidades que hay que tener para que una poción de buff sea infinita: RELAXED = mod; STANDARD = 100; CHALLENGE = el doble de coste de elaboración. |
+| Quality of Terraria `GrabDistance` | 0 | 10 | 5 | 2 | Alcance de recogida (casillas): menos paseos a cambio de nada. |
+| Quality of Terraria `ExtraToolSpeed` | 0 | 0,75 | 0,5 | 0,25 | Velocidad de herramientas (no de ataque); el poder de pico sigue limitando qué se mina. |
+| Quality of Terraria `ModifyPlayerTileRange` | 0 | 4 | (defecto) 0 | (defecto) 0 | Algo más de alcance al colocar bloques; solo RELAXED. |
+| Quality of Terraria `BedTimeRate` | 5 | 100 | 80 | 40 | Velocidad del salto de noche al dormir. |
+| Quality of Terraria `BedOnlyOne` | false | true | (defecto) false | (defecto) false | RELAXED: un jugador durmiendo salta la noche; en los demás el salto exige consenso (regla vanilla). |
+| Quality of Terraria `AlchemyGrassGrowsFaster` | false | true | true | (defecto) false | Menos grind de hierbas; CHALLENGE las deja a ritmo normal. |
+| Quality of Terraria `AlchemyGrassAlwaysBlooms` | false | true | true | (defecto) false | Idem (florecen sin condiciones). |
+| Quality of Terraria `PumpkinGrowsFaster` | false | true | true | (defecto) false | Idem para las calabazas. |
+| Quality of Terraria `ExStorageSearchDistance` | 11 | 20 | (defecto) 11 | (defecto) 11 | Rango de detección de cofres del gestor de almacenamiento (solo comodidad). |
+| Quality of Terraria `ICanSeeForeverAllBag` | false | true | (defecto) false | (defecto) false | Muestra las reglas de botín ocultas de las bolsas: solo informativo, no cambia probabilidades. |
+| Quality of Terraria `TravellingMerchantRefresh` | true | (defecto) true | (defecto) true | false | CHALLENGE: sin re-tirar gratis la tienda del mercader. |
+| Quality of Terraria `MinimapMark` | true | (defecto) true | (defecto) true | false | CHALLENGE: sin localizadores de estructuras; hay que explorar. |
+| LuiAFK `rangerAmmo` | 3996 | (defecto) 3996 | 0 | 0 | Pila a partir de la cual la munición es infinita: RELAXED la da antes de Hardmode; los demás solo con la regla de Fargo (Hardmode + 3996). |
+| LuiAFK `thrownAmmo` | 999 | (defecto) 999 | 0 | 0 | Idem para armas arrojadizas. |
+| NoFishingQuests `useCustomCurrency` | false | (defecto) false | true | true | RELAXED: Angler Shop con oro; los demás con Monedas de Pescador (1–4 por misión). |
+| Ore Excavator `recursionLimit` | 10000 | 1500 | 600 | 250 | Bloques máximos por excavación (el defecto 10000 vaciaría zonas enteras). |
+| Useful NPCs `dealer` | true | (defecto) true | (defecto) true | false | CHALLENGE: el stock del mercader viajero solo se consigue cuando visita. |
+| Useful NPCs `hephaestus` | true | (defecto) true | (defecto) true | false | CHALLENGE: menas y tesoros de cofre se consiguen explorando. |
+| Useful NPCs `alchemist` | true | (defecto) true | (defecto) true | false | CHALLENGE: las pociones se elaboran, no se compran a 50 de plata. |
+
+Iguales en los tres presets (no por defecto): CoolerItemVisualEffect `meleeModifyLevel` VisualOnly, FancyWhips `DefaultHitboxes`,
+QoT `SuperVault`/`SuperVoidVault`/`SmartVoidVault` (almacenamiento), `ModifyPlayerPlaceSpeed`, `NoConsume_Ammo` y
+`NoConsume_Projectile` false, `NoCD_FishermanQuest` ResetFish, `LavalessLavaSlime`, `StaffOfRegenerationAutomaticPlanting`,
+`NoBiomeSpread` false, `BombsNotDamage` Item, `DisableNonPlayerBombsExplosions` FTW, `WorldFeaturePanel` false, LuiAFK
+`harvesterAvailability` Disabled / `potionsEnable` false / `vanillaPotionsEnable` Disabled / `manaEnable` false, Useful NPCs
+`martian`/`oldChampion` false, WeaponDisplay `UseHitbox` false / `ItemAttackCD` 3. Se conservan el almacenamiento (Magic Storage y
+QoT) y las funciones cooperativas (mapa compartido, pings, espectador, teletransporte a compañeros).
+
+### Decisiones y claves rechazadas
+
+- **Recolectores AFK (LuiAFK `harvesterAvailability`)**: desactivados **también en RELAXED**. No cambian ninguna probabilidad,
+  pero el Enemy Harvester entrega botín raro de enemigos (Rod of Discord incluido) y el Fish Harvester cajas de pesca sin que nadie
+  combata ni pesque: es saltarse el encuentro, no ahorrar tiempo repetitivo. Madera y bloques ya los cubren Fargo (Lumberjack) y Useful NPCs (Builder).
+- **Munición infinita**: Fargo `UnlimitedAmmo`/`UnlimitedConsumableWeapons` se quedan por defecto en los tres (solo Hardmode con
+  3996, equivalente a Endless Quiver/Musket Pouch). RELAXED añade la regla de LuiAFK (3996, también antes de Hardmode); QoT
+  `NoConsume_Ammo`/`NoConsume_Projectile` siguen en false en los tres (con ellos la munición sería gratis desde el primer minuto).
+- **Rechazado en RELAXED por las reglas duras**: `NoConsume_SummonItem` (reintentar jefes gratis y farmear su botín),
+  `LifeFruitGrowsFaster`/`LifeFruitLimit` (progresión de vida máxima), `NPCCoinDropRate`, `ModifyNPCHappiness`/`NPCHappiness`
+  (dinero y precios), `SlimeExDrop`, `ShakeTreeFruit`, `GemTreeAlwaysDropGem`, alturas de árbol (botín y mundo),
+  `TravellingMerchantStay` (re-tiradas ilimitadas), `BannerRequirement` (alimenta las recetas de estandarte → botín de Fargo),
+  curación y maná infinitos de LuiAFK (`vanillaPotionsEnable`, `manaEnable`: cambian el combate), pilones sin restricciones,
+  `ForceTownSafety` y tasas de aparición, hitboxes ampliadas (más golpes por barrido = más daño).
+- **Sin efecto comprobado, se dejan por defecto**: `TownNPCGetTFIntoHouse`, `TownNPCSpawnSpeed` (STANDARD ya lo restablece por estar fuera de
+  rango) y los temporizadores de reaparición (se solaparían con Calamity y DefinitiveMultiplayer sin saber cuál manda).
+- **Rechazado en CHALLENGE**: subir `BannerRequirement`, tasas de aparición, vida/daño o recompensas de jefe, apagar Fargo
+  `UnlimitedAmmo` (la regla Hardmode + 3996 ya es de tipo vanilla) y tocar Magic Storage, mapa compartido, pings o espectador.
+
+### Usarlos
+
+- **App**: página **Server** → tres tarjetas (nombre, descripción, medidor de comodidad de 3 segmentos, chip ACTIVE en la detectada).
+  Elegir una tarjeta muestra sus diferencias con tus archivos; **Apply <NOMBRE>** (confirmación con el nombre del preset) la aplica.
+  Copia de seguridad con motivo `Server preset <NOMBRE>`, restaurable desde Backups. Si ningún preset cuadra, aparece la nota "Custom".
+  La nota del grupo sobre `BossFightLives` cambia con el preset (Vanilla en RELAXED/STANDARD; 3 en CHALLENGE).
+- **Herramienta**: `server-config plan --preset challenge` (solo lectura) / `apply --preset relaxed`. Sin `--preset`: `standard`.
+- **Servidor dedicado**: igual que antes (§1): aplicar en una carpeta de prueba o con `--save-dir` y copiar los archivos con el servidor detenido.
+
 ## Aplicar desde la app
 
 La app **ZERO Configuration Manager** tiene una página **Server** (grupo MANAGE, tras Profiles) que hace lo mismo que `server-config apply`, con la misma semántica declarativa (claves listadas = valor; el resto de miembros conocidos de las configs gestionadas vuelven al defecto quitando la propiedad; las propiedades desconocidas se conservan) y **el mismo código**: el planificador vive en `src/Zero.ConfigManager.Core/ServerConfig/` y la herramienta lo usa también.
 
-- Muestra el estado ("Server config applied" / "N differences" / "Game running"), las diferencias agrupadas por mod y config (valor actual → deseado, motivo, "Reload required", "Reset to default") y, plegadas, las claves que ya están como se desea.
-- **Apply ZERO server config** pide confirmación (resumen y aviso de recarga), se desactiva con el juego en marcha y escribe todo en **una transacción** de la app: bloqueo si tModLoader corre, copia de seguridad (motivo "Server config ZERO", visible y restaurable desde la página Backups), escritura atómica, verificación y reversión ante fallos. Los mods que no están instalados se omiten (nunca se crean archivos para ellos); un archivo corrupto bloquea la aplicación y no se toca.
-- Datos embebidos: `server-config/zero-server-config.json` (fuente única; se incrusta en el ensamblado Core como `Data/server-config.json`) y `src/Zero.ConfigManager.Core/Data/server-registry.json` (metadatos compactos de todos los miembros de las configs ServerSide gestionadas; **generado**, no se edita a mano). Para regenerarlo tras volver a extraer los mods: `dotnet run --project tools/Zero.ConfigManager.Extractor -- server-config export-registry`.
-- El archivo deseado lleva además `_reasons` (`"Mod/Clase": { "clave": "motivo breve" }`), el texto que muestra la página para cada clave cambiada (también las que vuelven al defecto). `validate` lo ignora.
+- Muestra los presets (ver arriba), el estado ("Server config applied" / "N differences" / "Game running") del preset elegido, las diferencias agrupadas por mod y config (valor actual → deseado, motivo, "Reload required", "Reset to default") y, plegadas, las claves que ya están como se desea.
+- **Apply <NOMBRE>** pide confirmación (nombre del preset, resumen y aviso de recarga), se desactiva con el juego en marcha y escribe todo en **una transacción** de la app: bloqueo si tModLoader corre, copia de seguridad (motivo "Server preset <NOMBRE>", visible y restaurable desde la página Backups), escritura atómica, verificación y reversión ante fallos. Los mods que no están instalados se omiten (nunca se crean archivos para ellos); un archivo corrupto bloquea la aplicación y no se toca.
+- Datos embebidos: `server-config/presets/*.json` (fuente única por preset; se incrustan en el ensamblado Core como `Data/server-presets.<id>.json`) y `src/Zero.ConfigManager.Core/Data/server-registry.json` (metadatos compactos de todos los miembros de las configs ServerSide gestionadas; **generado**, no se edita a mano). Para regenerarlo tras volver a extraer los mods: `dotnet run --project tools/Zero.ConfigManager.Extractor -- server-config export-registry`.
+- Cada archivo de preset lleva además `_reasons` (`"Mod/Clase": { "clave": "motivo breve" }`), el texto que muestra la página para cada clave cambiada (también las que vuelven al defecto). `validate` lo ignora.
 - La app solo escribe en la carpeta de guardado detectada (o la de `--save-dir`); para un servidor dedicado, copia los archivos resultantes a su `ModConfigs` con el servidor detenido.
-
-## 8. Tabla completa de decisiones (todas las claves ServerSide)
+## 8. Tabla completa de decisiones (todas las claves ServerSide, preset STANDARD)
 
 Generada desde `tools/extracted`, el archivo deseado y la carpeta real (columna "Actual"; "(defecto)" = propiedad
 ausente). 434 claves editables o informativas; los miembros `[JsonIgnore]` (botones/presets de UI) no se listan.

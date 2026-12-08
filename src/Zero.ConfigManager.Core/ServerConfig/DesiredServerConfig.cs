@@ -18,7 +18,7 @@ public sealed class ServerConfigValidation
 }
 
 /// <summary>
-/// Archivo <c>server-config/zero-server-config.json</c>: estado deseado DECLARATIVO de todas las configuraciones
+/// Archivo de preset <c>server-config/presets/&lt;id&gt;.json</c>: estado deseado DECLARATIVO de todas las configuraciones
 /// de servidor del modpack. Solo contiene valores distintos del valor por defecto; cualquier miembro conocido que
 /// no aparezca se considera "por defecto" (al aplicar se elimina del archivo, como hace tModLoader).
 /// Formato: <c>{ "_meta": {...}, "Mod/ClaseConfig": { "clave o ruta.con.puntos": valor } }</c>.

@@ -70,7 +70,7 @@ public class ServerViewModelTests
         Assert.False((bool)improve["NoConsume_Ammo"]!);
         Assert.False(improve.ContainsKey("TownNPCSpawnSpeed"));
         Assert.True((bool)improve["SuperVault"]!); // kept
-        var set = (await host.Backups.ListAsync()).First(s => s.Reason == ServerConfigService.BackupReason);
+        var set = (await host.Backups.ListAsync()).First(s => s.Reason == "Server preset STANDARD");
         Assert.Equal(10, set.Files.Count);
         Assert.True(set.IsValid);
         Assert.Equal(beforeImprove, await File.ReadAllBytesAsync(Path.Combine(set.DirectoryPath, "files", TestData.ImproveServerFile)));
@@ -133,7 +133,7 @@ public class ServerViewModelTests
         var vm = await host.ServerPageAsync();
         await vm.ApplyCommand.ExecuteAsync(null);
         Assert.True(vm.IsApplied);
-        var set = (await host.Backups.ListAsync()).First(s => s.Reason == ServerConfigService.BackupReason);
+        var set = (await host.Backups.ListAsync()).First(s => s.Reason == "Server preset STANDARD");
 
         var backups = await host.BackupsPageAsync();
         var row = backups.Sets.Single(s => s.Id == set.Id);
@@ -175,6 +175,113 @@ public class ServerViewModelTests
         Assert.False(vm.CanApply);
         Assert.Contains("FancyWhips_FancyWhipsConfig.json", Assert.Single(vm.Problems));
         Assert.Equal("{ broken", File.ReadAllText(sandbox.ConfigPath("FancyWhips_FancyWhipsConfig.json")));
+    }
+
+    [Fact]
+    public async Task Cards_ShowRelaxedStandardChallenge_WithAComfortMeter_AndNoneActiveOnACustomFolder()
+    {
+        using var sandbox = UnappliedSandbox();
+        await using var host = await AppTestHost.StartAsync(sandbox);
+
+        var vm = await host.ServerPageAsync();
+
+        Assert.Equal(["RELAXED", "STANDARD", "CHALLENGE"], vm.Cards.Select(c => c.Name));
+        Assert.Equal([3, 2, 1], vm.Cards.Select(c => c.Segments.Count(s => s)));
+        Assert.All(vm.Cards, c => { Assert.Equal(3, c.Segments.Count); Assert.False(string.IsNullOrWhiteSpace(c.Description)); });
+        Assert.All(vm.Cards, c => Assert.False(c.IsActive));
+        Assert.Null(vm.ActivePresetId);
+        Assert.True(vm.IsCustom); // the original folder matches no preset
+        Assert.Equal("STANDARD", vm.SelectedName); // a custom folder starts on the modpack's decided state
+        Assert.Equal("Apply STANDARD", vm.ApplyText);
+        Assert.Contains("Vanilla", vm.LivesNoteText);
+    }
+
+    [Fact]
+    public async Task SelectingAPreset_ShowsItsDifferences_AndWritesNothing()
+    {
+        using var sandbox = UnappliedSandbox();
+        await using var host = await AppTestHost.StartAsync(sandbox);
+        var vm = await host.ServerPageAsync();
+        var challenge = vm.Cards.Single(c => c.Name == "CHALLENGE");
+        var expected = host.Get<ServerConfigService>().Plan("challenge");
+
+        vm.SelectCardCommand.Execute(challenge);
+
+        Assert.True(challenge.IsSelected);
+        Assert.Single(vm.Cards, c => c.IsSelected);
+        Assert.Equal("CHALLENGE", vm.SelectedName);
+        Assert.Equal("Apply CHALLENGE", vm.ApplyText);
+        Assert.Equal(expected.ChangeCount, vm.DifferenceCount);
+        Assert.NotEqual(40, vm.DifferenceCount);
+        var rows = vm.Mods.SelectMany(m => m.Configs).SelectMany(c => c.Rows).ToList();
+        Assert.Equal(expected.ChangeCount, rows.Count);
+        Assert.All(rows, r => Assert.True(r.HasReason, r.Path));
+        Assert.Equal("200", rows.Single(r => r.Path == "NoConsume_PotionRequirement").DesiredText);
+        Assert.Contains("default (3", vm.LivesNoteText);
+        Assert.True(vm.CanApply);
+        Assert.All(ServerFiles.Where(f => f != TestData.ImproveServerFile), f => Assert.False(File.Exists(sandbox.ConfigPath(f))));
+
+        // The selection survives a refresh from disk.
+        await vm.ReloadAsync();
+        Assert.Equal("CHALLENGE", vm.SelectedName);
+    }
+
+    [Fact]
+    public async Task ApplyingASelectedPreset_WritesIt_AndTheActiveChipFollows()
+    {
+        using var sandbox = UnappliedSandbox();
+        await using var host = await AppTestHost.StartAsync(sandbox);
+        var vm = await host.ServerPageAsync();
+
+        vm.SelectCardCommand.Execute(vm.Cards.Single(c => c.Name == "RELAXED"));
+        await vm.ApplyCommand.ExecuteAsync(null);
+
+        var confirm = Assert.Single(host.Dialogs.Confirms);
+        Assert.Contains("RELAXED", confirm.Title);
+        Assert.Equal("Apply RELAXED", confirm.ConfirmText);
+        Assert.True(host.Toasts.Has(ToastKind.Success, "RELAXED server preset applied"));
+        Assert.Equal("relaxed", vm.ActivePresetId);
+        Assert.Equal(["RELAXED"], vm.Cards.Where(c => c.IsActive).Select(c => c.Name));
+        Assert.False(vm.IsCustom);
+        Assert.True(vm.IsApplied);
+        Assert.Equal("Server config applied", vm.StatusText);
+        Assert.Equal("relaxed", host.Get<ServerConfigService>().DetectActive());
+        Assert.Equal(100, (int)sandbox.ReadConfig(TestData.ImproveServerFile)["BedTimeRate"]!);
+        Assert.False(sandbox.ReadConfig(TestData.ImproveServerFile).ContainsKey("NoConsume_PotionRequirement")); // RELAXED = the mod's 30
+        Assert.Contains((await host.Backups.ListAsync()), s => s.Reason == "Server preset RELAXED");
+
+        // Switching to CHALLENGE shows its differences first, then applying moves the ACTIVE chip.
+        vm.SelectCardCommand.Execute(vm.Cards.Single(c => c.Name == "CHALLENGE"));
+        Assert.True(vm.HasDifferences);
+        Assert.Equal("relaxed", vm.ActivePresetId); // nothing was written yet
+        await vm.ApplyCommand.ExecuteAsync(null);
+        Assert.Equal("challenge", vm.ActivePresetId);
+        Assert.Equal(["CHALLENGE"], vm.Cards.Where(c => c.IsActive).Select(c => c.Name));
+        Assert.Equal(200, (int)sandbox.ReadConfig(TestData.ImproveServerFile)["NoConsume_PotionRequirement"]!);
+        Assert.False(sandbox.ReadConfig("DefinitiveMultiplayer_ServerConfig.json").ContainsKey("BossFightLives")); // lives back to the mod's 3
+    }
+
+    [Fact]
+    public async Task ActiveDetection_FollowsChangesMadeOutsideThePage()
+    {
+        using var sandbox = UnappliedSandbox();
+        await using var host = await AppTestHost.StartAsync(sandbox);
+        var vm = await host.ServerPageAsync();
+        Assert.True(vm.IsCustom);
+
+        Assert.True((await host.Get<ServerConfigService>().ApplyAsync("challenge")).IsSuccess); // e.g. the Backups page or the CLI
+        await vm.ReloadAsync();
+        Assert.Equal("challenge", vm.ActivePresetId);
+        Assert.Equal("CHALLENGE", vm.SelectedName); // the user had not chosen: the page follows the active preset
+        Assert.True(vm.IsApplied);
+
+        var improve = sandbox.ReadConfig(TestData.ImproveServerFile);
+        improve["GrabDistance"] = 9; // a manual tweak: no preset matches any more
+        sandbox.WriteConfig(TestData.ImproveServerFile, improve.ToJsonString());
+        await vm.ReloadAsync();
+        Assert.Null(vm.ActivePresetId);
+        Assert.True(vm.IsCustom);
+        Assert.Equal(1, vm.DifferenceCount); // CHALLENGE is still the selection and shows the one stray key
     }
 
     [Fact]

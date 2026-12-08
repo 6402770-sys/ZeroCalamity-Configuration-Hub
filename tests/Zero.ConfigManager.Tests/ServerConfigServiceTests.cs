@@ -60,9 +60,9 @@ public class ServerConfigServiceTests
     {
         using var fx = new Fx();
         Assert.True(fx.Service.Definition.IsValid);
-        Assert.Equal("Motivo de Flag.", fx.Service.Definition.ReasonFor("ModA/ServerCfg", "Flag"));
-        Assert.DoesNotContain("_reasons", fx.Service.Definition.Desired.Groups);
-        Assert.Equal(4, fx.Service.Definition.Desired.Entries.Count);
+        Assert.Equal("Motivo de Flag.", fx.Service.Definition.DefaultPreset.ReasonFor("ModA/ServerCfg", "Flag"));
+        Assert.DoesNotContain("_reasons", fx.Service.Definition.DefaultPreset.Desired.Groups);
+        Assert.Equal(4, fx.Service.Definition.DefaultPreset.Desired.Entries.Count);
     }
 
     [Fact]
@@ -124,7 +124,7 @@ public class ServerConfigServiceTests
         Assert.True(a.Changes.Single(c => c.Path == "Mode").IsReset);
         Assert.Equal("Max", a.Changes.Single(c => c.Path == "Mode").CurrentText);
         Assert.Equal("On", a.Changes.Single(c => c.Path == "Mode").DesiredText);
-        Assert.Equal("Not part of the ZERO decisions; goes back to the mod's default.", a.Changes.Single(c => c.Path == "Mode").Reason);
+        Assert.Equal("Not set by this preset; goes back to the mod's default.", a.Changes.Single(c => c.Path == "Mode").Reason);
         Assert.Single(a.AlreadyAsDesired, c => c.Path == "Flag");
 
         Assert.True((await fx.Service.ApplyAsync()).IsSuccess);
@@ -190,7 +190,7 @@ public class ServerConfigServiceTests
         var applied = await fx.Service.ApplyAsync();
         Assert.True(applied.IsSuccess);
         var set = (await fx.Tx.Backups.ListAsync()).Single();
-        Assert.Equal(ServerConfigService.BackupReason, set.Reason);
+        Assert.Equal("Server preset STANDARD", set.Reason);
         Assert.Equal(applied.BackupSetId, set.Id);
 
         var restored = await fx.Tx.Backups.RestoreSetAsync(set.Id);
@@ -216,7 +216,7 @@ public class ServerConfigServiceTests
     public async Task EmbeddedDefinition_IsValid_AndGivesTheFortyReasonedChanges()
     {
         var definition = ServerConfigDefinition.LoadEmbedded();
-        Assert.True(definition.IsValid, string.Join("; ", definition.Validation.Errors));
+        Assert.True(definition.IsValid, string.Join("; ", definition.Errors));
         using var fx = new Fx(definition: definition);
         fx.Tx.WriteConfig("ImproveGame_ImproveConfigs.json", OriginalImproveConfigs);
 
