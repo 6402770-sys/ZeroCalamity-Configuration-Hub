@@ -34,3 +34,15 @@ Initial commit 80bd3a2 on main; the follow-up round below is not committed yet. 
 - Never apply/restore against the user's real ModConfigs during testing (use `--data-root` / `--save-dir` or the test sandbox).
 - `AppComposition.AddZeroServices` is the single DI registration list (app and tests); tests register fakes after it (last wins).
 - Profiles speak for every config of every installed mod: applying one resets unlisted settings of those configs to default.
+
+## Server config (2026-12-08, not committed) — APPLIED to the real save dir 13:04 after orchestrator review
+- Backup: `%LOCALAPPDATA%\ZeroConfigManager\ServerConfigBackups\20261208-130450` (restore with `server-config restore <dir>`).
+- Re-plan after apply: 0 changes. Pending for the user: `/spread` once per world; group to confirm `BossFightLives` (Vanilla).
+### Phase 1 notes
+- New `server-config validate|plan|apply|restore` subcommand in the Extractor (`tools/Zero.ConfigManager.Extractor/ServerConfig/`),
+  desired file `server-config/zero-server-config.json` (40 property changes in 10 files), tests `tests/Zero.ConfigManager.Extractor.Tests` (33).
+- Decisions + full table (434 keys) in `docs/CONFIGURACION_SERVIDOR.md` (Spanish). Core got `InternalsVisibleTo` Extractor;
+  RegistryBuilder `Num/EnumDefault/TryConvertDefault` are now internal static.
+- Verified on a temp copy (apply/re-plan 0/restore byte-identical) and a dedicated server launch to "Choose World". No multiplayer sync test.
+- Next: orchestrator/user review (esp. DefinitiveMultiplayer `BossFightLives`), then `server-config apply` on the real save dir with
+  the game closed; run `/spread` once per world (Begone, Evil!).

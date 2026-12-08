@@ -44,3 +44,7 @@
 - `tools/Zero.ConfigManager.Extractor/Inspector.cs` — ModConfig type/member/attribute/scope reflection
 - `tools/Zero.ConfigManager.Extractor/Hjson.cs` — tolerant Hjson flattener for en-US localization
 - `tools/extracted/` — extractor output: `<Mod>.json` per enabled mod + `_summary.json` (source of truth for registry)
+- `tools/Zero.ConfigManager.Extractor/ServerConfig/` — `server-config validate|plan|apply|restore`: metadata loader (ServerSide configs from `tools/extracted`), desired-file validator, declarative planner, applier (backup + manifest, atomic write, verify, rollback, restore)
+- `server-config/zero-server-config.json` — desired ServerSide values for the modpack (non-default values only + `_meta`)
+- `tests/Zero.ConfigManager.Extractor.Tests/` — xUnit tests for the server-config tool (fake metadata fixture, temp save dirs)
+- `docs/CONFIGURACION_SERVIDOR.md` — (Spanish) server config decisions, full decision table, hosting modes, Begone Evil, apply/restore how-to

@@ -320,7 +320,7 @@ public static class RegistryBuilder
         return JsonValue.Create(v == Math.Truncate(v.Value) ? (double)v.Value : (double)v.Value);
     }
 
-    static decimal? Num(JsonNode? n)
+    internal static decimal? Num(JsonNode? n)
     {
         if (n is not JsonValue v) return null;
         if (v.TryGetValue<JsonElement>(out var el)) return el.ValueKind == JsonValueKind.Number && el.TryGetDecimal(out var d) ? d : el.ValueKind == JsonValueKind.Number ? (decimal)el.GetDouble() : null;
@@ -330,7 +330,7 @@ public static class RegistryBuilder
         return null;
     }
 
-    static bool EnumDefault(JsonArray values, bool asString, long val, out JsonNode? node)
+    internal static bool EnumDefault(JsonArray values, bool asString, long val, out JsonNode? node)
     {
         node = null;
         var hit = values.FirstOrDefault(e => e!["value"]!.GetValue<long>() == val);
@@ -339,7 +339,7 @@ public static class RegistryBuilder
         return true;
     }
 
-    static bool TryConvertDefault(JsonNode? src, string type, JsonArray? enumValues, bool enumAsString, string clr, out JsonNode? def, bool fromIl = false)
+    internal static bool TryConvertDefault(JsonNode? src, string type, JsonArray? enumValues, bool enumAsString, string clr, out JsonNode? def, bool fromIl = false)
     {
         def = null;
         try

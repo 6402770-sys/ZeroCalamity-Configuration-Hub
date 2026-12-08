@@ -11,5 +11,6 @@
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Zero.ConfigManager.Tests" />
+    <InternalsVisibleTo Include="Zero.ConfigManager.Extractor" />
   </ItemGroup>
 </Project>

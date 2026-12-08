@@ -4,6 +4,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using Zero.ConfigManager.Extractor;
 
+if (args.Length > 0 && args[0] == "server-config") return Zero.ConfigManager.Extractor.ServerConfig.ServerConfigCli.Run(args[1..]);
 var opts = ParseArgs(args);
 if (args.Length > 0 && args[0] == "build-registry") return Zero.ConfigManager.Extractor.RegistryBuilder.Run(opts);
 string save = opts.GetValueOrDefault("save-dir") ??

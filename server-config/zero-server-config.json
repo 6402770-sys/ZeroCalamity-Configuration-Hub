@@ -1,0 +1,100 @@
+{
+  "_meta": {
+    "modpack": "ZERO: CALAMITY CO-OP",
+    "id": "zero-calamity-coop",
+    "date": "2026-12-08",
+    "semantics": "Declarativo: para cada config ServerSide gestionada, las claves listadas toman el valor indicado y cualquier otro miembro conocido vuelve a su valor por defecto (se elimina del archivo). Las propiedades desconocidas se conservan. Ver docs/CONFIGURACION_SERVIDOR.md.",
+    "metadataSource": "tools/extracted (extraído 2026-12-08)",
+    "excludedMods": [ "CalamityDecorativePotions", "NoxusBoss" ],
+    "modVersions": {
+      "AdvancedWorldGen": "3.1.7.10",
+      "AutoTrash": "0.8.1.1",
+      "BetterExtractinator": "1.2",
+      "BetterTaxes": "3.1.2",
+      "BlueMoon": "2.0.2.2",
+      "BuyableStrangeDyes": "1.2.1",
+      "CalamityMod": "2.2.4",
+      "CalamityRarities": "1.2.2",
+      "CalValEX": "11.4.2",
+      "CoolerItemVisualEffect": "0.1.20.4",
+      "DefinitiveMultiplayer": "0.1.9",
+      "ExpandedInventory": "0.4.1",
+      "FancyWhips": "1.1",
+      "Fargowiltas": "3.3.6.7",
+      "HighTrees": "1.1.1",
+      "ImproveGame": "1.8.3",
+      "MagicStorage": "0.7.0.11",
+      "MBStats": "0.4.10",
+      "miningcracks_take_on_luiafk": "1.2.5",
+      "MoreCritters": "0.5.4",
+      "NoFishingQuests": "3.2.0.5",
+      "NoMoreTombs": "2.1",
+      "OreExcavator": "0.8.9",
+      "PeacefulAether": "0.1.2",
+      "Pings": "0.3.0.4",
+      "PylonShield": "2.1.1",
+      "SharedMap": "0.1.5.2",
+      "ShimmerQoL": "1.1.5.5",
+      "SubworldLibrary": "2.3.0.1",
+      "UsefulNPCs": "3.0.4",
+      "WeaponDisplay": "1.20.1",
+      "WingSlotExtra": "1.4.9"
+    }
+  },
+  "CoolerItemVisualEffect/ServerConfig": {
+    "meleeModifyLevel": "VisualOnly"
+  },
+  "DefinitiveMultiplayer/ServerConfig": {
+    "BossFightLives": 6
+  },
+  "FancyWhips/FancyWhipsConfig": {
+    "DefaultHitboxes": true
+  },
+  "Fargowiltas/FargoServerConfig": {
+    "UnlimitedPotionBuffsOn120": false
+  },
+  "ImproveGame/ImproveConfigs": {
+    "SuperVault": true,
+    "SuperVoidVault": true,
+    "SmartVoidVault": true,
+    "GrabDistance": 5,
+    "ExtraToolSpeed": 0.5,
+    "ModifyPlayerPlaceSpeed": true,
+    "NoConsume_Ammo": false,
+    "NoConsume_Projectile": false,
+    "NoConsume_PotionRequirement": 100,
+    "BedTimeRate": 80,
+    "NoCD_FishermanQuest": "ResetFish",
+    "LavalessLavaSlime": true,
+    "AlchemyGrassGrowsFaster": true,
+    "AlchemyGrassAlwaysBlooms": true,
+    "PumpkinGrowsFaster": true,
+    "StaffOfRegenerationAutomaticPlanting": true,
+    "NoBiomeSpread": false,
+    "BombsNotDamage": "Item",
+    "DisableNonPlayerBombsExplosions": "FTW",
+    "WorldFeaturePanel": false
+  },
+  "miningcracks_take_on_luiafk/LuiAFKConfig": {
+    "harvesterAvailability": "Disabled",
+    "potionsEnable": false,
+    "vanillaPotionsEnable": "Disabled",
+    "manaEnable": false,
+    "rangerAmmo": 0,
+    "thrownAmmo": 0
+  },
+  "NoFishingQuests/Config": {
+    "useCustomCurrency": true
+  },
+  "OreExcavator/OreExcavatorConfig_Server": {
+    "recursionLimit": 600
+  },
+  "UsefulNPCs/UsefulConfig": {
+    "martian": false,
+    "oldChampion": false
+  },
+  "WeaponDisplay/ConfigurationServer": {
+    "UseHitbox": false,
+    "ItemAttackCD": 3
+  }
+}
