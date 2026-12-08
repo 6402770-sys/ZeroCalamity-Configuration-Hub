@@ -4,7 +4,7 @@
         xmlns:c="clr-namespace:Zero.ConfigManager.App.Controls"
         xmlns:vm="clr-namespace:Zero.ConfigManager.App.ViewModels"
         xmlns:views="clr-namespace:Zero.ConfigManager.App.Views"
-        Title="ZERO Configuration Manager" Width="1280" Height="800" MinWidth="1024" MinHeight="680"
+        Title="ZERO Configuration Manager" Icon="/Assets/app.ico" Width="1280" Height="800" MinWidth="1024" MinHeight="680"
         WindowStartupLocation="CenterScreen" Background="{StaticResource AppBackgroundBrush}"
         Foreground="{StaticResource TextBrush}" FontFamily="{StaticResource FontUi}" FontSize="{StaticResource FontSizeBody}"
         UseLayoutRounding="True" SnapsToDevicePixels="True" TextOptions.TextFormattingMode="Ideal"

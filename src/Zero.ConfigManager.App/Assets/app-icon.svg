@@ -1,0 +1,16 @@
+<!-- App icon source (gear + Z). The .ico is generated from the same geometry by tools/app-icon/New-AppIcon.ps1. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="#101216" stroke="#2A3240" stroke-width="4"/>
+  <g fill="#3D8BFF" transform="translate(64 64)">
+    <rect x="-9" y="-46" width="18" height="16" rx="3"/>
+    <rect x="-9" y="-46" width="18" height="16" rx="3" transform="rotate(45)"/>
+    <rect x="-9" y="-46" width="18" height="16" rx="3" transform="rotate(90)"/>
+    <rect x="-9" y="-46" width="18" height="16" rx="3" transform="rotate(135)"/>
+    <rect x="-9" y="-46" width="18" height="16" rx="3" transform="rotate(180)"/>
+    <rect x="-9" y="-46" width="18" height="16" rx="3" transform="rotate(225)"/>
+    <rect x="-9" y="-46" width="18" height="16" rx="3" transform="rotate(270)"/>
+    <rect x="-9" y="-46" width="18" height="16" rx="3" transform="rotate(315)"/>
+    <circle r="34"/>
+  </g>
+  <polygon points="48,46 80,46 80,55 60,73 80,73 80,82 47,82 47,73 67,55 48,55" fill="#FFFFFF"/>
+</svg>

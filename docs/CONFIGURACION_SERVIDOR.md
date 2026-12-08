@@ -81,25 +81,24 @@ progresión.
 - **Hitboxes**: vanilla en CoolerItemVisualEffect, WeaponDisplay y FancyWhips.
 - **Mundo**: sin panel de semillas secretas; temporadas de Fargo en "Normal"; AdvancedWorldGen y HighTrees por defecto.
 
-## 4. Begone, Evil! + Pylons Prevent Evils
+## 4. Expansión del mal: Pylon Shield (Pylons Prevent Evils)
 
-- **Begone, Evil!** (`DisableCorruptionSpread` 1.3.1) **no tiene ModConfig**. Es un indicador **por mundo** guardado
-  en el archivo del mundo (`CorruptionSpreadDisabled`), que vale `true` en todo mundo nuevo o sin guardar: anula
-  `WorldGen.AllowedToSpreadInfections` (Corrupción, Carmesí y Sagrado) en **todo** el mundo.
-- Se alterna con el comando de chat **`/spread`** (cualquier jugador; o `spread` en la consola del servidor dedicado).
-  Es un interruptor: hay que ejecutarlo **una vez por mundo** y confirmar el mensaje *"Corruption Spread is now
-  enabled"*; a partir de ahí, al entrar aparece el aviso naranja *"Warning: Corruption Spread is enabled"* (es lo
-  esperado). Ejecutarlo dos veces lo vuelve a desactivar. Alternativa: deshabilitar el mod.
-- **Quality of Terraria** tenía `NoBiomeSpread` = true por defecto, que también detiene la expansión en todo el mundo:
-  pasa a `false`.
-- **Pylons Prevent Evils** queda por defecto: protege solo en el radio de cada pilón activo (mal y biomas modded como
-  el Astral), con limpieza activa y desgaste de rango; el Sagrado sigue extendiéndose cerca de pilones.
-- Resultado: el mal existe y se extiende en el resto del mundo; los pilones protegen localmente.
+- **Begone, Evil!** (`DisableCorruptionSpread`) **se quitó del modpack** (2026-12-08): ya no hay indicador por mundo ni comando
+  `/spread`. La Corrupción, el Carmesí y el Sagrado se extienden con las reglas vanilla en todo el mundo.
+- **Quality of Terraria** tenía `NoBiomeSpread` = true por defecto, que detiene la expansión en todo el mundo:
+  pasa a `false` en los tres presets.
+- **Pylon Shield** (Pylons Prevent Evils) es la protección y queda **por defecto**: cada pilón activo (`PylonRequireActive`)
+  impide en su radio la expansión de Corrupción/Carmesí (`PylonPreventEvils`) y de biomas malignos de mods como el Astral
+  (`PylonPreventModded`), y limpia activamente los bloques malignos que ya hay (la opción "Disable Pylon Active Cleaning",
+  `PylonActiveClean`, está en false). El Sagrado sigue extendiéndose cerca de los pilones (`PylonPreventHallow` false) y la
+  protección contra proyectiles está desactivada (`PylonBlockProjectile` true = "Disable Pylon Projectile Protection").
+- Resultado: el mal existe y se extiende por el resto del mundo; los pilones protegen localmente lo que el grupo quiera
+  conservar.
 
 ## 5. Mods sin opciones de servidor o no configurables
 
 - Sin ninguna `ModConfig`: AbilityToRead, BetterExpertRarity, BossBagInventoryGlow, CalamityModMusic, CampingMod,
-  **CraftableCalamityItems**, Daybreak, DecorativePotions, **DisableCorruptionSpread**, **FishingMinigame**,
+  **CraftableCalamityItems**, Daybreak, DecorativePotions, **FishingMinigame**,
   **imkSushisMod**, **LostGirlNPCMod**, **MBAnnouncer**, PropertyPanelLibrary, SerousCommonLib, **ShowBody**, SmarterCursor.
   - imkSushisMod y Craftable Calamity Items: **sus grupos de recetas no se pueden desactivar** por config; si alguna
     receta trivializa un drop raro, la única opción es quitar el mod o aceptar la receta.

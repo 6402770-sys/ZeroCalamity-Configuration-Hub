@@ -78,7 +78,7 @@
       "AlchemyGrassAlwaysBlooms": "Las hierbas florecen solo con sus condiciones normales.",
       "PumpkinGrowsFaster": "Calabazas a ritmo normal.",
       "StaffOfRegenerationAutomaticPlanting": "Comodidad de cultivo del propio objeto; se conserva.",
-      "NoBiomeSpread": "El mal y el Sagrado deben poder extenderse (ver Begone, Evil!).",
+      "NoBiomeSpread": "El mal y el Sagrado deben poder extenderse; la protección es local, alrededor de los pilones activos (Pylon Shield).",
       "BombsNotDamage": "Explosivos lanzados no rompen bloques: protege construcciones.",
       "DisableNonPlayerBombsExplosions": "Solo actúa en mundos FTW.",
       "BedOnlyOne": "En cooperativo el salto de tiempo requiere consenso (regla vanilla).",

@@ -65,7 +65,7 @@
       "NoConsume_Projectile": "Igual que la munición: armas arrojadizas sin infinito prematuro.",
       "NoConsume_PotionRequirement": "Pociones infinitas con 100 unidades: único sistema, con coste de elaboración real.",
       "NoCD_FishermanQuest": "El defecto repite el mismo pez y permitía entregar decenas de misiones de golpe.",
-      "NoBiomeSpread": "El mal y el Sagrado deben poder extenderse (ver Begone, Evil!).",
+      "NoBiomeSpread": "El mal y el Sagrado deben poder extenderse; la protección es local, alrededor de los pilones activos (Pylon Shield).",
       "WorldFeaturePanel": "El panel activa semillas secretas dentro del mundo, que cambian la dificultad.",
       "NoConsume_SummonItem": "Invocadores de jefes infinitos: se compran a Mutant con precio y progreso.",
       "TownNPCGetTFIntoHouse": "Vuelve al defecto del mod; no forma parte de las decisiones de ZERO.",

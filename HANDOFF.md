@@ -13,7 +13,14 @@ settings), 0205654 (Server page in the app), d6cfaa7 (server presets). Talk to t
   DefinitiveMultiplayer `BossFightLives` = 6 (Vanilla) — a lives cap would add difficulty. Done (not committed): challenge.json
   value + reason + intent, doc (row moved to "Iguales en los tres"), ServerViewModelTests, hard-rule guard in ServerPresetTests
   (BossFightLives 6 in every preset). 21 keys now differ between presets. Tests green, STANDARD on real dir = 0 changes, exe republished 13:55.
-- Pending for the user: `/spread` once per world; group review of RELAXED/CHALLENGE; dedicated-server copy stays manual.
+- Begone, Evil! (DisableCorruptionSpread) was REMOVED from the modpack by the user (2026-12-08): no more `/spread`; evil spreads
+  normally and Pylon Shield (defaults) protects around active pylons. Server page note, `NoBiomeSpread` reasons and doc §4/§5
+  updated (not committed; tests green). Real `Mods/enabled.json` still lists DisableCorruptionSpread (harmless, not in workshop).
+- App icon DONE (not committed): user picked option B (blue gear + white Z on the #101216 tile). Source
+  `src/Zero.ConfigManager.App/Assets/app-icon.svg`, generated `app.ico` (16–256 px PNG entries) via
+  `tools/app-icon/New-AppIcon.ps1`; `ApplicationIcon` + `Resource` in the App csproj, `Icon="/Assets/app.ico"` on MainWindow.
+  Exe republished 14:02 (icon embedded, sandbox launch OK). Previews: session scratchpad `icon\`.
+- Pending for the user: group review of RELAXED/CHALLENGE; dedicated-server copy stays manual.
 
 ## State (2026-12-08): all PLAN tasks done + follow-up round done
 - Registry: 52 mods, 60 configs, 529 client-side settings (generated: `Extractor build-registry`). Presets: 5 x 39 overrides.

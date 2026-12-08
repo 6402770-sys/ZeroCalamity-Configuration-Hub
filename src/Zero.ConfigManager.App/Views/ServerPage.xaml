@@ -227,10 +227,10 @@
             <StackPanel>
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="{StaticResource GlyphInfo}" Style="{StaticResource IconText}" Margin="0,0,10,0" />
-                    <TextBlock Text="Begone, Evil!" Style="{StaticResource BodyStrongText}" />
+                    <TextBlock Text="Evil spread" Style="{StaticResource BodyStrongText}" />
                 </StackPanel>
                 <TextBlock Style="{StaticResource BodyText}" Foreground="{StaticResource Text2Brush}" TextWrapping="Wrap" Margin="0,6,0,0"
-                           Text="Evil spread is off per world by default; type /spread once in each world to enable it (typing it again disables it)." />
+                           Text="Corruption, Crimson and Hallow spread normally. Active pylons (Pylon Shield) stop Corruption, Crimson and modded evils from spreading around them and clean evil blocks already there; the Hallow still spreads near pylons." />
             </StackPanel>
         </Border>
         <Border Style="{StaticResource CardBorder}" Padding="20,16" Margin="0,8,0,0">
