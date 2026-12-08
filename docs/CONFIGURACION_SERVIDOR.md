@@ -1,6 +1,6 @@
 # Configuración de servidor — ZERO: CALAMITY CO-OP
 
-Estado: **fase 1** (análisis + herramienta + pruebas en copias). Nada se ha aplicado todavía a la carpeta real del juego.
+Estado: **aplicado** a la carpeta real el 2026-12-08 (copia previa en `%LOCALAPPDATA%\ZeroConfigManager\ServerConfigBackups\20261208-130450`); desde entonces también se puede aplicar desde la app (ver "Aplicar desde la app").
 Decidido contra los metadatos de `tools/extracted` (2026-12-08) y las versiones de `_meta.modVersions` en
 `server-config/zero-server-config.json`.
 
@@ -143,6 +143,7 @@ dotnet run --project tools/Zero.ConfigManager.Extractor -- server-config validat
 dotnet run --project tools/Zero.ConfigManager.Extractor -- server-config plan  [--save-dir <dir>]
 dotnet run --project tools/Zero.ConfigManager.Extractor -- server-config apply [--save-dir <dir>] [--backup-root <dir>]
 dotnet run --project tools/Zero.ConfigManager.Extractor -- server-config restore "<carpeta de copia>"
+dotnet run --project tools/Zero.ConfigManager.Extractor -- server-config export-registry   # regenera Core/Data/server-registry.json
 ```
 
 Opciones comunes: `--file` (por defecto `server-config/zero-server-config.json`), `--extracted` (por defecto
@@ -169,6 +170,16 @@ temporal de `ModConfigs` + `Mods\enabled.json` + `LastLaunchedMods.txt`: validat
 con resultado **idéntico byte a byte**; `plan` de solo lectura sobre la carpeta real (sin cambios en disco); y un
 servidor dedicado de tModLoader con `-tmlsavedirectory` apuntando a la copia cargó los 90 mods con estas configs hasta
 "Choose World" sin errores de configuración. **No se ha probado la sincronización multijugador con clientes.**
+
+## Aplicar desde la app
+
+La app **ZERO Configuration Manager** tiene una página **Server** (grupo MANAGE, tras Profiles) que hace lo mismo que `server-config apply`, con la misma semántica declarativa (claves listadas = valor; el resto de miembros conocidos de las configs gestionadas vuelven al defecto quitando la propiedad; las propiedades desconocidas se conservan) y **el mismo código**: el planificador vive en `src/Zero.ConfigManager.Core/ServerConfig/` y la herramienta lo usa también.
+
+- Muestra el estado ("Server config applied" / "N differences" / "Game running"), las diferencias agrupadas por mod y config (valor actual → deseado, motivo, "Reload required", "Reset to default") y, plegadas, las claves que ya están como se desea.
+- **Apply ZERO server config** pide confirmación (resumen y aviso de recarga), se desactiva con el juego en marcha y escribe todo en **una transacción** de la app: bloqueo si tModLoader corre, copia de seguridad (motivo "Server config ZERO", visible y restaurable desde la página Backups), escritura atómica, verificación y reversión ante fallos. Los mods que no están instalados se omiten (nunca se crean archivos para ellos); un archivo corrupto bloquea la aplicación y no se toca.
+- Datos embebidos: `server-config/zero-server-config.json` (fuente única; se incrusta en el ensamblado Core como `Data/server-config.json`) y `src/Zero.ConfigManager.Core/Data/server-registry.json` (metadatos compactos de todos los miembros de las configs ServerSide gestionadas; **generado**, no se edita a mano). Para regenerarlo tras volver a extraer los mods: `dotnet run --project tools/Zero.ConfigManager.Extractor -- server-config export-registry`.
+- El archivo deseado lleva además `_reasons` (`"Mod/Clase": { "clave": "motivo breve" }`), el texto que muestra la página para cada clave cambiada (también las que vuelven al defecto). `validate` lo ignora.
+- La app solo escribe en la carpeta de guardado detectada (o la de `--save-dir`); para un servidor dedicado, copia los archivos resultantes a su `ModConfigs` con el servidor detenido.
 
 ## 8. Tabla completa de decisiones (todas las claves ServerSide)
 

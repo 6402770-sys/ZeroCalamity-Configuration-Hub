@@ -2,7 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using Zero.ConfigManager.Core.Configs;
 
-namespace Zero.ConfigManager.Extractor.ServerConfig;
+namespace Zero.ConfigManager.Core.ServerConfig;
 
 /// <summary>Una entrada del archivo deseado: grupo <c>Mod/ClaseConfig</c>, ruta de propiedad y valor.</summary>
 public sealed record DesiredEntry(string Group, string Path, JsonNode? Value);
@@ -29,13 +29,19 @@ public sealed class DesiredServerConfig
     public List<DesiredEntry> Entries { get; } = [];
     public List<string> Groups { get; } = [];
     public string SourcePath { get; private init; } = "";
+    /// <summary>
+    /// Motivos breves (en español) por clave cambiada: <c>"_reasons": { "Mod/Clase": { "clave": "motivo" } }</c>.
+    /// Solo informativo (lo muestra la app); la validación lo ignora.
+    /// </summary>
+    public Dictionary<string, Dictionary<string, string>> Reasons { get; } = new(StringComparer.Ordinal);
 
-    public static DesiredServerConfig Load(string path)
+    public static DesiredServerConfig Load(string path) => Parse(File.ReadAllText(path), path);
+
+    public static DesiredServerConfig Parse(string text, string sourcePath = "")
     {
-        var text = File.ReadAllText(path);
         var node = JsonNode.Parse(text, documentOptions: new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip })
             as JsonObject ?? throw new InvalidDataException("El archivo deseado no contiene un objeto JSON.");
-        return FromJson(node, path);
+        return FromJson(node, sourcePath);
     }
 
     public static DesiredServerConfig FromJson(JsonObject root, string sourcePath = "")
@@ -45,9 +51,14 @@ public sealed class DesiredServerConfig
             Meta = root["_meta"] as JsonObject ?? new JsonObject(),
             SourcePath = sourcePath,
         };
+        if (root["_reasons"] is JsonObject reasons)
+            foreach (var (group, map) in reasons)
+                if (map is JsonObject keys)
+                    result.Reasons[group] = keys.Where(k => k.Value is JsonValue)
+                        .ToDictionary(k => k.Key, k => k.Value!.GetValue<string>(), StringComparer.Ordinal);
         foreach (var (group, value) in root)
         {
-            if (group == "_meta") continue;
+            if (group.StartsWith('_')) continue; // _meta, _reasons: metadatos, no son grupos
             result.Groups.Add(group);
             if (value is not JsonObject props)
             {

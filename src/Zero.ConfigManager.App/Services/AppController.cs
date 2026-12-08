@@ -180,7 +180,12 @@ public sealed class AppController : IDisposable
 
     private async Task OnExternalChangeAsync(string fileName)
     {
-        if (!_registry.IsRegistryFileName(fileName)) return;
+        if (!_registry.IsRegistryFileName(fileName))
+        {
+            // Not a client config of the registry (e.g. a server config file): pages that plan from disk refresh through the state.
+            await _state.RefreshAsync();
+            return;
+        }
         await _store.ReloadFileAsync(fileName);
 
         var owner = _registry.FindConfigByFileName(fileName);

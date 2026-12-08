@@ -1,0 +1,150 @@
+<UserControl x:Class="Zero.ConfigManager.App.Views.ServerPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:Zero.ConfigManager.App.Controls"
+             xmlns:vm="clr-namespace:Zero.ConfigManager.App.ViewModels"
+             x:Name="Page">
+    <UserControl.Resources>
+        <!-- One config card: optional sub-header, then one row per property. -->
+        <DataTemplate x:Key="ConfigGroupTemplate" DataType="{x:Type vm:ServerConfigGroupViewModel}">
+            <Border Style="{StaticResource CardBorder}" Padding="16,12" Margin="0,0,0,8">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,4"
+                                Visibility="{Binding ShowTitle, Converter={StaticResource BoolToVisibility}}">
+                        <TextBlock Text="{Binding Title}" Style="{StaticResource BodyStrongText}" VerticalAlignment="Center" />
+                        <c:StatusChip Text="New file" Kind="Neutral" Margin="8,0,0,0"
+                                      Visibility="{Binding WillCreate, Converter={StaticResource BoolToVisibility}}" />
+                    </StackPanel>
+                    <ItemsControl ItemsSource="{Binding Rows}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:ServerChangeViewModel}">
+                                <Border BorderBrush="{StaticResource StrokeBrush}" BorderThickness="0,0,0,1" Padding="0,10">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Margin="0,0,16,0">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{Binding Label}" Style="{StaticResource BodyStrongText}" TextTrimming="CharacterEllipsis"
+                                                           VerticalAlignment="Center" ToolTip="{Binding Path}" />
+                                                <c:StatusChip Text="Reload required" Kind="Warning" Margin="8,0,0,0"
+                                                              Visibility="{Binding ReloadRequired, Converter={StaticResource BoolToVisibility}}"
+                                                              ToolTip="Takes effect after the mods reload." />
+                                                <c:StatusChip Text="Reset to default" Kind="Neutral" Margin="8,0,0,0"
+                                                              Visibility="{Binding IsReset, Converter={StaticResource BoolToVisibility}}"
+                                                              ToolTip="The property is removed from the file, so the mod's default applies." />
+                                            </StackPanel>
+                                            <TextBlock Text="{Binding Reason}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,3,0,0"
+                                                       Visibility="{Binding HasReason, Converter={StaticResource BoolToVisibility}}" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                                            <TextBlock Text="{Binding CurrentText}" Style="{StaticResource CaptionText}" />
+                                            <TextBlock Text="  →  " Style="{StaticResource CaptionText}" />
+                                            <TextBlock Text="{Binding DesiredText}" Style="{StaticResource CaptionText}"
+                                                       Foreground="{StaticResource AccentHoverBrush}" FontWeight="SemiBold" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+
+        <!-- Mod header followed by its config cards. -->
+        <DataTemplate x:Key="ModGroupTemplate" DataType="{x:Type vm:ServerModGroupViewModel}">
+            <StackPanel Margin="0,0,0,10">
+                <StackPanel Orientation="Horizontal" Margin="2,6,0,8">
+                    <TextBlock Text="{Binding Title}" Style="{StaticResource SubtitleText}" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding CountText}" Style="{StaticResource CaptionText}" VerticalAlignment="Center" Margin="10,2,0,0" />
+                </StackPanel>
+                <ItemsControl ItemsSource="{Binding Configs}" ItemTemplate="{StaticResource ConfigGroupTemplate}" />
+            </StackPanel>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <StackPanel Style="{StaticResource PageEnterStyle}">
+
+        <!-- Header card -->
+        <Border Style="{StaticResource CardBorder}" Padding="24,20">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="ZERO server configuration" Style="{StaticResource TitleText}" VerticalAlignment="Center" />
+                    <c:StatusChip Text="{Binding StatusText}" Kind="{Binding StatusKind}" Margin="16,0,0,0" />
+                </StackPanel>
+                <TextBlock Style="{StaticResource BodyText}" Foreground="{StaticResource Text2Brush}" TextWrapping="Wrap" Margin="0,12,0,0"
+                           Text="These settings only take effect for whoever hosts: singleplayer, host-and-play, or a dedicated server (copy the files to its ModConfigs)." />
+                <TextBlock Style="{StaticResource BodyText}" Foreground="{StaticResource Text2Brush}" TextWrapping="Wrap" Margin="0,4,0,0"
+                           Text="The host's values are synced to every client when they join, so friends do not need to change anything." />
+                <TextBlock Text="{Binding SummaryText}" Style="{StaticResource CaptionText}" Margin="0,12,0,0"
+                           Visibility="{Binding HasDifferences, Converter={StaticResource BoolToVisibility}}" />
+                <TextBlock Text="{Binding SkippedText}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,6,0,0"
+                           Visibility="{Binding HasSkipped, Converter={StaticResource BoolToVisibility}}" />
+                <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+                    <Button Content="Apply ZERO server config" Style="{StaticResource AccentButton}" Command="{Binding ApplyCommand}"
+                            ToolTip="{Binding ApplyTooltip}" ToolTipService.ShowOnDisabled="True" />
+                    <Button Content="Open ModConfigs folder" Margin="8,0,0,0" Command="{Binding OpenFolderCommand}" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Problems (corrupt file, unreadable folder) -->
+        <Border Margin="0,12,0,0" Padding="14,10" CornerRadius="{StaticResource RadiusControl}" Background="{StaticResource ErrorSoftBrush}"
+                Visibility="{Binding HasProblems, Converter={StaticResource BoolToVisibility}}">
+            <ItemsControl ItemsSource="{Binding Problems}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}" Style="{StaticResource CaptionText}" Foreground="{StaticResource ErrorBrush}" TextWrapping="Wrap" Margin="0,2" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Border>
+
+        <!-- Differences -->
+        <c:SpacedTextBlock SpacedText="Differences" Style="{StaticResource OverlineText}" Margin="0,28,0,10" />
+        <Border Style="{StaticResource CardBorder}" Padding="20" Visibility="{Binding IsApplied, Converter={StaticResource BoolToVisibility}}">
+            <StackPanel>
+                <TextBlock Text="Everything matches" Style="{StaticResource SubtitleText}" />
+                <TextBlock Text="Your server config files already have the ZERO values. Nothing to change." Style="{StaticResource CaptionText}"
+                           TextWrapping="Wrap" Margin="0,4,0,0" />
+            </StackPanel>
+        </Border>
+        <ItemsControl ItemsSource="{Binding Mods}" ItemTemplate="{StaticResource ModGroupTemplate}" />
+
+        <!-- Already as desired (collapsed) -->
+        <StackPanel Margin="0,12,0,0" Visibility="{Binding HasAlready, Converter={StaticResource BoolToVisibility}}">
+            <StackPanel Orientation="Horizontal">
+                <Button Style="{StaticResource ChevronButton}" Command="{Binding ToggleExpandedCommand}" Content="{StaticResource GlyphChevronDown}"
+                        VerticalAlignment="Center" ToolTip="Show the settings that already have the wanted value" />
+                <TextBlock Text="{Binding AlreadyText}" Style="{StaticResource BodyStrongText}" VerticalAlignment="Center" Margin="8,0,0,0" />
+            </StackPanel>
+            <ItemsControl ItemsSource="{Binding AlreadyMods}" ItemTemplate="{StaticResource ModGroupTemplate}" Margin="0,10,0,0"
+                          Visibility="{Binding IsExpanded, Converter={StaticResource BoolToVisibility}}" />
+        </StackPanel>
+
+        <!-- Notes -->
+        <c:SpacedTextBlock SpacedText="Good to know" Style="{StaticResource OverlineText}" Margin="0,28,0,10" />
+        <Border Style="{StaticResource CardBorder}" Padding="20,16" Background="{StaticResource AccentSoftBrush}">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{StaticResource GlyphInfo}" Style="{StaticResource IconText}" Margin="0,0,10,0" />
+                    <TextBlock Text="Begone, Evil!" Style="{StaticResource BodyStrongText}" />
+                </StackPanel>
+                <TextBlock Style="{StaticResource BodyText}" Foreground="{StaticResource Text2Brush}" TextWrapping="Wrap" Margin="0,6,0,0"
+                           Text="Evil spread is off per world by default; type /spread once in each world to enable it (typing it again disables it)." />
+            </StackPanel>
+        </Border>
+        <Border Style="{StaticResource CardBorder}" Padding="20,16" Margin="0,8,0,0">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{StaticResource GlyphInfo}" Style="{StaticResource IconText}" Margin="0,0,10,0" />
+                    <TextBlock Text="Group decision" Style="{StaticResource BodyStrongText}" />
+                </StackPanel>
+                <TextBlock Style="{StaticResource BodyText}" Foreground="{StaticResource Text2Brush}" TextWrapping="Wrap" Margin="0,6,0,0"
+                           Text="Definitive Multiplayer boss-fight lives are set to Vanilla (unlimited). Confirm this with the group before playing." />
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

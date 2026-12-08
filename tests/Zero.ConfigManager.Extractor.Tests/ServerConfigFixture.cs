@@ -1,6 +1,7 @@
 using System.Text;
 using System.Text.Json.Nodes;
 using Zero.ConfigManager.Core.Process;
+using Zero.ConfigManager.Core.ServerConfig;
 using Zero.ConfigManager.Extractor.ServerConfig;
 
 namespace Zero.ConfigManager.Extractor.Tests;
@@ -73,7 +74,7 @@ public sealed class ServerConfigFixture : IDisposable
         Write(Path.Combine(SaveDir, "Mods", "enabled.json"), """["ModA","ModB"]""");
     }
 
-    public ServerConfigMetadata Metadata() => ServerConfigMetadata.Load(Extracted);
+    public ServerConfigMetadata Metadata() => ServerMetadataLoader.Load(Extracted);
 
     public static string Meta(string versions = """{"ModA":"1.0","ModB":"2.0"}""")
         => $$"""{ "modpack": "Test", "date": "2026-12-08", "modVersions": {{versions}} }""";

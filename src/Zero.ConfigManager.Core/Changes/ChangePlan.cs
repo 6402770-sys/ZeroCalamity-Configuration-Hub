@@ -21,6 +21,19 @@ public sealed class ModAvailability
         return info is { Status: ModStatus.Missing };
     }
 
+    /// <summary>
+    /// Like <see cref="IsMissing"/> but also true for mods the registry does not track (server-only mods): discovery ran and
+    /// found neither an enabled entry nor a .tmod file for the mod. No result yet: everything is available.
+    /// </summary>
+    public bool IsNotInstalled(string mod)
+    {
+        var result = _result;
+        if (result is null) return false;
+        if (IsMissing(mod)) return true;
+        var installed = result.InstalledMods.FirstOrDefault(m => string.Equals(m.InternalName, mod, StringComparison.OrdinalIgnoreCase));
+        return installed is null || (!installed.IsEnabled && !installed.HasTmodFile);
+    }
+
     public string? InstalledVersion(string mod)
         => _result?.Mods.FirstOrDefault(m => string.Equals(m.Mod.InternalName, mod, StringComparison.Ordinal))?.InstalledVersion;
 }

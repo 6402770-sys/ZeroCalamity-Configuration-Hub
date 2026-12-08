@@ -10,6 +10,7 @@ using Zero.ConfigManager.Core.Presets;
 using Zero.ConfigManager.Core.Process;
 using Zero.ConfigManager.Core.Profiles;
 using Zero.ConfigManager.Core.Registry;
+using Zero.ConfigManager.Core.ServerConfig;
 using Zero.ConfigManager.Core.Transactions;
 
 namespace Zero.ConfigManager.App.Services;
@@ -21,13 +22,14 @@ namespace Zero.ConfigManager.App.Services;
 public static class AppComposition
 {
     public static IServiceCollection AddZeroServices(this IServiceCollection s, AppPaths paths, CompatibilityRegistry registry,
-        IReadOnlyList<PerformancePreset> presets, RuntimeOverrides overrides)
+        IReadOnlyList<PerformancePreset> presets, RuntimeOverrides overrides, ServerConfigDefinition? serverConfig = null)
     {
         // Core
         s.AddSingleton(paths);
         s.AddSingleton(overrides);
         s.AddSingleton(registry);
         s.AddSingleton(presets);
+        s.AddSingleton(serverConfig ?? ServerConfigDefinition.LoadEmbedded());
         s.AddSingleton<AppSettingsStore>();
         s.AddSingleton<IAppSettingsProvider>(sp => sp.GetRequiredService<AppSettingsStore>());
         s.AddSingleton<TmlEnvironment>();
@@ -55,6 +57,7 @@ public static class AppComposition
         s.AddSingleton<PresetEngine>();
         s.AddSingleton<ProfileService>();
         s.AddSingleton<DefaultsService>();
+        s.AddSingleton<ServerConfigService>();
 
         // App services
         s.AddSingleton<IUiDispatcher, WpfUiDispatcher>();
@@ -77,6 +80,7 @@ public static class AppComposition
         s.AddTransient<PerformanceViewModel>();
         s.AddTransient<ProfilesViewModel>();
         s.AddTransient<BackupsViewModel>();
+        s.AddTransient<ServerViewModel>();
         s.AddTransient<SettingsPageViewModel>();
         s.AddTransient<SearchViewModel>();
         return s;

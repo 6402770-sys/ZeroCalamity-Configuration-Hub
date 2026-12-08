@@ -2,6 +2,7 @@ using System.Text;
 using System.Text.Json.Nodes;
 using Zero.ConfigManager.Core.Presets;
 using Zero.ConfigManager.Core.Registry;
+using Zero.ConfigManager.Core.ServerConfig;
 
 namespace Zero.ConfigManager.App.Tests.Support;
 
@@ -15,6 +16,16 @@ public static class TestData
     public const string LightsFile = "Lights_LightsConfig.json";
     public const string LootBeamsFile = "LootBeams_LootBeamConfig.json";
     public const string TorchesFile = "ImprovedTorches_ImprovedTorchesConfigClient.json";
+    public const string ImproveServerFile = "ImproveGame_ImproveConfigs.json";
+    public const string OriginalImproveConfigs = """
+        { "SuperVault": true, "SuperVoidVault": true, "SmartVoidVault": true, "GrabDistance": 5, "ExtraToolSpeed": 0.5,
+          "ModifyPlayerPlaceSpeed": true, "NoConsume_SummonItem": true, "BedTimeRate": 80, "TownNPCGetTFIntoHouse": true,
+          "TownNPCSpawnSpeed": 12, "NPCCoinDropRate": 8, "ModifyNPCHappiness": true, "SlimeExDrop": true, "LavalessLavaSlime": true,
+          "TravellingMerchantStay": true, "AlchemyGrassGrowsFaster": true, "AlchemyGrassAlwaysBlooms": true, "PumpkinGrowsFaster": true,
+          "LifeFruitGrowsFaster": true, "LifeFruitLimit": 30, "StaffOfRegenerationAutomaticPlanting": true, "BombsNotDamage": 1,
+          "DisableNonPlayerBombsExplosions": 1, "ShakeTreeFruit": true, "GemTreeAlwaysDropGem": true, "MostTreeMin": 22, "MostTreeMax": 36,
+          "PalmTreeMin": 22, "PalmTreeMax": 36, "GemTreeMin": 20, "GemTreeMax": 30, "BedOnlyOne": true }
+        """;
     public const string BlendingFile = "BetterBlending_BetterBlendingConfig.json";
 
     public static SettingRef Lights(string key) => new("Lights", "LightsConfig", key);
@@ -66,6 +77,26 @@ public sealed class Sandbox : IDisposable
             if (!missing.Contains(mod.InternalName)) array.Add(mod.InternalName);
         File.WriteAllText(Path.Combine(SaveDir, "Mods", "enabled.json"), array.ToJsonString(), new UTF8Encoding(false));
     }
+
+    /// <summary>
+    /// Also enables every mod that owns a managed server config (so the Server page does not skip them as not installed).
+    /// Call before the host starts, and again only with a different <paramref name="missingMods"/> set.
+    /// </summary>
+    public void EnableServerMods(IEnumerable<string>? missingMods = null)
+    {
+        var missing = new HashSet<string>(missingMods ?? [], StringComparer.Ordinal);
+        var path = Path.Combine(SaveDir, "Mods", "enabled.json");
+        var array = (JsonArray)JsonNode.Parse(File.ReadAllText(path))!;
+        for (var i = array.Count - 1; i >= 0; i--)
+            if (missing.Contains(array[i]!.GetValue<string>())) array.RemoveAt(i);
+        var present = array.Select(n => n!.GetValue<string>()).ToHashSet(StringComparer.Ordinal);
+        foreach (var mod in ServerConfigDefinition.LoadEmbedded().ManagedMods)
+            if (!missing.Contains(mod) && present.Add(mod)) array.Add(mod);
+        File.WriteAllText(path, array.ToJsonString(), new UTF8Encoding(false));
+    }
+
+    /// <summary>The ImproveGame server config as the real folder had it before the ZERO server config was applied.</summary>
+    public void WriteOriginalImproveConfigs() => WriteConfig(TestData.ImproveServerFile, TestData.OriginalImproveConfigs);
 
     public string ConfigPath(string file) => Path.Combine(ModConfigs, file);
 

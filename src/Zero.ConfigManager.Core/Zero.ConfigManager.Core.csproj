@@ -8,6 +8,9 @@
   <ItemGroup>
     <EmbeddedResource Include="Data\registry.json" LogicalName="Zero.ConfigManager.Core.Data.registry.json" />
     <EmbeddedResource Include="Data\presets.json" LogicalName="Zero.ConfigManager.Core.Data.presets.json" />
+    <EmbeddedResource Include="Data\server-registry.json" LogicalName="Zero.ConfigManager.Core.Data.server-registry.json" />
+    <!-- One source of truth for the ZERO server-side desired state: the repo-level file is embedded as-is. -->
+    <EmbeddedResource Include="..\..\server-config\zero-server-config.json" LogicalName="Zero.ConfigManager.Core.Data.server-config.json" Link="Data\server-config.json" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Zero.ConfigManager.Tests" />

@@ -20,8 +20,8 @@
 - Left nav rail 248px, Bg2, right border Stroke. Top: brand block — "ZERO" (26px Black, letter spacing 0.3em,
   Text) with a 2px accent gradient underline 28px wide, then "Configuration Manager" Caption Text2 and
   "CALAMITY CO-OP" Overline. Groups with Overline headers: OVERVIEW (Dashboard, Performance) · SETTINGS
-  (Graphics & Lighting, Audio & Ambience, Interface & HUD, Accessibility, Advanced) · MANAGE (Profiles, Backups,
-  Settings). Item 40px, radius 8, icon + label; hover SurfaceHover; selected Surface + 3px accent bar at left +
+  (Graphics & Lighting, Audio & Ambience, Interface & HUD, Accessibility, Advanced) · MANAGE (Profiles, Server,
+  Backups, Settings). Item 40px, radius 8, icon + label; hover SurfaceHover; selected Surface + 3px accent bar at left +
   Text; others Text2. Bottom: game status pill (dot + text): green "tModLoader closed", amber "tModLoader running".
 - Content: header row (page title Display + one-line subtitle Text2; right: search box 320px, radius 8, Surface,
   magnifier glyph, placeholder "Search settings…", Ctrl+F focuses, Esc clears). Content padding 32, max width 1200.
@@ -68,6 +68,7 @@
 - **Profiles**: "Official" (5 read-only rows, Apply) and "Personal" (cards: name, description, created, settings
   count; Apply, Rename, Duplicate, Export, Delete) + "Save current as profile" + "Import…". Import → preview dialog
   (warnings: modpack id, missing mods, version differences, ignored settings; change list) → Apply.
+- **Server**: header card (ZERO server configuration + status chip "Server config applied" / "N differences" / "Game running"; two lines: only the host's files matter, synced to clients on join), buttons "Apply ZERO server config" (accent, confirm dialog with counts and reload note, disabled with tooltip while the game runs) and "Open ModConfigs folder". "Differences": per mod, per config cards of rows (label, reason in Spanish, current → desired, "Reload required" and "Reset to default" chips); a collapsed "Already as desired (N)" list; info cards for Begone, Evil! (/spread once per world) and the group decision (boss-fight lives Vanilla).
 - **Backups**: "Create backup now" + "Full snapshot"; list (date, reason, kind chip, files, validity chip); expand
   to see files with per-file Restore; Restore all; Delete (disabled for the last valid backup with tooltip).
 - **Settings**: detected save dir and install dir with Browse… override and "Use automatic"; apply-when-closed

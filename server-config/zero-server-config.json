@@ -41,6 +41,68 @@
       "WingSlotExtra": "1.4.9"
     }
   },
+  "_reasons": {
+    "CoolerItemVisualEffect/ServerConfig": {
+      "meleeModifyLevel": "Overhaul cambia hitbox y ritmo del cuerpo a cuerpo; VisualOnly deja solo los efectos visuales."
+    },
+    "DefinitiveMultiplayer/ServerConfig": {
+      "BossFightLives": "Grupo: vidas de combate de jefe en Vanilla (sin límite); el defecto impone 3 vidas por jugador."
+    },
+    "FancyWhips/FancyWhipsConfig": {
+      "DefaultHitboxes": "Hitboxes vanilla de los látigos."
+    },
+    "Fargowiltas/FargoServerConfig": {
+      "UnlimitedPotionBuffsOn120": "Evita pociones y cebo infinitos con solo 30 unidades."
+    },
+    "ImproveGame/ImproveConfigs": {
+      "NoConsume_Ammo": "Sin munición infinita antes de Hardmode; Fargo ya la da en Hardmode con 3996.",
+      "NoConsume_Projectile": "Igual que la munición: armas arrojadizas sin infinito prematuro.",
+      "NoConsume_PotionRequirement": "Pociones infinitas con 100 unidades: único sistema, con coste de elaboración real.",
+      "NoCD_FishermanQuest": "El defecto repite el mismo pez y permitía entregar decenas de misiones de golpe.",
+      "NoBiomeSpread": "El mal y el Sagrado deben poder extenderse (ver Begone, Evil!).",
+      "WorldFeaturePanel": "El panel activa semillas secretas dentro del mundo, que cambian la dificultad.",
+      "NoConsume_SummonItem": "Invocadores de jefes infinitos: se compran a Mutant con precio y progreso.",
+      "TownNPCGetTFIntoHouse": "Vuelve al defecto del mod; no forma parte de las decisiones de ZERO.",
+      "TownNPCSpawnSpeed": "El valor 12 está fuera de rango (1..10); vuelve al defecto.",
+      "NPCCoinDropRate": "Botín de monedas x1: sin dinero multiplicado por 8.",
+      "ModifyNPCHappiness": "Felicidad de NPC normal (precios de tienda por defecto).",
+      "SlimeExDrop": "Sin probabilidades de botín alteradas.",
+      "TravellingMerchantStay": "Mercader viajero con su estancia normal.",
+      "LifeFruitGrowsFaster": "Fruta de vida con crecimiento normal.",
+      "LifeFruitLimit": "Límite de Fruta de vida del defecto, sin acelerar la progresión.",
+      "ShakeTreeFruit": "Vuelve al defecto del mod; no forma parte de las decisiones de ZERO.",
+      "GemTreeAlwaysDropGem": "Sin gemas garantizadas: probabilidades de botín por defecto.",
+      "MostTreeMin": "Altura de árboles por defecto (sin árboles de 22 a 36).",
+      "MostTreeMax": "Altura de árboles por defecto (sin árboles de 22 a 36).",
+      "PalmTreeMin": "Altura de palmeras por defecto.",
+      "PalmTreeMax": "Altura de palmeras por defecto.",
+      "GemTreeMin": "Altura de árboles de gema por defecto.",
+      "GemTreeMax": "Altura de árboles de gema por defecto.",
+      "BedOnlyOne": "Salto de tiempo con la cama sin exigir consenso: vuelve al defecto."
+    },
+    "miningcracks_take_on_luiafk/LuiAFKConfig": {
+      "harvesterAvailability": "Los recolectores AFK dan botín raro de enemigos y cajas de pesca sin esfuerzo.",
+      "potionsEnable": "Duplica el sistema de pociones infinitas (Unlimited X con 30 pociones).",
+      "vanillaPotionsEnable": "Hacía infinitas más de 90 pociones de curación y 225 de maná.",
+      "manaEnable": "El maná ilimitado elimina la gestión de recursos del mago.",
+      "rangerAmmo": "Munición infinita desde pre-Hardmode; queda solo la regla de Fargo.",
+      "thrownAmmo": "Arrojadizas infinitas con 999; queda solo la regla de Fargo."
+    },
+    "NoFishingQuests/Config": {
+      "useCustomCurrency": "Tienda del Pescador con Monedas de Pescador en vez de oro barato."
+    },
+    "OreExcavator/OreExcavatorConfig_Server": {
+      "recursionLimit": "Tope de 600 por excavación (el defecto del cliente); evita excavar zonas enteras."
+    },
+    "UsefulNPCs/UsefulConfig": {
+      "martian": "Vendía monturas raras, llaves de bioma baratas y accesorios expertos.",
+      "oldChampion": "Duplica a Mutant/Deviantt de Fargo sin el requisito de haber matado a los enemigos."
+    },
+    "WeaponDisplay/ConfigurationServer": {
+      "UseHitbox": "Hitbox vanilla en lugar de la del barrido ampliado.",
+      "ItemAttackCD": "3 es casi vanilla; 4 daba más golpes por barrido."
+    }
+  },
   "CoolerItemVisualEffect/ServerConfig": {
     "meleeModifyLevel": "VisualOnly"
   },

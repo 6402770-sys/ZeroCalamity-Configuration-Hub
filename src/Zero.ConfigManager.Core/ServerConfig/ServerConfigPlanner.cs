@@ -1,7 +1,7 @@
 using System.Text.Json.Nodes;
 using Zero.ConfigManager.Core.Configs;
 
-namespace Zero.ConfigManager.Extractor.ServerConfig;
+namespace Zero.ConfigManager.Core.ServerConfig;
 
 public enum PropertyChangeKind
 {

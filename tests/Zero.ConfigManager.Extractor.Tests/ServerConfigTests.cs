@@ -2,6 +2,7 @@ using Xunit;
 using System.Text;
 using System.Text.Json.Nodes;
 using Zero.ConfigManager.Core.Process;
+using Zero.ConfigManager.Core.ServerConfig;
 using Zero.ConfigManager.Extractor.ServerConfig;
 
 namespace Zero.ConfigManager.Extractor.Tests;

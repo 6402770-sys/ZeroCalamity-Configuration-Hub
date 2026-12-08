@@ -1,12 +1,13 @@
 using System.Text.Json.Nodes;
 using Microsoft.Extensions.Logging.Abstractions;
 using Zero.ConfigManager.Core.Discovery;
+using Zero.ConfigManager.Core.ServerConfig;
 using Zero.ConfigManager.Core.Process;
 
 namespace Zero.ConfigManager.Extractor.ServerConfig;
 
 /// <summary>
-/// Subcomando <c>server-config validate|plan|apply|restore</c>.
+/// Subcomando <c>server-config validate|plan|apply|restore|export-registry</c>.
 /// Códigos de salida: 0 correcto, 1 validación/aplicación fallida, 2 uso o entorno, 3 tModLoader en ejecución.
 /// </summary>
 public static class ServerConfigCli
@@ -17,6 +18,7 @@ public static class ServerConfigCli
           server-config plan     [--file <json>] [--extracted <dir>] [--save-dir <dir>]
           server-config apply    [--file <json>] [--extracted <dir>] [--save-dir <dir>] [--backup-root <dir>]
           server-config restore  <carpetaCopia> [--save-dir <dir>] [--backup-root <dir>]
+          server-config export-registry [--extracted <dir>] [--curation <json>] [--out <json>]
         Por defecto: --file server-config/zero-server-config.json, --extracted tools/extracted,
         --save-dir detectada automáticamente, --backup-root %LOCALAPPDATA%\ZeroConfigManager\ServerConfigBackups.
         """;
@@ -34,6 +36,7 @@ public static class ServerConfigCli
                 "validate" => Validate(opts, o),
                 "plan" => Plan(opts, o),
                 "apply" => Apply(opts, o, probe ?? new SystemProcessProbe()),
+                "export-registry" => ExportRegistry(opts, o),
                 "restore" => Restore(positional, opts, o, probe ?? new SystemProcessProbe()),
                 _ => Fail(o, $"Subcomando desconocido '{args[0]}'.\n{Usage}", 2),
             };
@@ -102,6 +105,20 @@ public static class ServerConfigCli
         return 0;
     }
 
+    private static int ExportRegistry(Dictionary<string, string> opts, TextWriter o)
+    {
+        var extracted = opts.GetValueOrDefault("extracted") ?? Path.Combine("tools", "extracted");
+        var curation = opts.GetValueOrDefault("curation") ?? Path.Combine("tools", "registry-curation.json");
+        var outPath = opts.GetValueOrDefault("out") ?? Path.Combine("src", "Zero.ConfigManager.Core", "Data", "server-registry.json");
+        var metadata = ServerMetadataLoader.Load(extracted, ServerMetadataLoader.ReadModDisplayNames(curation));
+        var json = ServerRegistryFormat.Serialize(metadata);
+        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(outPath))!);
+        File.WriteAllText(outPath, json, new System.Text.UTF8Encoding(false));
+        var configs = metadata.ManagedServerConfigs.ToList();
+        o.WriteLine($"Registro exportado: {outPath} ({configs.Count} configs de servidor, {configs.Sum(c => c.Members.Count)} miembros).");
+        return 0;
+    }
+
     // ------------------------------------------------------------------ utilidades
 
     private static (ServerConfigMetadata, DesiredServerConfig, ServerConfigValidation) LoadAndValidate(Dictionary<string, string> opts, TextWriter o)
@@ -109,7 +126,7 @@ public static class ServerConfigCli
         var extracted = opts.GetValueOrDefault("extracted") ?? Path.Combine("tools", "extracted");
         var file = opts.GetValueOrDefault("file") ?? Path.Combine("server-config", "zero-server-config.json");
         if (!File.Exists(file)) throw new ServerConfigException($"No existe el archivo deseado: {file}", 2);
-        var metadata = ServerConfigMetadata.Load(extracted);
+        var metadata = ServerMetadataLoader.Load(extracted);
         var desired = DesiredServerConfig.Load(Path.GetFullPath(file));
         var validation = desired.Validate(metadata);
         foreach (var w in validation.Warnings) o.WriteLine($"AVISO: {w}");
@@ -144,8 +161,8 @@ public static class ServerConfigCli
     /// <summary>Avisa si la carpeta de guardado no coincide con las versiones/mods contra los que se decidió.</summary>
     private static void ReportSaveDirChecks(string saveDir, ServerConfigMetadata metadata, ServerConfigValidation validation, TextWriter o)
     {
-        var launched = ServerConfigMetadata.ReadLastLaunchedMods(saveDir);
-        var enabled = ServerConfigMetadata.ReadEnabledMods(saveDir);
+        var launched = ServerMetadataLoader.ReadLastLaunchedMods(saveDir);
+        var enabled = ServerMetadataLoader.ReadEnabledMods(saveDir);
         foreach (var key in validation.Resolved.Keys)
         {
             var mod = key.Split('/')[0];

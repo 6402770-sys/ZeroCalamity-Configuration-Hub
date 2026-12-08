@@ -87,6 +87,13 @@ public sealed class AppTestHost : IAsyncDisposable
         return vm;
     }
 
+    public async Task<ServerViewModel> ServerPageAsync()
+    {
+        var vm = Get<ServerViewModel>();
+        Assert.True(await Eventually.WaitAsync(() => vm.IsLoaded), "The server page did not finish loading.");
+        return vm;
+    }
+
     public SettingsPageViewModel SettingsPage() => Get<SettingsPageViewModel>();
 
     public CategoryPageViewModel CategoryPage(SettingCategory category, string title)
